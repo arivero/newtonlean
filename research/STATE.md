@@ -343,6 +343,18 @@ Selecting a nonzero kinetic coefficient requires a further mechanical premise.
 A path law for fluctuations and any calibration of a quantum action scale
 are separate open obligations.
 
+[Arg012](action-arguments/261201gptcodexv1Arg012.md) allows a general constant
+symmetric two-body kinetic matrix. A nonconstant calibrated spring forces its
+row sums to be proportional to the two measured masses. A free relative
+kinetic term changes the potential strength required for the same trajectory.
+Even a fixed spring potential and strict kinetic positivity admit different
+boost normalizations. The exact action difference at a vertex recovers both
+outgoing velocities when the matrix is invertible. Independent rational
+velocity grids have a common refinement and the boost term depends only on
+the original displacements and time. Calibrating the center-of-mass motion
+in the action independently would resolve the remaining normalization.
+[Lean proofs](../ModernLib/Diagnostic/ReciprocalBoost.lean)
+
 ## Current increment and next work
 
 `UniformRectangles.exhaustion` removes monotonicity from conditional rectangular
