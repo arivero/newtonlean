@@ -24,6 +24,7 @@ import ModernLib.Diagnostic.ArealBounds
 import ModernLib.Diagnostic.ConstructedHarmonicPotential
 import ModernLib.Diagnostic.CoupledPolygons
 import ModernLib.Diagnostic.DeflectionPotential
+import ModernLib.Diagnostic.GalileanSliceAction
 import ModernLib.Diagnostic.InverseCubeAreal
 import ModernLib.Diagnostic.PhaseArea
 import ModernLib.Diagnostic.QuadraticEndpointPotential

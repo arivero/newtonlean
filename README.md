@@ -357,6 +357,16 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Galilean slice-action reassessment, 1 December 2026. **Every historical file
+and witness retains its completion percentage.** The new modern diagnostic
+classifies one-dimensional rational cell weights. Straight subdivision and a
+boost test on pairs of unit cells force the weight to have the form
+`a dx²/dt + b dx + c dt`. Its boost change then depends only on elapsed time
+and displacement for every polygon. The coefficient `a` remains free,
+including zero. The test assumes a local action on comparison polygons.
+The historical witness obligations concern the bodies' mutual motions under
+a common velocity shift. [Arg011](research/action-arguments/261201gptcodexv1Arg011.md)
+
 Rational-time chart reassessment, 26 November 2026 (issue 3). Every historical file and witness retains its recorded percentage. The new [divisibility certificate](research/RationalTimeSlope.lean) supplies a diagnostic for the exact-image premise. The [area comparison](research/PROP_I_PATH_DEFECT.md#rational-times-and-the-image-of-a-slope-chart) explains why a client for a larger class of motions must specify the filled figure. The existing edition-specific obligations and library declaration counts are unchanged.
 
 Coupled-polygon reassessment, 25 November 2026 (issue 2): **every file and
@@ -625,7 +635,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 21156 | 1222 | 1556 | 1744 |
+| [ModernLib](ModernLib.lean) | 21408 | 1234 | 1568 | 1756 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

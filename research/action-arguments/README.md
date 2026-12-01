@@ -38,6 +38,7 @@ and action-rescaling freedom.
 | [261005opus5.5v1Arg008.md](261005opus5.5v1Arg008.md) | Claude Opus 5.5 | supports the location and kind; value external | In Newton's cell `Δt·ΔV` (actual point against inertial continuation) is impulse × sagitta, `F²Δt³/m`; `ħ` meets it at Arg005's `t_* = (mħ/F²)^{1/3}`, matching the neutron gravitational quantum scale; classical scales stay free |
 | [261125gptcodexv1Arg009.md](261125gptcodexv1Arg009.md) | GPT (Codex), written up by Claude Opus 5.5 | supports a common unit across an interacting pair; value undetermined | Two calibrated bodies with a non-constant reciprocal force and one stationary phase functional must share one action constant; the constant force is the exact boundary case; one Lean counterexample per dropped premise |
 | [261125gptcodexv1Arg010.md](261125gptcodexv1Arg010.md) | GPT (Codex), written up by Claude Opus 5.5 | inconclusive; a bound only under orbit restrictions, value system-dependent or imported | Equal swept areas compare no polygons without a common force; the inverse-cube `√(mk)` bounds `\|L\|` only for collision-free or apsis-released orbits; the Planck matching imports `ħ` through `ℓ_P` and bounds an areal velocity |
+| [261201gptcodexv1Arg011.md](261201gptcodexv1Arg011.md) | GPT (Codex), from a Gemini proposal | supports the quadratic kinetic form modulo affine terms, scale free | Positive rational straight subdivision and a two-cell Galilean boost test characterize all homogeneous one-dimensional cell weights. |
 
 ## Background reading
 

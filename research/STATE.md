@@ -334,6 +334,15 @@ swept areas compare no polygons without a common force, and that the
 inverse-cube action `√(mk)` bounds `|L|` only under an orbit restriction; the
 Planck matching imports `ħ`.
 
+[GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
+[Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
+one-dimensional rational cell weights under straight subdivision and endpoint
+dependence of the action change under every boost. Two unit cells suffice to
+test the velocity dependence. The zero and affine branches remain admissible.
+Selecting a nonzero kinetic coefficient requires a further mechanical premise.
+A path law for fluctuations and any calibration of a quantum action scale
+are separate open obligations.
+
 ## Current increment and next work
 
 `UniformRectangles.exhaustion` removes monotonicity from conditional rectangular

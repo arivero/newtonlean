@@ -169,7 +169,7 @@ The current compiled cascade (10 October, with Nine Chapters attestation and tem
 | `ClassicsLib/NineChapters/FractionRules.lean` | 10 | 10 | 10 |
 | `ClassicsLib` | 26 | 26 | 36 |
 | `BarrowLib` | 1103 | 1103 | 1103 |
-| `ModernLib` | 1222 | 1556 | 1744 |
+| `ModernLib` | 1234 | 1568 | 1756 |
 
 The README additionally lists line counts and the individual classical files.
 Reproduce the compiled measurements and check the README with:
@@ -241,11 +241,11 @@ source. Source witnesses for every historical file remain in the next table.
 | `ClassicsLib/NineChapters/FractionRules.lean` | 5 | 5 | 0 | 0 | 10 |
 | `ClassicsLib` | 6 | 12 | 8 | 0 | 26 |
 | `BarrowLib` | 0 | 0 | 193 | 910 | 1103 |
-| `ModernLib` | 0 | 2 | 87 | 1467 | 1556 |
+| `ModernLib` | 0 | 2 | 99 | 1467 | 1568 |
 
 Across the whole loaded project environment, deduplicating rather than
-adding these overlapping rows, this bounded review classifies **377 of 2579
-theorems: 6 S, 49 R and 322 P; 2202 remain U**. This measures provenance-review
+adding these overlapping rows, this bounded review classifies **389 of 2591
+theorems: 6 S, 49 R and 334 P; 2202 remain U**. This measures provenance-review
 coverage, not proof completeness, novelty or a library's historical class.
 Wrapped scratch output had left the Corollary III and IV provenance rows stale;
 they now use unwrapped output and agree with their measured proof-tree totals.
@@ -363,11 +363,12 @@ own statement and proof are explicitly presented as a project derivation.
 | Nonmonotone radial-sector support (issue 3) | 0 exact external result claims; the lower/upper-sum squeeze and power sums are known, with sources unverified | 34 project derivations: `UniformRadialSector` and `QuadraticSector` (32, including the controls and `quadraticChart_values`) and the two positive-lower-bound mesh theorems in `MotionSampling`; the three uniform-chart AreaLaw clients below now use them |
 | Uniform radial-chart support and clients (issue 3, 26 November) | 0 exact external result claims | 12 project derivations: 7 in `UniformMotionChart` (chart order, sector identification, sampled chord area, mesh, chord-error and between-area exhaustion, monotone-chart conversion), 2 sequence corollaries in `UniformRadialSector`, and 3 edition-local `sampled_uniform_sector_area` clients (NATP00090, 1687, 1713); explicit editorial reconstructions without historical textual support |
 | Lipschitz-chart between-region covers (issue 3, 26 November) | 0 exact external result claims | 35 project derivations: 27 in `LipschitzCurveCover` (22 public, 5 private, including `quadratic_lipschitz`), 5 positivity/orientation/sector-difference proofs in `UniformMotionChart`, and 3 edition-local `lipschitz_between_area_approximation` clients; the Lipschitz bound is an explicit premise |
+| Galilean slice actions | Arovas §6.2.4, eq. (6.10), gives the classical quadratic boost term | 12 P derivations (11 public, 1 private) in `ModernLib/Diagnostic/GalileanSliceAction.lean`, including the two-cell rational converse, straight refinement and the cubic obstruction |
 | Areal-bound diagnostics (issue 5) | 0 exact external result claims; the effective-potential analysis and dimensional bookkeeping are known | 21 project derivations in `ModernLib/Diagnostic/ArealBounds.lean`, 19 public and 2 private; action diagnostic layer, no historical proof imports them |
 | Reciprocal-phase diagnostics (issue 4) | The teaching note's Spanish spring passage supplies the calibration; the Helmholtz condition, Landau–Lifshitz §2 and Mach's mass ratio are known, with passages unverified | 17 project derivations in `ModernLib/Diagnostic/ReciprocalPhase.lean`; action diagnostic layer, no historical proof imports them |
 | Coupled-polygon diagnostics (issue 2) | 0 exact external result claims; the underlying facts are known, with sources unverified | 27 project derivations in `ModernLib/Diagnostic/CoupledPolygons.lean`, 14 public and 13 private; no historical proof imports them and no priority is claimed |
 | Matched-family support | 0 exact external result claims | 1 shared project proof and 2 edition clients align the mesh/height quantifiers and derive simultaneous enclosure, area and boundary approximation |
-| `ModernLib` | No exact original-language result is established by this aggregate row | 1222 formal declarations, including the 27 coupled-polygon diagnostics (14 public, 13 private) of issue 2, the 17 reciprocal-phase diagnostics of issue 4 and the 21 areal-bound diagnostics of issue 5, classified P; exact sourced/authored split remains unverified |
+| `ModernLib` | No exact original-language result is established by this aggregate row | 1234 formal declarations, including the 12 Galilean slice-action diagnostics, the 27 coupled-polygon diagnostics (14 public, 13 private) of issue 2, the 17 reciprocal-phase diagnostics of issue 4 and the 21 areal-bound diagnostics of issue 5, classified P; exact sourced/authored split remains unverified |
 
 The two Lemma II and two Lemma III witness sections preserve their separate
 Latin passages and edition-local proof interfaces. Their theorem declarations
