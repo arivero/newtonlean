@@ -370,6 +370,8 @@ including zero. The test assumes a local action on comparison polygons.
 The historical witness obligations concern the bodies' mutual motions under
 a common velocity shift. [Arg011](research/action-arguments/261201gptcodexv1Arg011.md)
 
+Applied-force reassessment, 2 December 2026. **Every historical witness retains its completion percentage.** Seven modern proofs determine when a second force fixes the spring-compatible kinetic matrix. A nonzero acceleration on A alone in response to a force acting on A alone fixes the cross term even at unknown drive strength. The printed propositions still require their own geometric witnesses. [Arg012, second force](research/action-arguments/261201gptcodexv1Arg012.md#which-second-force-determines-the-matrix)
+
 Reciprocal spring reassessment, 1 December 2026. **Every historical file
 and witness retains its completion percentage.** Thirteen modern diagnostic
 theorems extend the spring calibration to a full symmetric kinetic matrix.
@@ -646,7 +648,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 21742 | 1247 | 1581 | 1769 |
+| [ModernLib](ModernLib.lean) | 21900 | 1254 | 1588 | 1776 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

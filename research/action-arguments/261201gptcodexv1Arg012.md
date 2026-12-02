@@ -89,3 +89,26 @@ systems. Joint rescaling of $K,W$ by any nonzero rational factor preserves the
 stationary paths. The counterexample shows
 that even an independent normalization of $W$ alone is insufficient to
 measure $c$.
+
+## Which second force determines the matrix?
+
+Give the two bodies the same initial state and durations in two trials. In the loaded trial add the potential $-t(m_A r q_A+m_B s q_B)$ to the spring potential. The spatial profile $(r,s)$ is specified in force per unit mass. Its amplitude $t$ may be unknown. At the common drifted endpoint let $h(a,b)$ be the difference of the loaded and original outgoing velocities. Subtracting the stationarity conditions gives exactly $K(a,b)^T=t(m_A r,m_B s)^T$ for any positive rational cell duration. The spring can remain on in both trials because its gradient is evaluated at the same endpoint. This premise would change for a force which acts on the second body through the loading mechanism itself. [Finite-cell proof](../../ModernLib/Diagnostic/AppliedForce.lean)
+
+For the family found above, adding the two equations and taking their mass-normalized difference gives
+$$
+ c(m_Aa+m_Bb)=t(m_Ar+m_Bs),\qquad g(a-b)=t(r-s).
+$$
+If $r\ne s$, eliminating the unmeasured $t$ gives a necessary and sufficient test for the observed pair,
+$$
+ c(m_Aa+m_Bb)(r-s)=g(a-b)(m_Ar+m_Bs).
+$$
+A mass-proportional force with $r=s=1$ and common acceleration $a=b=u$ instead measures $cu=t$. An independently known force strength and nonzero $u$ fix $c$. If its strength is free the same common motion is admitted for every $c$.
+
+**A one-body force offers a stronger test.** Set $r=1,s=0$ and take $a\ne0$. If the second body has zero additional acceleration, its impulse equation gives $K_{AB}a=0$. Hence $d=0$ and the spring gain gives $c=g$. The converse holds for every positive mass pair. Thus one known spring normalization and the *direction* of a second response suffice to recover $K=g\,\mathrm{diag}(m_A,m_B)$. With masses 1 and 2, the positive matrices in the counterexample predict respective additional accelerations $(1,0)$ and $(2,1)$ for the same force $(1,0)$.
+
+There is also a finite-tolerance consequence of the exact equations. Let $x=b/a$ and $g\ne0$. If $|x|\le\eta<m_A/m_B$, then
+$$
+ \frac{c}{g}=\frac{m_A(1-x)}{m_A+m_Bx},\qquad
+ \left|\frac{c}{g}-1\right|\le \frac{(m_A+m_B)\eta}{m_A-m_B\eta}.
+$$
+The denominator is bounded below by $m_A-m_B\eta$. The estimate shows how a bound on passive-body motion limits the residual kinetic cross term. Without an absolute calibration of the spring potential in the action, the overall action unit remains free. These are modern implications of the stated mechanics; the historical witnesses for Corollary V supply neither of the force calibrations.

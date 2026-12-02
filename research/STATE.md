@@ -351,8 +351,7 @@ Even a fixed spring potential and strict kinetic positivity admit different
 boost normalizations. The exact action difference at a vertex recovers both
 outgoing velocities when the matrix is invertible. Independent rational
 velocity grids have a common refinement and the boost term depends only on
-the original displacements and time. Calibrating the center-of-mass motion
-in the action independently would resolve the remaining normalization.
+the original displacements and time. A calibrated common force fixes the boost coefficient. A force on A alone and a nonzero extra acceleration on A alone fix the cross term even if the drive strength is unknown. A fixed spring gain then determines the matrix; an overall action unit is still a calibration premise. [Second-force proof](../ModernLib/Diagnostic/AppliedForce.lean)
 [Lean proofs](../ModernLib/Diagnostic/ReciprocalBoost.lean)
 
 ## Current increment and next work
