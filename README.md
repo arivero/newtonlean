@@ -83,6 +83,9 @@ Every commit must update this completion-percentage information, reassessing
 the affected files and witnesses and explaining changes to the estimates or
 remaining work. An unchanged rounded estimate must be explicitly justified
 here. Measured counts must also be refreshed whenever they change.
+
+On 2 December the edition and witness estimates retain their previous percentages. The magnetic midpoint example supplies a modern counterexample about convergence on a Hilbert space. It adds no historical witness or Lean declaration. The continuation here is to formalize independently justified hypotheses on polygonal mechanics. The analytical paper gives the precise one-step norm bound for comparison. [Long chords in magnetic midpoint time slicing (PDF)](https://github.com/arivero/physres1/blob/11a994fe1c68b704dda1ba51f10cbe05a1d932e9/papers/magnetic-midpoint/main.pdf)
+
 Deprecation-cleanup reassessment, 10 October: **every file/witness percentage
 remains unchanged**. Deprecated core names are replaced by Lean's recommended
 names, with no statement, theorem-count or dependency-count change from the
