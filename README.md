@@ -15,6 +15,10 @@ estimates of work done relative to total expected work. Separate measurements
 record source lines, theorem declarations and theorem dependency graph sizes.
 The linked declarations and remaining obligations determine what has been proved.
 
+## Start here for students
+
+For the action question, begin with the [shared reading route on scale](https://github.com/arivero/navstokgap/blob/a4aae14a1ff7a05640a7cfa7bf03cc62836982aa/README.md#start-here-for-students). It starts with the tangent-groupoid proposal to compare successively finer descriptions at a fixed reference slice. The finite proofs here then answer two successive questions. Which velocity dependence survives subdivision and a common boost? Which kinetic coefficients can a second force determine? The first test admits a zero action coefficient. The second gives relative calibrations in a stated mechanical model. A common positive quantum action still needs a physical selection principle. [Polygonal action](research/action-arguments/261201gptcodexv1Arg011.md) · [Second-force calculation](research/action-arguments/261201gptcodexv1Arg012.md#which-second-force-determines-the-matrix)
+
 ## Historical files and libraries
 
 [Historical results](NewtonLimitDynamics/Historical/) have one file per theorem,
@@ -370,7 +374,7 @@ including zero. The test assumes a local action on comparison polygons.
 The historical witness obligations concern the bodies' mutual motions under
 a common velocity shift. [Arg011](research/action-arguments/261201gptcodexv1Arg011.md)
 
-Applied-force reassessment, 2 December 2026. **Every historical witness retains its completion percentage.** Seven modern proofs determine when a second force fixes the spring-compatible kinetic matrix. A nonzero acceleration on A alone in response to a force acting on A alone fixes the cross term even at unknown drive strength. The printed propositions still require their own geometric witnesses. [Arg012, second force](research/action-arguments/261201gptcodexv1Arg012.md#which-second-force-determines-the-matrix)
+Applied-force reassessment, 2 December 2026. **Every historical witness retains its completion percentage.** Seven modern proofs determine when a second force fixes the spring-compatible kinetic matrix. A nonzero acceleration on A alone in response to a force acting on A alone fixes the cross term even at unknown drive strength. The student reading route connects this result to its scale question. The printed propositions still require their own geometric witnesses. [Arg012, second force](research/action-arguments/261201gptcodexv1Arg012.md#which-second-force-determines-the-matrix)
 
 Reciprocal spring reassessment, 1 December 2026. **Every historical file
 and witness retains its completion percentage.** Thirteen modern diagnostic
