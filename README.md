@@ -364,6 +364,14 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Screened-force reassessment, 12 December 2026. **Every historical file
+and witness keeps its completion percentage.** The ten new rational
+proofs in [ScreenedOrbit](ModernLib/Diagnostic/ScreenedOrbit.lean)
+compare the inverse force range with angular action and separate radial
+stability from binding. [Arg013](research/action-arguments/261212gptcodexv1Arg013.md)
+requires a modern kinetic energy and a specified clock for its lower bound.
+The remaining edition-specific trajectory and geometry work is unchanged.
+
 Centre-of-mass reassessment, 12 December 2026. **The completion percentages
 of all historical files and witnesses remain unchanged.** The new
 [free model](Reverse/Classical/QuadraticCOM.lean) obtains velocity from
@@ -677,7 +685,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 22930 | 1308 | 1642 | 1830 |
+| [ModernLib](ModernLib.lean) | 23089 | 1318 | 1652 | 1840 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

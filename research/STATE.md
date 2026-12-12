@@ -334,6 +334,12 @@ swept areas compare no polygons without a common force, and that the
 inverse-cube action `√(mk)` bounds `|L|` only under an orbit restriction; the
 Planck matching imports `ħ`.
 
+[Arg013](action-arguments/261212gptcodexv1Arg013.md) and
+[ScreenedOrbit](../ModernLib/Diagnostic/ScreenedOrbit.lean) bound angular
+action from above for a positive mixture of screened attractions. Binding
+below escape is a stronger range test than linear stability. A lower
+bound from a short clock and a boosted length still depends on the test mass.
+
 [GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
 [Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
 one-dimensional rational cell weights under straight subdivision and endpoint

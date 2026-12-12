@@ -40,6 +40,7 @@ and action-rescaling freedom.
 | [261125gptcodexv1Arg010.md](261125gptcodexv1Arg010.md) | GPT (Codex), written up by Claude Opus 5.5 | inconclusive; a bound only under orbit restrictions, value system-dependent or imported | Equal swept areas compare no polygons without a common force; the inverse-cube `√(mk)` bounds `\|L\|` only for collision-free or apsis-released orbits; the Planck matching imports `ħ` through `ℓ_P` and bounds an areal velocity |
 | [261201gptcodexv1Arg011.md](261201gptcodexv1Arg011.md) | GPT (Codex), from a Gemini proposal | supports the quadratic kinetic form modulo affine terms, scale free | Positive rational straight subdivision and a two-cell Galilean boost test characterize all homogeneous one-dimensional cell weights. |
 | [261201gptcodexv1Arg012.md](261201gptcodexv1Arg012.md) | GPT (Codex) | supports a common mass coefficient in the boost response | A calibrated spring allows a free relative kinetic term. Two positive matrices give the same spring motion. A specified one-body load distinguishes them even with uncalibrated amplitude, and a fixed spring gain then determines the matrix. |
+| [261212gptcodexv1Arg013.md](261212gptcodexv1Arg013.md) | GPT (Codex) | supports a conditional action window | A finite range bounds angular action above. A specified short clock, length and area bound it below. Linear stability and binding give different cutoffs. |
 
 ## Background reading
 
