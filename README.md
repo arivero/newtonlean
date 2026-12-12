@@ -364,6 +364,16 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Centre-of-mass reassessment, 12 December 2026. **The completion percentages
+of all historical files and witnesses remain unchanged.** The new
+[free model](Reverse/Classical/QuadraticCOM.lean) obtains velocity from
+the fibre energy and constructs the four modern records. Its covariance
+bound has a specified preparation. [LipschitzResponse](ModernLib/Diagnostic/LipschitzResponse.lean)
+proves a nonlinear impulse estimate, mesh-uniform growth control, harmonic
+localization and the rational comparison of two impulse orders. The
+historical trajectory and geometric obligations are unchanged. The new
+operator interpretation remains outside the core-only build.
+
 Endpoint response reassessment, 12 December 2026. **All historical file
 and witness completion percentages remain unchanged.** These modern
 diagnostics add no edition-specific proof of a motion or a geometric
@@ -667,7 +677,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 22438 | 1285 | 1619 | 1807 |
+| [ModernLib](ModernLib.lean) | 22930 | 1308 | 1642 | 1830 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

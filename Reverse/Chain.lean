@@ -10,8 +10,9 @@ MATHEMATICAL CONTENT:
   centre-of-mass assumptions; every earlier hypothesis enters through the
   types of the later ones, so the compiled dependency graph shows the full
   list. The relativistic sector and the zero-invC fibre are consumed by the
-  kinetic-energy and consistency theorems, and by nothing in the Law-shape
-  construction: that gap is recorded in the README as the next derivation.
+  kinetic-energy and consistency theorems here. The separate model in
+  `Classical/QuadraticCOM.lean` uses the fibre energy to construct the
+  velocity entering the Law shapes.
 INPUT PARAMETERS:
   The parent's fundamental parameters at the point `a`.
 OUTPUT PARAMETERS:

@@ -164,7 +164,9 @@ flowchart TD
   N -->|"StableParticleSector<br/>assumed: dispersion relation and collinear composition at kappa"| R["RelativisticQM/StableParticleSector"]
   R -->|"HasZeroInvCFibre<br/>assumed: fibre sector with ℏ, G unchanged<br/>proved on the fibre: K = p²/2m, v ⊕ w = v + w<br/>future: convergence as invC → 0"| Z["zero-invC fibre<br/>NonRelativistic/ZeroInvCFibre"]
   B["LorentzBoost (standalone)<br/>proved on the fibre: gamma = 1, x' = x − frameV t, t' = t<br/>future: attach frames to the sector"] -.-> Z
-  N -->|"(1) HasLocalizedCOMTrajectory<br/>(2) HasFreeCOMDynamics<br/>(3) HasMomentumVelocityRelation<br/>(4) HasImpulseDynamics<br/>all assumed; future: derive (3) from the fibre K"| C["Classical/ClassicalTrajectory"]
+  N -->|"(1) HasLocalizedCOMTrajectory<br/>(2) HasFreeCOMDynamics<br/>(3) HasMomentumVelocityRelation<br/>(4) HasImpulseDynamics<br/>general chain assumes all four"| C["Classical/ClassicalTrajectory"]
+  Z -->|"Free model with prescribed external impulses and velocity from energy differences"| QC["Classical/QuadraticCOM"]
+  QC -->|"constructs (1)–(4) for this model"| C
   C -->|"proved: drift q + t v, additive velocity update, v = p/m"| NL["Classical/NewtonLaws"]
   Z -->|"proved: K = ½ p · v (consistency of (3) with the fibre)"| NL
   NL -->|"proved: newtonInterface"| NI["NewtonInterface<br/>Newton/Interface"]
@@ -177,10 +179,9 @@ interface of one body from the parent, KK, weak, strong, electron and matter
 hypotheses and the centre-of-mass assumptions (1)–(4); the relativistic
 sector and the zero-invC fibre are consumed by `modern_to_newton_kinetic`,
 `modern_to_newton_velocity_addition` and
-`modern_to_newton_velocity_consistent`, and by nothing in the Law-shape
-construction. That gap is the first item of the next pass: derive (3), the
-velocity of a momentum, from the fibre kinetic energy, so that the Law shapes
-consume the fibre.
+`modern_to_newton_velocity_consistent`. In the separate free model,
+`quadratic_fibre_laws` uses that energy in the construction of the
+velocity and yields all six law predicates.
 
 Status by stage:
 
@@ -194,7 +195,7 @@ Status by stage:
 | Matter | `Q₁Q₂ = 0` for neutral bodies; a neutral body with a proton has an electron; constituents are singlets and massive | neutral composites with positive mass; neutrality as a condition on constituent counts | nuclear and atomic many-body theory | mass of the composite from constituents and binding |
 | RelativisticQM | — | dispersion relation and collinear composition of each body at the sector's kappa | positive-mass sectors of interacting QFT | both laws from a boost law |
 | NonRelativistic | on the fibre: `K = p²/(2m)`, `v ⊕ w = v + w`; standalone: `gamma = 1`, `x' = x − frameV t`, `t' = t`; defect identities and bounds for every kappa | the fibre sector with ℏ, G unchanged | — | convergence as `invC → 0`; frames attached to the sector; non-collinear composition |
-| Classical | drift `q + t v`; additive velocity update; `v = p/m`; `K = ½ p · v` on the fibre | (1) localized trajectories; (2) conserved momentum with uniform increments; (3) `p = m v`; (4) additive impulses on momenta | semiclassical analysis | (3) from the fibre `K`; (1), (2) from a Hamiltonian COM limit |
+| Classical | drift and additive update, kinetic consistency and a free fibre model with velocity from polarization | general chain assumes (1)–(4) | semiclassical analysis | derive localization and dynamics for physical composites |
 | Principia | the chain's interface satisfies the 1687, 1713 and NATP00090 law predicates | — | — | central impulse schedule for Proposition I |
 
 ## Galilean statements: theorems against assumptions
@@ -212,6 +213,30 @@ the velocity of the current momentum; the velocity of the momentum `m v` is
 `v`; additive impulses on momenta. Vector (non-collinear) velocity
 composition is assumed nowhere now and proved nowhere; the Law shapes use
 additive momenta instead.
+
+## A concrete centre-of-mass model
+
+[QuadraticCOM](Classical/QuadraticCOM.lean) gives a second route to
+`NewtonInterface`. For each body at zero inverse light speed take the
+centred energy difference at momenta p ± u. Half the difference is
+p · u / m for all represented data. Reading the two unit directions
+defines the velocity. Free propagation by this velocity and prescribed
+momentum translations supply all four records. The construction uses
+the dispersion theorem of the supplied fibre. It makes no claim of
+convergence from positive inverse light speed.
+
+Localization has a separate hypothesis and estimate. For one dimensionless
+pair with initial covariance ε I/2 the free drift transports the covariance
+by the total duration, even with arbitrary prescribed translations of
+momentum. Its trace up to T is at most ε(2+(T/m)²)/2. Here ε can be
+the microscopic action divided by a growing centre-of-mass action.
+[LipschitzResponse](../ModernLib/Diagnostic/LipschitzResponse.lean)
+gives the harmonic covariance estimate, a conditional packet estimate
+and arbitrary-grid stability. The real operator construction and
+localization hypotheses are discussed in the
+[Navstokgap comparison](https://github.com/arivero/navstokgap/blob/main/notes/lean-verification-quantum-newton.md).
+The formal calculations here use only core rational data. The general
+chain still requires its classical inputs for unspecified composites.
 
 ## Parameter fates
 
@@ -408,9 +433,8 @@ is a parameter of the residual theory, with its Yukawa origin a question
 about the collapse K_full → K₅; the spin^c requirement for fermions on
 CP² is recorded in `Parent/InternalGeometry.lean`.
 
-Next blockers, in order: derive the momentum–velocity relation (3) from the
-fibre kinetic energy, which needs a finite-difference or derivative notion
-for `K`; attach frames to the stable-particle sector so that the common time
-`t' = t` is consumed by the centre-of-mass stage; state convergence as
-`invC → 0` from the defect bounds; produce the central impulse schedule from
-the gravitational sector for Proposition I.
+On the quadratic fibre the centred finite difference now gives (3).
+It remains to justify the model for composite states, attach frames so
+that the centre-of-mass stage consumes the common time, prove convergence
+as `invC → 0` from the defect bounds and produce the central impulse
+schedule from the gravitational sector for Proposition I.

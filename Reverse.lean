@@ -17,6 +17,7 @@ import Reverse.NonRelativistic.LorentzBoost
 import Reverse.NonRelativistic.ZeroInvCFibre
 import Reverse.Classical.ClassicalTrajectory
 import Reverse.Classical.NewtonLaws
+import Reverse.Classical.QuadraticCOM
 import Reverse.Newton.Interface
 import Reverse.Chain
 import Reverse.Principia.Laws

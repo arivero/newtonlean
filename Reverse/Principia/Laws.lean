@@ -1,4 +1,5 @@
 import Reverse.Chain
+import Reverse.Classical.QuadraticCOM
 import NewtonLimitDynamics.Historical.LawI
 import NewtonLimitDynamics.Historical.LawII
 
@@ -17,7 +18,7 @@ OUTPUT PARAMETERS:
   The `motion` and `update` arguments of the historical law predicates.
 PROVED HERE:
   `lawI_1687`, `lawI_1713`, `lex1_NATP00090`, `lawII_1687`, `lawII_1713`,
-  `lex2_NATP00090`, `modern_to_newton_laws`.
+  `lex2_NATP00090`, `modern_to_newton_laws`, `quadratic_fibre_laws`.
 ASSUMED HERE:
   Nothing. The historical files are imported for their predicates only;
   no historical proof is re-derived or modified, and no historical file
@@ -75,6 +76,18 @@ theorem modern_to_newton_laws
     (hJ : HasImpulseDynamics hBound)
     (b : hBound.Body) :
     let N := modern_to_newton F a hKK hWeak hΛ hGap hConf hNuc hElectron hBound hT hD hPV hJ b
+    Principia1687.Laws.InertialMotion N.motion ∧ Principia1713.Laws.InertialMotion N.motion ∧
+      DeMotu1684.NATP00090.Laws.InertialMotion N.motion ∧
+      Principia1687.Laws.AdditiveImpulse N.update ∧ Principia1713.Laws.AdditiveImpulse N.update ∧
+      DeMotu1684.NATP00090.Laws.CalibratedChange N.update :=
+  ⟨lawI_1687 _, lawI_1713 _, lex1_NATP00090 _, lawII_1687 _, lawII_1713 _, lex2_NATP00090 _⟩
+
+/-- The free model with prescribed impulses needs the supplied fibre
+but takes none of the four centre-of-mass records as extra inputs. -/
+theorem quadratic_fibre_laws {I : MatterInputs} {M : HasStableNeutralMatter I}
+    {S : Reverse.RelativisticQM.StableParticleSector M}
+    (Z : Reverse.NonRelativistic.HasZeroInvCFibre S) (b : M.Body) :
+    let N := QuadraticCOM.fromFibre Z b
     Principia1687.Laws.InertialMotion N.motion ∧ Principia1713.Laws.InertialMotion N.motion ∧
       DeMotu1684.NATP00090.Laws.InertialMotion N.motion ∧
       Principia1687.Laws.AdditiveImpulse N.update ∧ Principia1713.Laws.AdditiveImpulse N.update ∧

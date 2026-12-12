@@ -23,9 +23,10 @@ MATHEMATICAL CONTENT:
   (3) `HasMomentumVelocityRelation`: the velocity of the momentum m v is v,
       with the velocity map respecting value equivalence. On the fibre the
       kinetic energy is p²/(2m) (`kinetic_energy_on_fibre`) and its
-      momentum derivative is p/m; the derivative step is unformalized, so
-      the relation is an interface. `NewtonLaws.lean` proves the consistency
-      K = ½ p · v with the fibre kinetic energy.
+      momentum derivative is p/m. The general chain takes this relation
+      as input. `QuadraticCOM.lean` realizes it by exact polarization of
+      the fibre energy for a particular model. `NewtonLaws.lean` proves
+      consistency of K = ½ p · v with the fibre kinetic energy.
   (4) `HasImpulseDynamics`: an impulse changes the momentum additively,
       p⁺ = p⁻ + J.
   Commutativity of the classical observable algebra is presupposed by (1)
@@ -38,10 +39,9 @@ PROVED HERE:
   Nothing; `NewtonLaws.lean` derives the Law I and Law II shapes from
   (1)–(4).
 ASSUMED HERE:
-  (1)–(4). A generic quantum state satisfies none of (1); the time window
-  and spreading control that make (1) hold are not modelled. None of the
-  four consumes the zero-invC fibre formally; the link is the consistency
-  theorem in `NewtonLaws.lean`.
+  (1)–(4) for a general body. The fields of (1) only describe centres.
+  Quantitative localization needs additional information about a state.
+  The free covariance estimate in `QuadraticCOM.lean` is separate.
 OPEN PROBLEMS USED:
   None named; semiclassical analysis under hypotheses to be stated.
 NEXT REDUCTION:

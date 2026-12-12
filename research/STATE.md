@@ -366,6 +366,16 @@ uses separate edge trials and an additive tolerance. Operator domains,
 simultaneous network dynamics and a physical positive action require
 further arguments beyond these rational theorems.
 
+[QuadraticCOM](../Reverse/Classical/QuadraticCOM.lean) constructs the
+four trajectory records for free drift on the supplied fibre with
+external impulses. It bounds free Gaussian covariance separately.
+[LipschitzResponse](../ModernLib/Diagnostic/LipschitzResponse.lean)
+gives a finite nonlinear spring secant, packet propagation under explicit
+component inequalities, a rational uniform bound on the harmonic
+covariance trace and the drift/kick comparison H2. Real wave operators
+and the Hilbert-space proof of the component inequalities remain outside
+the checked library. Localization of general interacting composites is open.
+
 ## Current increment and next work
 
 `UniformRectangles.exhaustion` removes monotonicity from conditional rectangular

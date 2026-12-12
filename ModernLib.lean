@@ -26,6 +26,7 @@ import ModernLib.Diagnostic.CoupledPolygons
 import ModernLib.Diagnostic.DeflectionPotential
 import ModernLib.Diagnostic.GalileanSliceAction
 import ModernLib.Diagnostic.HarmonicResponse
+import ModernLib.Diagnostic.LipschitzResponse
 import ModernLib.Diagnostic.SpringEndpoint
 import ModernLib.Diagnostic.ReciprocalBoost
 import ModernLib.Diagnostic.AppliedForce
