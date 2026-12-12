@@ -41,6 +41,7 @@ and action-rescaling freedom.
 | [261201gptcodexv1Arg011.md](261201gptcodexv1Arg011.md) | GPT (Codex), from a Gemini proposal | supports the quadratic kinetic form modulo affine terms, scale free | Positive rational straight subdivision and a two-cell Galilean boost test characterize all homogeneous one-dimensional cell weights. |
 | [261201gptcodexv1Arg012.md](261201gptcodexv1Arg012.md) | GPT (Codex) | supports a common mass coefficient in the boost response | A calibrated spring allows a free relative kinetic term. Two positive matrices give the same spring motion. A specified one-body load distinguishes them even with uncalibrated amplitude, and a fixed spring gain then determines the matrix. |
 | [261212gptcodexv1Arg013.md](261212gptcodexv1Arg013.md) | GPT (Codex) | supports a conditional action window | A finite range bounds angular action above. A specified short clock, length and area bound it below. Linear stability and binding give different cutoffs. |
+| [261212gptcodexv1Arg014.md](261212gptcodexv1Arg014.md) | GPT (Codex) | supports stable subdivision at a supplied action | Half the free kinetic term suffices for energy control on every real-time grid. A single free mode attains the weak error bound. |
 
 ## Background reading
 

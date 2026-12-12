@@ -22,6 +22,7 @@ constructions must identify their own statement/proof provenance separately. -/
 import ModernLib.Comparison.CircleCompare
 import ModernLib.Diagnostic.ArealBounds
 import ModernLib.Diagnostic.ScreenedOrbit
+import ModernLib.Diagnostic.WaveSlice
 import ModernLib.Diagnostic.ConstructedHarmonicPotential
 import ModernLib.Diagnostic.CoupledPolygons
 import ModernLib.Diagnostic.DeflectionPotential

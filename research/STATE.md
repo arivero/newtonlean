@@ -340,6 +340,12 @@ action from above for a positive mixture of screened attractions. Binding
 below escape is a stronger range test than linear stability. A lower
 bound from a short clock and a boosted length still depends on the test mass.
 
+For issue 8, [Arg014](action-arguments/261212gptcodexv1Arg014.md) and
+[WaveSlice](../ModernLib/Diagnostic/WaveSlice.lean) give the sharp
+half-implicit stability threshold and a weak endpoint error on unequal
+real-time steps. The general solve and the continuum operator limit
+remain outside the rational check.
+
 [GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
 [Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
 one-dimensional rational cell weights under straight subdivision and endpoint

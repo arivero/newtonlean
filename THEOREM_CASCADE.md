@@ -169,7 +169,7 @@ The current compiled cascade (10 October, with Nine Chapters attestation and tem
 | `ClassicsLib/NineChapters/FractionRules.lean` | 10 | 10 | 10 |
 | `ClassicsLib` | 26 | 26 | 36 |
 | `BarrowLib` | 1103 | 1103 | 1103 |
-| `ModernLib` | 1318 | 1652 | 1840 |
+| `ModernLib` | 1326 | 1660 | 1848 |
 
 The README additionally lists line counts and the individual classical files.
 Reproduce the compiled measurements and check the README with:
@@ -182,10 +182,13 @@ NEWTON_CHECK_README_COUNTS=1 lake env lean research/CheckReferences.lean
 ## Provenance within each actual proof cascade
 
 The provenance census below is the earlier snapshot through Arg012.
-The 12 December compiled ModernLib row above includes 64 further theorems.
+The 12 December compiled ModernLib row above includes 72 further theorems.
 Of those, the ten in [ScreenedOrbit](ModernLib/Diagnostic/ScreenedOrbit.lean)
 are project derivations (eight public and two private). The fixed angular
 momentum criterion is sourced in [Arg013](research/action-arguments/261212gptcodexv1Arg013.md).
+[WaveSlice](ModernLib/Diagnostic/WaveSlice.lean) supplies eight further
+project derivations, five public and three private, from the stated
+weak equation in [Arg014](research/action-arguments/261212gptcodexv1Arg014.md).
 The older census totals are retained for their reviewed set.
 
 These columns partition **theorem declarations**, using the same distinct

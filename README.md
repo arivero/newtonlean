@@ -364,6 +364,13 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Wave time-step reassessment, 12 December 2026. **All historical file
+and witness completion percentages remain unchanged.** Eight modern
+proofs in [WaveSlice](ModernLib/Diagnostic/WaveSlice.lean) check the
+finite energy and weak error estimates of [Arg014](research/action-arguments/261212gptcodexv1Arg014.md)
+on unequal time grids. These proofs address the comparison in issue 8.
+The historical trajectory and geometric obligations are unchanged.
+
 Screened-force reassessment, 12 December 2026. **Every historical file
 and witness keeps its completion percentage.** The ten new rational
 proofs in [ScreenedOrbit](ModernLib/Diagnostic/ScreenedOrbit.lean)
@@ -685,7 +692,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 23089 | 1318 | 1652 | 1840 |
+| [ModernLib](ModernLib.lean) | 23324 | 1326 | 1660 | 1848 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 
