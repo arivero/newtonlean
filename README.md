@@ -364,6 +364,21 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Endpoint response reassessment, 12 December 2026. **All historical file
+and witness completion percentages remain unchanged.** These modern
+diagnostics add no edition-specific proof of a motion or a geometric
+premise. [HarmonicResponse](ModernLib/Diagnostic/HarmonicResponse.lean)
+reads the actual drift-first schedule and bounds the response to a
+change in initial velocity for restoring Lipschitz accelerations.
+[SpringEndpoint](ModernLib/Diagnostic/SpringEndpoint.lean) computes the
+two final momentum rows even with kinetic mixing. Their alternating
+form tests equality of the initial action coefficients on a short
+interval. Independent grids supply a new common schedule. On a
+connected network, separately tested edge tolerances add along paths.
+The common value can be zero. The Hilbert-space interpretation and
+the exact real optimization over schedules are separate written
+arguments in [Navstokgap](https://github.com/arivero/navstokgap/blob/main/notes/rotation-composition-universality.md).
+
 Galilean slice-action reassessment, 1 December 2026. **Every historical file
 and witness retains its completion percentage.** The new modern diagnostic
 classifies one-dimensional rational cell weights. Straight subdivision and a
@@ -652,7 +667,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 21900 | 1254 | 1588 | 1776 |
+| [ModernLib](ModernLib.lean) | 22438 | 1285 | 1619 | 1807 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

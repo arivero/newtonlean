@@ -1,6 +1,6 @@
 # Research state and open obligations
 
-Updated 10 October 2026. This is the single maintained state/task file.
+Updated 12 December 2026. This is the single maintained state/task file.
 Follow [the current handoff](HANDOFF-2026-10-06-REWORKED-SOURCES.md) and
 [GOALS.md](GOALS.md). Previous session logs and task snapshots are in Git.
 The historical-file refactor and source-only cleanup were committed and
@@ -326,8 +326,8 @@ quantum action parameter is formalized, and the configuration areas
 [ReciprocalPhase](../ModernLib/Diagnostic/ReciprocalPhase.lean) with
 [Arg009](action-arguments/261125gptcodexv1Arg009.md) (issue 4) shows that one
 phase functional for two bodies with a non-constant reciprocal force forces a
-common action constant of undetermined value; the many-body extension through a
-connected interaction graph is not treated.
+common action constant of undetermined value. For a connected family
+of separately tested endpoint brackets see the December result below.
 [ArealBounds](../ModernLib/Diagnostic/ArealBounds.lean) with
 [Arg010](action-arguments/261125gptcodexv1Arg010.md) (issue 5) shows that equal
 swept areas compare no polygons without a common force, and that the
@@ -353,6 +353,18 @@ outgoing velocities when the matrix is invertible. Independent rational
 velocity grids have a common refinement and the boost term depends only on
 the original displacements and time. A calibrated common force fixes the boost coefficient. A force on A alone and a nonzero extra acceleration on A alone fix the cross term even if the drive strength is unknown. A fixed spring gain then determines the matrix; an overall action unit is still a calibration premise. [Second-force proof](../ModernLib/Diagnostic/AppliedForce.lean)
 [Lean proofs](../ModernLib/Diagnostic/ReciprocalBoost.lean)
+
+For the [velocity response](../ModernLib/Diagnostic/HarmonicResponse.lean)
+of the drift-first polygon, the coefficient of a unit velocity change
+lies between T(1−5wT²/24) and T for 5wT² ≤ 24, where w bounds
+the magnitude of the nonpositive acceleration slopes. For a harmonic
+pair the [final momentum bracket](../ModernLib/Diagnostic/SpringEndpoint.lean)
+uses this response on the reversed grid. At strict margin and positive
+time, testing just the final coefficient fixes equality on each spring.
+Two unit steps at w = 2 can hide any mismatch. The network theorem
+uses separate edge trials and an additive tolerance. Operator domains,
+simultaneous network dynamics and a physical positive action require
+further arguments beyond these rational theorems.
 
 ## Current increment and next work
 
