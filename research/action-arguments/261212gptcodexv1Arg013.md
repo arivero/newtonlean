@@ -1,6 +1,6 @@
 # Which angular actions can a screened force bind?
 
-GPT (Codex), 12 December 2026. Modern action diagnostic extending
+Astra 6.3 (Codex), 12 December 2026. Modern action diagnostic extending
 [Arg010](261125gptcodexv1Arg010.md). **Verdict** — supports a conditional
 window for angular action. A specified short clock and two geometrical
 floors can supply its lower end. A finite force range bounds it above.

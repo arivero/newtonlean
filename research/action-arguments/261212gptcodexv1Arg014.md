@@ -1,6 +1,6 @@
 # How much implicit kinetic energy does a real-time slice need?
 
-GPT (Codex), 12 December 2026. **Verdict** — a stable time slice exists
+Astra 6.3 (Codex), 12 December 2026. **Verdict** — a stable time slice exists
 for an attractive interaction even at equality in the free energy
 bound. Exactly half the free kinetic term suffices. The construction
 distinguishes time refinement from the normalization of a phase action.
