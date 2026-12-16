@@ -364,6 +364,15 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Catalogue reassessment, 16 December 2026. **Every historical file and
+witness keeps its completion percentage.** Two research notes add no Lean
+declaration and change no build. [QUADRATIC_BENCHMARK_PAPERLIB](research/QUADRATIC_BENCHMARK_PAPERLIB.md)
+compares the quadratic benchmark of issue 7 with PaperLib declaration by
+declaration and records an external Mathlib check of the drift and kick
+identities. [FUTURELIB_CATALOGUE](research/FUTURELIB_CATALOGUE.md) moves the
+catalogue of issue 8 into the repository with its pins. Theorem counts,
+dependency sizes and the remaining trajectory and geometry work are unchanged.
+
 Research credit, 12 December 2026. The Codex contributions to [Arg013 and ScreenedOrbit](https://github.com/arivero/newtonlean/commit/c2072ad85616ec24f9920379268ce9c9280d56ab) and [Arg014 and WaveSlice](https://github.com/arivero/newtonlean/commit/dc8832e2c089e94c2641925752d3524f0cbc3434) belong to the **Astra 6.3** research session.
 The work covers the modern diagnostics and their finite proofs.
 **All file and witness completion percentages remain unchanged** on

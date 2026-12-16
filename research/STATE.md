@@ -388,6 +388,12 @@ covariance trace and the drift/kick comparison H2. Real wave operators
 and the Hilbert-space proof of the component inequalities remain outside
 the checked library. Localization of general interacting composites is open.
 
+[QUADRATIC_BENCHMARK_PAPERLIB](QUADRATIC_BENCHMARK_PAPERLIB.md) lists the
+PaperLib declarations behind the drift and kick of issue 7 and the missing
+glue G1–G5; [FUTURELIB_CATALOGUE](FUTURELIB_CATALOGUE.md) holds the issue 8
+catalogue and what a separate FutureLib package would need. Both are source
+comparisons outside the build.
+
 ## Current increment and next work
 
 `UniformRectangles.exhaustion` removes monotonicity from conditional rectangular
