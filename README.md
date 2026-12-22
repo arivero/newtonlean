@@ -364,6 +364,14 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Benchmark reassessment, 22 December 2026. **Every historical file and
+witness keeps its completion percentage.** One research note adds no Lean
+declaration and changes no build.
+[QUADRATIC_BENCHMARK_PROOF](research/QUADRATIC_BENCHMARK_PROOF.md) proves the
+domains, the real model and the localization bound of issue 7 by hand and
+records an external Mathlib check of its analytic step. Theorem counts,
+dependency sizes and the remaining trajectory and geometry work are unchanged.
+
 Catalogue reassessment, 16 December 2026. **Every historical file and
 witness keeps its completion percentage.** Two research notes add no Lean
 declaration and change no build. [QUADRATIC_BENCHMARK_PAPERLIB](research/QUADRATIC_BENCHMARK_PAPERLIB.md)

@@ -388,6 +388,11 @@ covariance trace and the drift/kick comparison H2. Real wave operators
 and the Hilbert-space proof of the component inequalities remain outside
 the checked library. Localization of general interacting composites is open.
 
+[QUADRATIC_BENCHMARK_PROOF](QUADRATIC_BENCHMARK_PROOF.md) completes the written
+part of issue 7: operator domains, the real model with its rational
+approximation, and a localization bound uniform in the mesh. Its formal version
+needs the glue G1 and G2 below and a companion package.
+
 [QUADRATIC_BENCHMARK_PAPERLIB](QUADRATIC_BENCHMARK_PAPERLIB.md) lists the
 PaperLib declarations behind the drift and kick of issue 7 and the missing
 glue G1–G5; [FUTURELIB_CATALOGUE](FUTURELIB_CATALOGUE.md) holds the issue 8
