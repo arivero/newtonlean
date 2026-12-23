@@ -364,6 +364,17 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Unit-of-action reassessment, 23 December 2026 (issue 9). **Every historical
+file and witness keeps its completion percentage.** Thirty-eight modern proofs
+in [UnitOfAction](ModernLib/Diagnostic/UnitOfAction.lean) check the algebraic
+steps from heat and recoil to one positive unit of action: conservation in
+single cases from the conservation of the means, the bound between the laws of
+place and momentum, Einstein's relation for the fluctuation of the energy and
+the cocycle of Weyl's phase. [Arg015](research/action-arguments/261223opus5.6v1Arg015.md)
+maps the physical premises to the hypotheses and names the steps that need real
+analysis. The module is warning-free, the ModernLib measurements are refreshed,
+and the historical trajectory and area obligations are unchanged.
+
 Benchmark reassessment, 22 December 2026. **Every historical file and
 witness keeps its completion percentage.** One research note adds no Lean
 declaration and changes no build.
@@ -715,7 +726,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 23324 | 1326 | 1660 | 1848 |
+| [ModernLib](ModernLib.lean) | 23957 | 1364 | 1698 | 1886 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

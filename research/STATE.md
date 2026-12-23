@@ -346,6 +346,13 @@ half-implicit stability threshold and a weak endpoint error on unequal
 real-time steps. The general solve and the continuum operator limit
 remain outside the rational check.
 
+For issue 9, [Arg015](action-arguments/261223opus5.6v1Arg015.md) and
+[UnitOfAction](../ModernLib/Diagnostic/UnitOfAction.lean) check the algebra of
+the argument that a body in contact with a medium of finite heat shares its
+positive unit of action. The physical premises are hypotheses. The infinite sum
+over waves, the converse from the fluctuation to Planck's law and the inequality
+with integrals need real analysis and stay outside. The value of the unit is free.
+
 [GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
 [Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
 one-dimensional rational cell weights under straight subdivision and endpoint

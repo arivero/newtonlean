@@ -42,6 +42,7 @@ and action-rescaling freedom.
 | [261201gptcodexv1Arg012.md](261201gptcodexv1Arg012.md) | GPT (Codex) | supports a common mass coefficient in the boost response | A calibrated spring allows a free relative kinetic term. Two positive matrices give the same spring motion. A specified one-body load distinguishes them even with uncalibrated amplitude, and a fixed spring gain then determines the matrix. |
 | [261212gptcodexv1Arg013.md](261212gptcodexv1Arg013.md) | GPT (Codex) | supports a conditional action window | A finite range bounds angular action above. A specified short clock, length and area bound it below. Linear stability and binding give different cutoffs. |
 | [261212gptcodexv1Arg014.md](261212gptcodexv1Arg014.md) | GPT (Codex) | supports stable subdivision at a supplied action | Half the free kinetic term suffices for energy control on every real-time grid. A single free mode attains the weak error bound. |
+| [261223opus5.6v1Arg015.md](261223opus5.6v1Arg015.md) | Claude Opus 5.6 | supports a positive unit common to all bodies in contact with a medium of finite heat; value undetermined | Conservation of the means in a lasting equilibrium holds in single cases, and the recoil of single quanta bounds the laws of place and momentum together. The algebra is checked, the physical premises are hypotheses. |
 
 ## Background reading
 
