@@ -5,9 +5,9 @@ intervals.  This file asks whether one such step consists of equal parts, and
 proves that it has no half among the motions that keep the area and respect turns.
 No limit is taken and no historical proof uses these theorems.
 
-Checked here, over every field of characteristic zero.  Two successive places `p`
-and `q` are followed by `g(q) q - p`, where `g = 2 - τ² f(r)/r` for the attraction
-`f` per mass and the interval `τ`.  The theorems use only that `g` has the same
+Checked here, over every field of characteristic zero unless stated otherwise.  Two
+successive places `p` and `q` are followed by `g(q) q - p`, where
+`g = 2 - τ² f(r)/r` for the attraction `f` per mass and the interval `τ`.  The theorems use only that `g` has the same
 value at opposite places and that all its zeros lie at one distance.  For
 `f = k/r²` this is the distance with `r³ = k τ²/2`.
 1. The rectangle.  Where `g` vanishes the push sends the body to the point opposite
@@ -18,9 +18,13 @@ value at opposite places and that all its zeros lie at one distance.  For
    short side.  If `N` equal parts make the step, each part does the same, and `N`
    is odd.  An example with whole numbers is the attraction `k/r³` with `τ² k = 1250`
    and the rectangle with the corners `(5,0)`, `(3,4)`, `(-5,0)`, `(-3,-4)`.
-3. Possibilities.  A part that only says which states are possible is a motion, if the
+3. Uniform fields.  A uniform field `x` with the potential `½ m x² + ¼ l x⁴` and pushes
+   at equal intervals has exactly one pair of states that the step exchanges.  Every
+   equal part of the step that keeps uniform fields uniform exchanges them too, and the
+   number of parts is odd.  This part is checked over the rational numbers.
+4. Possibilities.  A part that only says which states are possible is a motion, if the
    parts together give an invertible step with certainty.
-4. Amplitudes.  With amplitudes the exchange of two sides has a half, and this half
+5. Amplitudes.  With amplitudes the exchange of two sides has a half, and this half
    keeps the total weight.
 
 Provenance.  The statements follow "Newton's polygon cannot be halved"
@@ -28,7 +32,7 @@ Provenance.  The statements follow "Newton's polygon cannot be halved"
 unreviewed by persons.  The method of item 2 is known.  An odd number of cycles of an
 even length excludes a square root (Milnor, in the form given by Albers and
 Frauenfelder, arXiv:1304.4067, section 2).  Rice, Schweizer and Sklar use the same
-argument for quadratic polynomials (doi 10.2307/2321556, Lemma 6).  Item 4 is the
+argument for quadratic polynomials (doi 10.2307/2321556, Lemma 6).  Item 5 is the
 known square root of the logical NOT (Deutsch, Ekert and Lupacchini,
 arXiv:math/9911150).  The Lean statements and proofs are new to this repository and
 carry no priority claim.
@@ -468,6 +472,165 @@ theorem no_half_of_the_cube (R : State Rat → State Rat) : ¬ CentralPart cubeF
   · intro p q hp hq
     rw [cubeFactor_zero hp, cubeFactor_zero hq]
   all_goals decide +kernel
+
+/-! ### Uniform fields -/
+
+/-- One step of a uniform field `x` with the potential `½ m x² + ¼ l x⁴`, pushed at equal
+intervals with the square `t`.  A state consists of two successive values. -/
+def fieldStep (t m l : Rat) (u : Rat × Rat) : Rat × Rat :=
+  (u.2, 2 * u.2 - t * (m * u.2 + l * (u.2 * u.2 * u.2)) - u.1)
+
+-- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
+theorem fieldStep_injective (t m l : Rat) {u v : Rat × Rat}
+    (h : fieldStep t m l u = fieldStep t m l v) : u = v := by
+  have h1 : u.2 = v.2 := congrArg Prod.fst h
+  have h2 := congrArg Prod.snd h
+  simp only [fieldStep] at h2
+  rw [h1] at h2
+  exact Prod.ext (by grind) h1
+
+/-- The uniform states that return after two steps are rest and one pair `x`, `-x`. -/
+-- Modern dependency score: 1/1 (M=1, H=0; transitive project theorems/axioms).
+theorem field_returns {t m l : Rat} (ht : 0 < t) (hm : 0 ≤ m) (hl : 0 < l) {u : Rat × Rat}
+    (h : fieldStep t m l (fieldStep t m l u) = u) :
+    u = (0, 0) ∨ (u.2 = -u.1 ∧ t * (m + l * (u.1 * u.1)) = 4) := by
+  rcases u with ⟨x, y⟩
+  have h1 := congrArg Prod.fst h
+  have h2 := congrArg Prod.snd h
+  simp only [fieldStep] at h1 h2
+  rw [h1] at h2
+  have sum : t * ((x + y) * (m + l * (x * x - x * y + y * y))) = 0 := by grind
+  have sq : ∀ a : Rat, 0 ≤ a * a := by
+    intro a
+    rcases Rat.le_total (a := 0) (b := a) with h | h
+    · exact Rat.mul_nonneg h h
+    · have h1 : 0 ≤ -a := by grind
+      have h2 := Rat.mul_nonneg h1 h1
+      grind
+  rcases factor_zero sum with ht0 | hs
+  · exact absurd ht0 (by grind)
+  · by_cases hxy : x + y = 0
+    · have hy : y = -x := by grind
+      subst hy
+      by_cases hx : x = 0
+      · left
+        subst hx
+        simp
+      · right
+        refine ⟨rfl, ?_⟩
+        have : x * (4 - t * (m + l * (x * x))) = 0 := by grind
+        rcases factor_zero this with h0 | h0
+        · exact absurd h0 hx
+        · show t * (m + l * (x * x)) = 4
+          grind
+    · exfalso
+      have h3 := (factor_zero hs).resolve_left hxy
+      have q1 := sq (x - y)
+      have q2 := sq x
+      have q3 := sq y
+      have q4 : 0 ≤ x * x - x * y + y * y := by grind
+      have q5 := Rat.mul_nonneg (Rat.le_of_lt hl) q4
+      have q6 : l * (x * x - x * y + y * y) = 0 := by grind
+      have q7 := (factor_zero q6).resolve_left (by grind)
+      have q8 : x * x = 0 := by grind
+      have q9 : y * y = 0 := by grind
+      have x0 : x = 0 := by rcases factor_zero q8 with h | h <;> exact h
+      have y0 : y = 0 := by rcases factor_zero q9 with h | h <;> exact h
+      apply hxy
+      rw [x0, y0]
+      grind
+
+/-- Every equal part of the step that keeps uniform fields uniform exchanges the pair, and
+the number of parts is odd.  So the step has no half of this kind. -/
+-- Modern dependency score: 4/4 (M=4, H=0; transitive project theorems/axioms).
+theorem field_part_exchanges {t m l : Rat} (ht : 0 < t) (hm : 0 ≤ m) (hl : 0 < l)
+    {R : Rat × Rat → Rat × Rat} {N : Nat} (h : ∀ u, parts R N u = fieldStep t m l u)
+    {x : Rat} (hx : x ≠ 0) (h4 : t * (m + l * (x * x)) = 4) :
+    R (x, -x) = (-x, x) ∧ R (-x, x) = (x, -x) ∧ N % 2 = 1 := by
+  have s1 : fieldStep t m l (x, -x) = (-x, x) := by
+    simp only [fieldStep, Prod.mk.injEq, true_and]
+    grind
+  have s2 : fieldStep t m l (-x, x) = (x, -x) := by
+    simp only [fieldStep, Prod.mk.injEq, true_and]
+    grind
+  have s0 : fieldStep t m l (0, 0) = (0, 0) := by
+    simp only [fieldStep, Prod.mk.injEq, true_and]
+    grind
+  have differ : ((x, -x) : Rat × Rat) ≠ (-x, x) := by
+    intro e
+    have := congrArg Prod.fst e
+    simp only at this
+    apply hx
+    grind
+  have comm : ∀ u, R (fieldStep t m l u) = fieldStep t m l (R u) := by
+    intro u
+    rw [← h u, ← h (R u), parts_comm]
+  have pos : N ≠ 0 := by
+    intro e
+    have := h (x, -x)
+    rw [e, s1] at this
+    exact differ this
+  obtain ⟨n, hn⟩ := Nat.exists_eq_succ_of_ne_zero pos
+  have inj : ∀ u v, R u = R v → u = v := by
+    intro u v e
+    apply fieldStep_injective t m l
+    rw [← h u, ← h v, hn]
+    show parts R n (R u) = parts R n (R v)
+    rw [e]
+  have keeps : ∀ k u, R u = u → parts R k u = u := by
+    intro k u e
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+        show parts R k (R u) = u
+        rw [e]; exact ih
+  have back : fieldStep t m l (fieldStep t m l (R (x, -x))) = R (x, -x) := by
+    rw [← comm, ← comm, s1, s2]
+  have first : R (x, -x) = (-x, x) := by
+    rcases field_returns ht hm hl back with e | ⟨e1, e2⟩
+    · exfalso
+      have e' : R (-x, x) = (0, 0) := by rw [← s1, comm, e, s0]
+      exact differ (inj _ _ (e.trans e'.symm))
+    · have e3 : (t * l) * (((R (x, -x)).1 - x) * ((R (x, -x)).1 + x)) = 0 := by grind
+      have tl : t * l ≠ 0 := by
+        intro e
+        rcases factor_zero e with e | e <;> grind
+      rcases factor_zero ((factor_zero e3).resolve_left tl) with e4 | e4
+      · exfalso
+        have : R (x, -x) = (x, -x) := Prod.ext (by grind) (by rw [e1]; grind)
+        have := keeps N _ this
+        rw [h, s1] at this
+        exact differ this.symm
+      · refine Prod.ext (by show (R (x, -x)).1 = -x; grind) ?_
+        rw [e1]
+        show -(R (x, -x)).1 = x
+        grind
+  have second : R (-x, x) = (x, -x) := by
+    rw [← s1, comm, first, s2]
+  refine ⟨first, second, ?_⟩
+  have even : ∀ k, parts R (2 * k) (x, -x) = (x, -x) := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+        have e : 2 * (k + 1) = 2 * k + 1 + 1 := by omega
+        rw [e]
+        show parts R (2 * k) (R (R (x, -x))) = (x, -x)
+        rw [first, second, ih]
+  rcases Nat.mod_two_eq_zero_or_one N with hN | hN
+  · exfalso
+    have e : N = 2 * (N / 2) := by omega
+    have := even (N / 2)
+    rw [← e, h, s1] at this
+    exact differ this.symm
+  · exact hN
+
+/-- The potential `¼ x⁴` with the interval two has the pair `1`, `-1`. -/
+example (R : Rat × Rat → Rat × Rat) : ¬ ∀ u, parts R 2 u = fieldStep 4 0 1 u := by
+  intro h
+  have := (field_part_exchanges (by decide +kernel) (by decide +kernel) (by decide +kernel) h
+    (x := 1) (by decide +kernel) (by decide +kernel)).2.2
+  omega
 
 /-! ### Possibilities -/
 

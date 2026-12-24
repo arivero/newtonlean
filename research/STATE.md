@@ -357,7 +357,8 @@ with integrals need real analysis and stay outside. The value of the unit is fre
 [PolygonHalf](../ModernLib/Diagnostic/PolygonHalf.lean) show that one step of the
 polygon of Proposition I is not the double of a motion that keeps the area and
 respects turns, for every attraction by a power of the distance except the first.
-With amplitudes the exchange behind this has a half. The step from a half of the
+The same holds for a uniform field with a quartic
+interaction. With amplitudes the exchange behind this has a half. The step from a half of the
 whole motion to noncommuting place and velocity needs topology and stays outside.
 The value of the unit is free.
 

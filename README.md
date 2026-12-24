@@ -364,6 +364,13 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Uniform-field reassessment, 25 December 2026. **Every historical file and witness
+keeps its completion percentage.** Three more modern proofs in
+[PolygonHalf](ModernLib/Diagnostic/PolygonHalf.lean) carry the same argument to a
+uniform field with a quartic interaction that is pushed at equal intervals. The
+module is warning-free, the ModernLib measurements are refreshed, and the historical
+trajectory and area obligations are unchanged.
+
 Polygon-half reassessment, 24 December 2026. **Every historical file and witness
 keeps its completion percentage.** Twenty-six modern proofs in
 [PolygonHalf](ModernLib/Diagnostic/PolygonHalf.lean) check that one step of the
@@ -737,7 +744,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 24498 | 1390 | 1724 | 1912 |
+| [ModernLib](ModernLib.lean) | 24661 | 1393 | 1727 | 1915 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 
