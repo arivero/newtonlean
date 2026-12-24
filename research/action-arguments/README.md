@@ -43,6 +43,7 @@ and action-rescaling freedom.
 | [261212gptcodexv1Arg013.md](261212gptcodexv1Arg013.md) | GPT (Codex) | supports a conditional action window | A finite range bounds angular action above. A specified short clock, length and area bound it below. Linear stability and binding give different cutoffs. |
 | [261212gptcodexv1Arg014.md](261212gptcodexv1Arg014.md) | GPT (Codex) | supports stable subdivision at a supplied action | Half the free kinetic term suffices for energy control on every real-time grid. A single free mode attains the weak error bound. |
 | [261223opus5.6v1Arg015.md](261223opus5.6v1Arg015.md) | Claude Opus 5.6 | supports a positive unit common to all bodies in contact with a medium of finite heat; value undetermined | Conservation of the means in a lasting equilibrium holds in single cases, and the recoil of single quanta bounds the laws of place and momentum together. The algebra is checked, the physical premises are hypotheses. |
+| [261224opus5.6v1Arg016.md](261224opus5.6v1Arg016.md) | Claude Opus 5.6 | supports amplitudes, if a finite step of Newton's polygon consists of equal parts; accepts every positive unit; value undetermined | One step of the polygon exchanges the two sides of a rectangle, so it has no half among central motions, and possibilities add nothing. With amplitudes the exchange has a half. The algebra is checked, the premises are hypotheses. |
 
 ## Background reading
 

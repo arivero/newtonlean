@@ -364,6 +364,17 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Polygon-half reassessment, 24 December 2026. **Every historical file and witness
+keeps its completion percentage.** Twenty-six modern proofs in
+[PolygonHalf](ModernLib/Diagnostic/PolygonHalf.lean) check that one step of the
+polygon of Proposition I has no half among the motions that keep the area and
+respect turns. A rectangle around the centre is a closed path with four pushes, the
+step exchanges its two sides, and every equal part of the step has to do the same.
+[Arg016](research/action-arguments/261224opus5.6v1Arg016.md) maps the physical
+premises to the hypotheses. The module is warning-free, the ModernLib
+measurements are refreshed, and the historical trajectory and area obligations
+are unchanged.
+
 Unit-of-action reassessment, 23 December 2026 (issue 9). **Every historical
 file and witness keeps its completion percentage.** Thirty-eight modern proofs
 in [UnitOfAction](ModernLib/Diagnostic/UnitOfAction.lean) check the algebraic
@@ -726,7 +737,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 23957 | 1364 | 1698 | 1886 |
+| [ModernLib](ModernLib.lean) | 24498 | 1390 | 1724 | 1912 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

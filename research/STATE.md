@@ -353,6 +353,14 @@ positive unit of action. The physical premises are hypotheses. The infinite sum
 over waves, the converse from the fluctuation to Planck's law and the inequality
 with integrals need real analysis and stay outside. The value of the unit is free.
 
+[Arg016](action-arguments/261224opus5.6v1Arg016.md) and
+[PolygonHalf](../ModernLib/Diagnostic/PolygonHalf.lean) show that one step of the
+polygon of Proposition I is not the double of a motion that keeps the area and
+respects turns, for every attraction by a power of the distance except the first.
+With amplitudes the exchange behind this has a half. The step from a half of the
+whole motion to noncommuting place and velocity needs topology and stays outside.
+The value of the unit is free.
+
 [GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
 [Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
 one-dimensional rational cell weights under straight subdivision and endpoint
