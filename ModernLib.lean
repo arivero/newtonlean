@@ -24,6 +24,7 @@ import ModernLib.Diagnostic.ArealBounds
 import ModernLib.Diagnostic.ScreenedOrbit
 import ModernLib.Diagnostic.WaveSlice
 import ModernLib.Diagnostic.PolygonHalf
+import ModernLib.Diagnostic.PolygonEnergy
 import ModernLib.Diagnostic.UnitOfAction
 import ModernLib.Diagnostic.ConstructedHarmonicPotential
 import ModernLib.Diagnostic.CoupledPolygons

@@ -364,6 +364,12 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Bounded-energy reassessment, 26 December 2026 (issue 11). **Every historical
+file and witness retains its percentage.** The nine new theorems in
+[PolygonEnergy](ModernLib/Diagnostic/PolygonEnergy.lean) check the critical
+scaling and energy jump for a modern inverse-cube test. They leave the
+trajectory and area obligations of each edition unchanged.
+
 Uniform-field reassessment, 25 December 2026. **Every historical file and witness
 keeps its completion percentage.** Three more modern proofs in
 [PolygonHalf](ModernLib/Diagnostic/PolygonHalf.lean) carry the same argument to a
@@ -744,7 +750,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 24661 | 1393 | 1727 | 1915 |
+| [ModernLib](ModernLib.lean) | 24851 | 1402 | 1736 | 1924 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

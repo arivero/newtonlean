@@ -362,6 +362,14 @@ interaction. With amplitudes the exchange behind this has a half. The step from 
 whole motion to noncommuting place and velocity needs topology and stays outside.
 The value of the unit is free.
 
+For issue 11, [the bounded-energy argument](PolygonEnergy.md) and
+[PolygonEnergy](../ModernLib/Diagnostic/PolygonEnergy.lean) show that the
+jump in outgoing sampled energy stays uniformly positive on a family of
+shrinking rectangles. The distance between their two shapes tends to zero
+even in collision units. The formal identities use Rat. The real limits
+and the choice of observation are explained in the argument. Each step
+uses different initial data.
+
 [GalileanSliceAction](../ModernLib/Diagnostic/GalileanSliceAction.lean) and
 [Arg011](action-arguments/261201gptcodexv1Arg011.md) classify homogeneous
 one-dimensional rational cell weights under straight subdivision and endpoint
