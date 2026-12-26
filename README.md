@@ -364,6 +364,12 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Radial escape reassessment, 26 December 2026 (issue 10). **All historical
+file and witness percentages remain unchanged.** Fourteen theorems in
+[KeplerEscape](ModernLib/Diagnostic/KeplerEscape.lean) check modern
+collision intervals and outward motion. The given-trajectory and area
+arguments required by the historical witnesses still need the same work.
+
 Bounded-energy reassessment, 26 December 2026 (issue 11). **Every historical
 file and witness retains its percentage.** The nine new theorems in
 [PolygonEnergy](ModernLib/Diagnostic/PolygonEnergy.lean) check the critical
@@ -750,7 +756,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 24851 | 1402 | 1736 | 1924 |
+| [ModernLib](ModernLib.lean) | 25124 | 1416 | 1750 | 1938 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

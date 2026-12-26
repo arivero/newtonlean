@@ -169,7 +169,7 @@ The current compiled cascade (10 October, with Nine Chapters attestation and tem
 | `ClassicsLib/NineChapters/FractionRules.lean` | 10 | 10 | 10 |
 | `ClassicsLib` | 26 | 26 | 36 |
 | `BarrowLib` | 1103 | 1103 | 1103 |
-| `ModernLib` | 1402 | 1736 | 1924 |
+| `ModernLib` | 1416 | 1750 | 1938 |
 
 The README additionally lists line counts and the individual classical files.
 Reproduce the compiled measurements and check the README with:
@@ -182,7 +182,7 @@ NEWTON_CHECK_README_COUNTS=1 lake env lean research/CheckReferences.lean
 ## Provenance within each actual proof cascade
 
 The provenance census below is the earlier snapshot through Arg012.
-The 26 December compiled ModernLib row above includes 148 further theorems.
+The 26 December compiled ModernLib row above includes 162 further theorems.
 Of those, the ten in [ScreenedOrbit](ModernLib/Diagnostic/ScreenedOrbit.lean)
 are project derivations (eight public and two private). The fixed angular
 momentum criterion is sourced in [Arg013](research/action-arguments/261212gptcodexv1Arg013.md).
@@ -201,6 +201,10 @@ known, and the head of the module names its sources.
 project derivations of the critical scaling, energy jump and example from
 [issue 11](https://github.com/arivero/newtonlean/issues/11) and the
 [bounded-energy argument](research/PolygonEnergy.md).
+[KeplerEscape](ModernLib/Diagnostic/KeplerEscape.lean) supplies fourteen public
+project derivations, including the two rational replays proposed in
+[issue 10](https://github.com/arivero/newtonlean/issues/10) and the
+[escape invariant](research/KeplerEscape.md).
 The older census totals are retained for their reviewed set.
 
 These columns partition **theorem declarations**, using the same distinct

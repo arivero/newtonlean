@@ -362,6 +362,13 @@ interaction. With amplitudes the exchange behind this has a half. The step from 
 whole motion to noncommuting place and velocity needs topology and stays outside.
 The value of the unit is free.
 
+For issue 10, [the fixed-data argument](KeplerEscape.md) gives the incoming
+barriers, both mesh limits and uniqueness of the two outgoing slopes.
+[KeplerEscape](../ModernLib/Diagnostic/KeplerEscape.lean) proves the rational
+box comparisons, exclusion of sampled zero through both crossings and
+outward induction from the boxes. The initial comparison with real powers,
+the real trajectory and the limiting argument remain outside Lean.
+
 For issue 11, [the bounded-energy argument](PolygonEnergy.md) and
 [PolygonEnergy](../ModernLib/Diagnostic/PolygonEnergy.lean) show that the
 jump in outgoing sampled energy stays uniformly positive on a family of
