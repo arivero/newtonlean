@@ -364,6 +364,12 @@ unchanged; the two verification modules build without warnings. A follow-up
 replay of the pushed commit and the path dependence of the `.olean` digest
 are recorded too; the percentages are reassessed again and remain unchanged.
 
+Kepler matched-area reassessment, 27 December 2026 (issues 5, 10 and 12).
+**Every historical file and witness retains its completion percentage.**
+The [triangle limit](research/KeplerMatchedArea.md) is a modern written
+comparison for a varying family of near-collision data. It adds no Lean
+declarations and leaves the historical trajectory and area proofs open.
+
 Radial escape reassessment, 26 December 2026 (issue 10). **All historical
 file and witness percentages remain unchanged.** Fourteen theorems in
 [KeplerEscape](ModernLib/Diagnostic/KeplerEscape.lean) check modern

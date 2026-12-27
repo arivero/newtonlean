@@ -369,6 +369,14 @@ box comparisons, exclusion of sampled zero through both crossings and
 outward induction from the boxes. The initial comparison with real powers,
 the real trajectory and the limiting argument remain outside Lean.
 
+For issues 5, 10 and 12, the [Kepler matched-area comparison](KeplerMatchedArea.md)
+gives a written limit for the area covered by simultaneous connectors at
+equal fractions of flight time. Two bounded near-collision paths with
+distinct noncollinear return rays retain a positive triangle even though
+both fans vanish. Uniform integrated squared speed suffices for the cover
+with agreement at fixed dyadic times. Deriving that agreement requires
+separate mechanical control. No part of this comparison is formalized.
+
 For issue 11, [the bounded-energy argument](PolygonEnergy.md) and
 [PolygonEnergy](../ModernLib/Diagnostic/PolygonEnergy.lean) show that the
 jump in outgoing sampled energy stays uniformly positive on a family of
