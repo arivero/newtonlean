@@ -362,6 +362,14 @@ interaction. With amplitudes the exchange behind this has a half. The step from 
 whole motion to noncommuting place and velocity needs topology and stays outside.
 The value of the unit is free.
 
+For issue 14, [Arg017](action-arguments/261229gptcodexv1Arg017.md) extends
+the two-shape exchange to a continuous unitary group. Two integer tensors
+with the same divisors in every flattening give opposite outcomes after
+two steps. The pairing of intermediate amplitudes matters. The written
+proof derives the coefficient field for every dyadic root and the dimension
+needed if the parts must also be shifts for a clock. It assumes no physical
+lattice and leaves the action free. No new Lean result is claimed.
+
 For issue 10, [the fixed-data argument](KeplerEscape.md) gives the incoming
 barriers, both mesh limits and uniqueness of the two outgoing slopes.
 [KeplerEscape](../ModernLib/Diagnostic/KeplerEscape.lean) proves the rational
