@@ -81,7 +81,7 @@ private theorem outside_mechanical : ¬ Triangle a p x := by
   rintro ⟨u,v,_,_,hs,he⟩
   have he' : Fraction.equiv x.1 (Fraction.add u v) := Fraction.equiv_trans he.1 (by
     simp only [a,p,pt,o,pointScale,pointAdd,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one])
+      Int.mul_one])
   have hn : ¬ Fraction.le x.1 o := by decide
   exact hn (Fraction.le_equiv_left he' hs)
 private theorem outside_terminal : ¬ Triangle p q x := by

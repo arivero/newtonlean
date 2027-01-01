@@ -94,7 +94,7 @@ theorem pointAdd_swap (a b c d : Point) :
     pointEquiv (pointAdd (pointAdd a b) (pointAdd c d))
       (pointAdd (pointAdd a c) (pointAdd b d)) := by
   constructor <;>
-    simp only [pointAdd, Fraction.add, Fraction.equiv, Int.add_mul, Int.mul_add] <;>
+    simp only [pointAdd, Fraction.add, Fraction.equiv, Int.add_mul] <;>
     ac_nf <;> omega
 
 /-- A shared displacement cancels from a difference. -/
@@ -102,14 +102,14 @@ theorem pointSub_add_common (a b g : Point) :
     pointEquiv (pointSub (pointAdd a g) (pointAdd b g)) (pointSub a b) := by
   constructor <;>
     simp only [pointSub, pointAdd, pointNeg, Fraction.add, Fraction.equiv,
-      Int.add_mul, Int.mul_add, Int.neg_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_add, Int.neg_mul] <;>
     ac_nf <;> omega
 
 theorem pointAdd_sub_cancel (a g : Point) :
     pointEquiv (pointSub (pointAdd a g) g) a := by
   constructor <;>
     simp only [pointSub, pointAdd, pointNeg, Fraction.add, Fraction.equiv,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_mul] <;>
     ac_nf <;> omega
 
 theorem pointSub_add_add (a b x y : Point) :
@@ -117,7 +117,7 @@ theorem pointSub_add_add (a b x y : Point) :
       (pointAdd (pointSub a b) (pointSub x y)) := by
   constructor <;>
     simp only [pointSub, pointAdd, pointNeg, Fraction.add, Fraction.equiv,
-      Int.add_mul, Int.mul_add, Int.neg_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_add, Int.neg_mul] <;>
     ac_nf <;> omega
 
 theorem pointScale_sub (d : Fraction) (x y : Point) :
@@ -136,7 +136,7 @@ theorem inertialAt_zero (c w : Point) :
     pointEquiv (ZeroForce.inertialAt c w (Fraction.ofInt 0)) c := by
   constructor <;>
     simp only [ZeroForce.inertialAt, pointAdd, pointScale, Fraction.add, Fraction.mul,
-      Fraction.equiv, Fraction.ofInt, Int.zero_mul, Int.mul_one, Int.add_zero,
+      Fraction.equiv, Fraction.ofInt, Int.zero_mul, Int.add_zero,
       Int.one_mul] <;> ac_rfl
 
 theorem stateSub_add_common (a b g : State) :

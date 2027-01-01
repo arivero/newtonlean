@@ -161,7 +161,7 @@ theorem driftCap_budget (tau T L E : Fraction) (s : Point × Point)
     apply Fraction.le_equiv_right (Fraction.le_add_nonnegative F extra hextra)
     simp only [F,extra,R,driftCap,cap,norm,inverse,Fraction.equiv,Fraction.half,
       Fraction.add,Fraction.mul,Fraction.ofInt,Int.add_mul,Int.mul_add]
-    simp only [show (2:Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    simp only [show (2:Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul]
     ac_nf
   have hQ : Fraction.le (Fraction.mul (Fraction.mul (Fraction.mul T T) L) R) R.half := by
     apply Fraction.le_equiv_right (Fraction.mul_le_mul_nonnegative hquad R hR)
@@ -194,7 +194,7 @@ theorem run_norm_le_cap_at (tau : Fraction) (ht : 0 < tau.num)
       (Fraction.mul (Fraction.ofInt (2*(n:Int))) (Fraction.mul (Fraction.mul tau h.abs) E))
       (Fraction.mul (Fraction.ofInt 2)
         (Fraction.mul (Fraction.mul tau (Fraction.mul (Fraction.ofInt (n:Int)) h.abs)) E)) := by
-    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one,Int.one_mul]
+    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
     ac_nf
   have hsource := Fraction.le_equiv_left heq
     (Fraction.mul_le_mul_nonnegative_left

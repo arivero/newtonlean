@@ -127,9 +127,7 @@ theorem translated_raw_no_minimum : ¬ Minimum (translate shift rawSegment) := b
     have hd1 : Fraction.le d one := hm'.2.1
     let y : Point := (Fraction.add half d.half,m.2)
     have hde : Fraction.equiv (pointSub y shift).1 d.half := by
-      simp only [y,shift,pointSub,pointAdd,pointNeg,durationDifference,negF,
-        Fraction.equiv,Fraction.add,Fraction.half,half,Fraction.ofInt,
-        Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg]
+      simp only [y,shift,pointSub,pointAdd,pointNeg,Fraction.equiv,Fraction.add,Fraction.half,half,Int.add_mul,Int.neg_mul]
       ac_nf
       omega
     have hdh : 0 < d.half.num := by unfold Fraction.half; exact hd

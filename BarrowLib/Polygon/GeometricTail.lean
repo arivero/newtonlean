@@ -31,13 +31,13 @@ theorem tail_double (A : Fraction) (j : Nat) :
     Fraction.equiv (Fraction.add (tailCap A j) (tailCap A j))
       (doubleTail A j) := by
   simp only [tailCap, doubleTail, Fraction.equiv, Fraction.add]
-  simp only [show (2 : Int) = 1 + 1 by rfl, Int.add_mul, Int.mul_add]
+  simp only [show (2 : Int) = 1 + 1 by rfl, Int.add_mul]
   ac_nf
 
 theorem tail_add (A B : Fraction) (n : Nat) :
     Fraction.equiv (Fraction.add (tailCap A n) (tailCap B n))
       (tailCap (Fraction.add A B) n) := by
-  simp only [tailCap,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+  simp only [tailCap,Fraction.equiv,Fraction.add,Int.add_mul]
   ac_nf
 
 theorem finite_gap (x : Nat → Point × Point) (A : Fraction)

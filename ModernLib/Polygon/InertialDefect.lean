@@ -21,7 +21,7 @@ theorem inertialEdge_compose (p v : Point) (s t u : Fraction) :
   unfold Fraction.equiv Fraction.add inertialEdge det inertialAt pointAdd pointScale
     Fraction.mul Fraction.add
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.mul_add, Int.neg_mul]
   ac_nf
   omega
 
@@ -31,7 +31,7 @@ theorem inertialEdge_self (p v : Point) (s : Fraction) :
     Fraction.equiv (inertialEdge p v s s) (Fraction.ofInt 0) := by
   unfold Fraction.equiv inertialEdge det Fraction.add Fraction.mul Fraction.ofInt
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 

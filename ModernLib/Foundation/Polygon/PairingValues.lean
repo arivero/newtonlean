@@ -111,7 +111,7 @@ theorem fixed_left_bound (f : Form) (s t u : Point × Point) :
     apply Fraction.equiv_trans (Fraction.add_equiv
       (Fraction.mul_equiv (pointDistance_self_zero _) (Fraction.equiv_refl _)) (Fraction.equiv_refl _))
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,Int.one_mul,Int.mul_one]
+      Int.zero_mul,Int.zero_add,Int.one_mul]
     ac_nf
   exact Fraction.le_equiv_left (Fraction.equiv_trans (stateSub_norm_symm _ _) (scalarState_distance _ _))
     (Fraction.magnitudes.le_trans (Fraction.le_equiv_right hb hz)
@@ -153,9 +153,9 @@ theorem scaled_pairing_approximant (f : Form) (c : Fraction) (a b : EndpointCauc
   · constructor <;>
       simp only [secantName,pairingName,BinaryLift.name,secantOperation,pairingOperation,
         secantState,pointState,pairingState,constantName,
-        hscalar,hzero,pointEquiv,pointSub,pointNeg,pointAdd,pointScale,Fraction.equiv,Fraction.add,
+        hscalar,hzero,pointSub,pointNeg,pointAdd,pointScale,Fraction.equiv,Fraction.add,
         Fraction.mul,Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.neg_zero,Int.add_zero,
-        Int.zero_add,Int.mul_one,Int.one_mul]
+        Int.mul_one]
   · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 
 /-- A proved bound on the fixed input tail transfers a completed bound in

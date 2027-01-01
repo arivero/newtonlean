@@ -37,17 +37,16 @@ theorem height_zero_ray (s : Fraction) (z : Point)
   have he := collinear_scale z (ray (Fraction.ofInt 1) s) hr hd
   apply pointEquiv_trans he
   have hq : Fraction.equiv (Fraction.quotient z.1 (Fraction.ofInt 1) (by decide)) z.1 := by
-    simp only [Fraction.quotient,Fraction.equiv,Fraction.ofInt,Int.mul_one,Int.one_mul]
+    simp only [Fraction.quotient,Fraction.equiv,Fraction.ofInt,Int.mul_one]
   exact pointEquiv_trans (scale_ray _ _ _) (ray_congr_radius s
     (Fraction.equiv_trans (by
       change Fraction.equiv (Fraction.mul (Fraction.quotient z.1 (Fraction.ofInt 1) _) (Fraction.ofInt 1)) _
-      simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one,Int.one_mul]) hq))
+      simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one]) hq))
 
 theorem ray_height_zero (s R : Fraction) :
     Fraction.equiv (height s (ray R s)) (Fraction.ofInt 0) := by
   simp only [height,ray,det,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,
-    Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero]
+    Int.neg_mul,Int.one_mul,Int.mul_one,Int.zero_mul]
   ac_nf
   omega
 
@@ -67,7 +66,7 @@ theorem ray_lerp_radius (u R S s : Fraction) :
   constructor
   · exact Fraction.equiv_refl _
   · simp only [lerp,ray,affine,pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-      Int.add_mul,Int.mul_add]
+      Int.add_mul]
     ac_nf
 
 /-- Every point on the same ray between two rational points is a convex
@@ -125,14 +124,14 @@ theorem height_at_slope (p : Point) (hp : 0 < p.1.num) :
 theorem slope_le_height (s : Fraction) (p : Point) (hp : 0 < p.1.num) :
     Fraction.le (slope p hp) s ↔ Fraction.le (height s p) (Fraction.ofInt 0) := by
   simp only [slope,height,ray,det,Fraction.le,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one,Int.zero_mul]
+    Int.neg_mul,Int.one_mul,Int.mul_one,Int.zero_mul]
   ac_nf
   omega
 
 theorem height_le_slope (s : Fraction) (p : Point) (hp : 0 < p.1.num) :
     Fraction.le s (slope p hp) ↔ Fraction.le (Fraction.ofInt 0) (height s p) := by
   simp only [slope,height,ray,det,Fraction.le,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one,Int.zero_mul]
+    Int.neg_mul,Int.one_mul,Int.mul_one,Int.zero_mul]
   ac_nf
   omega
 
@@ -146,7 +145,7 @@ theorem below_cap (p q c x : Point) (s : Fraction)
   obtain ⟨r,hr,he⟩ := scale_to_cap (Fraction.ofInt 1) x.1 c.1
     ⟨by decide,by decide⟩ hx hc hcx
   have he' : Fraction.equiv (Fraction.mul r c.1) x.1 := Fraction.equiv_trans he
-    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])
+    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul])
   have hpoint : pointEquiv x (pointScale r c) :=
     pointEquiv_trans (height_zero_ray s x hxRay)
       (pointEquiv_symm (pointEquiv_trans (pointScale_congr r (height_zero_ray s c hcRay))
@@ -159,7 +158,7 @@ theorem below_cap (p q c x : Point) (s : Fraction)
     exact Fraction.le_equiv_left (Fraction.equiv_symm (Fraction.mul_add r u v))
       (Fraction.magnitudes.le_trans
         (Fraction.le_equiv_right (Fraction.mul_le_mul_nonnegative_left huv r hr.1)
-          (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one,Int.one_mul])) hr1)
+          (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one])) hr1)
   · exact pointEquiv_trans hpoint (pointEquiv_trans (pointScale_congr r hcv)
       (pointEquiv_trans (pointScale_add _ _ _)
         (pointAdd_congr (scale_assoc _ _ _) (scale_assoc _ _ _))))

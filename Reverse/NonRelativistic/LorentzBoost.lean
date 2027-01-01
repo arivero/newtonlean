@@ -73,8 +73,7 @@ theorem gamma_fibre {kappa frameV gamma : Fraction} (hkappa : kappa.num = 0)
     (h : IsLorentzFactor kappa frameV gamma) : Fraction.equiv gamma (Fraction.ofInt 1) := by
   obtain ⟨hpos, hrel⟩ := h
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, sub, neg, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.neg_zero, Int.mul_one, Int.one_mul, Int.zero_add,
-    Int.add_zero] at hrel ⊢
+    Int.zero_mul, Int.neg_zero, Int.mul_one, Int.one_mul, Int.add_zero] at hrel ⊢
   have hD : (0 : Int) < kappa.den * (frameV.den * frameV.den) :=
     Int.mul_pos kappa.den_pos (Int.mul_pos frameV.den_pos frameV.den_pos)
   have hsq : gamma.num * gamma.num = gamma.den * gamma.den := by
@@ -88,8 +87,7 @@ theorem factor_fibre_solvable {kappa : Fraction} (frameV : Fraction) (hkappa : k
     IsLorentzFactor kappa frameV (Fraction.ofInt 1) := by
   refine ⟨by decide, ?_⟩
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, sub, neg, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.neg_zero, Int.mul_one, Int.one_mul, Int.zero_add,
-    Int.add_zero]
+    Int.zero_mul, Int.neg_zero, Int.mul_one, Int.one_mul, Int.add_zero]
 
 /-- On the fibre the spatial boost is Galilean: x' = x − frameV t. -/
 theorem boost_space_fibre {kappa frameV gamma x t x' t' : Fraction} (hkappa : kappa.num = 0)
@@ -108,8 +106,7 @@ theorem boost_time_fibre {kappa frameV gamma x t x' t' : Fraction} (hkappa : kap
   have h3 : Fraction.equiv
       (Fraction.mul (Fraction.ofInt 1) (sub t (Fraction.mul kappa (Fraction.mul frameV x)))) t := by
     simp only [Fraction.equiv, Fraction.mul, Fraction.add, sub, neg, Fraction.ofInt, hkappa,
-      Int.mul_zero, Int.zero_mul, Int.neg_zero, Int.mul_one, Int.one_mul, Int.zero_add,
-      Int.add_zero]
+      Int.zero_mul, Int.neg_zero, Int.one_mul, Int.add_zero]
     ac_nf
   exact Fraction.equiv_trans h.2 (Fraction.equiv_trans h2 h3)
 

@@ -99,7 +99,7 @@ theorem add_difference (x y : Fraction) :
 theorem subtract_difference (x y : Fraction) :
     Fraction.equiv (durationDifference (durationDifference x y) y) x := by
   simp only [durationDifference, negF, Fraction.equiv, Fraction.add,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.neg_add, Int.neg_neg]
+    Int.add_mul, Int.neg_mul, Int.neg_add, Int.neg_neg]
   ac_nf
   omega
 

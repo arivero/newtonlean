@@ -164,7 +164,7 @@ theorem ratio_error (A : Fraction) (hA : 0 < A.num) (X : Fraction) :
       (Fraction.mul (HarmonicTimeComparison.durationDifference X A) ⟨A.den,A.num,hA⟩) := by
     simp only [ratioTo, HarmonicTimeComparison.durationDifference, HarmonicStability.negF,
       Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_one, Int.one_mul]
+      Int.add_mul, Int.neg_mul, Int.mul_one, Int.one_mul]
     ac_nf
   exact Fraction.equiv_trans (Fraction.abs_equiv he)
     (by

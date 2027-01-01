@@ -124,7 +124,7 @@ theorem coarse_elapsed_totalTime (h : Fraction) (n : Nat) :
         Fraction.ofInt, Int.natCast_add, Int.natCast_one,
         Int.add_mul, Int.mul_add, Int.mul_one, Int.one_mul]
       simp only [show (2 : Int) = 1 + 1 by rfl,
-        Int.add_mul, Int.mul_add, Int.mul_one, Int.one_mul]
+        Int.add_mul, Int.one_mul]
       ac_nf
 
 /-- The fine list reaches the same displayed total time. -/
@@ -142,7 +142,7 @@ private theorem smallTime_integer (w h : Fraction) (n : Nat)
   unfold SmallTime totalTime halfThreshold Fraction.le Fraction.mul Fraction.add
     Fraction.ofInt Fraction.abs at hs
   dsimp at hs
-  simp only [Int.mul_one, Int.one_mul, Int.add_zero] at hs
+  simp only [Int.mul_one, Int.one_mul] at hs
   change 2 * (2 * (n : Int) * h.num * (w.den + (w.num.natAbs : Int))) ≤
     h.den * w.den
   calc
@@ -176,7 +176,7 @@ theorem smallTime_prefix (w h : Fraction) (i n : Nat)
   unfold SmallTime totalTime halfThreshold Fraction.le Fraction.mul Fraction.add
     Fraction.ofInt Fraction.abs
   dsimp
-  simp only [Int.mul_one, Int.one_mul, Int.add_zero]
+  simp only [Int.mul_one, Int.one_mul]
   calc
     2 * (i : Int) * h.num * (w.den + (w.num.natAbs : Int)) * 2 =
         2 * (2 * (i : Int) * h.num * (w.den + (w.num.natAbs : Int))) := by ac_rfl
@@ -338,7 +338,7 @@ theorem fine_norm_bound (w h : Fraction) (s : Point × Point) :
   | 0 => by
       apply Fraction.le_of_equiv
       simp only [fineAt, fpower, Fraction.equiv, Fraction.mul, Fraction.ofInt]
-      simp only [Int.one_mul, Int.mul_one]
+      simp only [Int.one_mul]
   | n + 1 => by
       have hf := fine_cell_bound w h (fineAt w h s n)
       have hi := fine_norm_bound w h s n
@@ -346,7 +346,7 @@ theorem fine_norm_bound (w h : Fraction) (s : Point × Point) :
         (fineFactor_nonnegative w h)
       have hc := Fraction.magnitudes.le_trans hf hm
       apply Fraction.le_equiv_right hc
-      simp only [fineAt, fpower, Fraction.equiv, Fraction.mul]
+      simp only [fpower, Fraction.equiv, Fraction.mul]
       ac_nf
 
 -- Modern dependency score: 23/64 (M=23, H=41; transitive project theorems/axioms).
@@ -529,10 +529,9 @@ private theorem budget_power_bound (w h : Fraction) (s : Point × Point)
       have h₂c := Fraction.magnitudes.le_trans h₂ h₂b
       have hsum := Fraction.add_le_add h₁ h₂c
       apply Fraction.le_equiv_right hsum
-      simp only [d, r, M, errorBudget, budgetCap, count, fpower,
+      simp only [d, r, M, budgetCap, count, fpower,
         Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt]
-      simp only [Int.natCast_add, Int.natCast_one, Int.add_mul, Int.mul_add,
-        Int.one_mul, Int.mul_one]
+      simp only [Int.natCast_add, Int.natCast_one, Int.add_mul, Int.one_mul]
       ac_nf
 
 -- Modern dependency score: 27/60 (M=27, H=33; transitive project theorems/axioms).
@@ -551,7 +550,7 @@ private theorem budget_two_bound (w h : Fraction) (s : Point × Point) (n : Nat)
     exact Int.natCast_nonneg n)
   have hc := Fraction.magnitudes.le_trans h₀ h₃
   apply Fraction.le_equiv_right hc
-  simp only [budgetCap, count, Fraction.equiv, Fraction.mul, Fraction.ofInt]
+  simp only [count, Fraction.equiv, Fraction.mul, Fraction.ofInt]
   ac_nf
 
 -- Modern dependency score: 0/10 (M=0, H=10; transitive project theorems/axioms).

@@ -58,13 +58,13 @@ private theorem pf_first (k : Nat) : (pf k).1 = Fraction.ofInt 1 := by
   by_cases h0 : k=0
   · simp [pf,h0,pt]
   · by_cases h1 : k=1
-    · simp [pf,h0,h1,pt]
+    · simp [pf,h1]
     · simp [pf,h0,h1,pt]
 private theorem pfmiss : ¬ Region pf 2 xf := by
   rintro ⟨k,_,u,v,_,_,hs,hx⟩
   have he : Fraction.equiv xf.1 (Fraction.add u v) := Fraction.equiv_trans hx.1 (by
     simp only [pointAdd,pointScale,pf_first,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one])
+      Int.mul_one])
   have hb := Fraction.le_equiv_left he hs
   have hn : ¬ Fraction.le xf.1 (Fraction.ofInt 1) := by decide
   exact hn hb
@@ -109,13 +109,13 @@ private theorem pr_first (k : Nat) : (pr k).1 = Fraction.ofInt 1 := by
   by_cases h0 : k=0
   · simp [pr,h0,pt]
   · by_cases h1 : k=1
-    · simp [pr,h0,h1,pt]
+    · simp [pr,h1]
     · simp [pr,h0,h1,pt]
 private theorem prmiss : ¬ Region pr 2 xr := by
   rintro ⟨k,_,u,v,_,_,hs,hx⟩
   have he : Fraction.equiv xr.1 (Fraction.add u v) := Fraction.equiv_trans hx.1 (by
     simp only [pointAdd,pointScale,pr_first,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one])
+      Int.mul_one])
   have hb := Fraction.le_equiv_left he hs
   have hn : ¬ Fraction.le xr.1 (Fraction.ofInt 1) := by decide
   exact hn hb
@@ -164,7 +164,7 @@ private theorem pcmiss : ¬ Region pc 2 xc := by
   rintro ⟨k,_,u,v,_,_,hs,hx⟩
   have he : Fraction.equiv xc.1 (Fraction.add u v) := Fraction.equiv_trans hx.1 (by
     simp only [pointAdd,pointScale,pc_first,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one])
+      Int.mul_one])
   have hb := Fraction.le_equiv_left he hs
   have hn : ¬ Fraction.le xc.1 (Fraction.ofInt 1) := by decide
   exact hn hb

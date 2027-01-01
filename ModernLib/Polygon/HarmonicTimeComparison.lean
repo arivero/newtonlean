@@ -28,7 +28,7 @@ theorem cell_parameter_difference (w sigma tau : Fraction) (s : Point × Point) 
         pointScale (negF (Fraction.mul (durationDifference sigma tau) w))
           (pointAdd s.1 (pointScale (Fraction.add sigma tau) s.2))) := by
   constructor <;> constructor <;>
-    simp only [durationDifference, stateSub, pointEquiv, pointSub, pointNeg,
+    simp only [durationDifference, stateSub, pointSub, pointNeg,
       cell, linearField, negF, pointAdd, pointScale, Fraction.equiv,
       Fraction.add, Fraction.mul,
       Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
@@ -101,20 +101,20 @@ private theorem scalar_local_bound (a b c : Fraction)
     simpa using hcM
   have hzero : Fraction.equiv (Fraction.add M (Fraction.ofInt 0)) M := by
     unfold Fraction.equiv Fraction.add Fraction.ofInt
-    simp only [Int.mul_one, Int.zero_mul, Int.add_zero, Int.mul_zero]
+    simp only [Int.mul_one, Int.zero_mul, Int.add_zero]
   have hsecond : Fraction.le (Fraction.add M cM)
       (Fraction.add (Fraction.add M cM) cM) := by
     have hh := Fraction.add_le_add_left hz (Fraction.add M cM)
     exact Fraction.le_equiv_left (by
       simp only [Fraction.equiv, Fraction.add, Fraction.ofInt]
-      simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-        Int.mul_one, Int.one_mul]) hh
+      simp only [Int.zero_mul, Int.add_zero,
+        Int.mul_one]) hh
   have he : Fraction.equiv (Fraction.add (Fraction.add M cM) cM)
       (Fraction.mul (Fraction.add (Fraction.ofInt 1)
         (Fraction.mul (Fraction.ofInt 2) c)) M) := by
     simp only [Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt]
     simp only [show (2 : Int) = 1 + 1 by rfl]
-    simp only [Int.add_mul, Int.mul_add, Int.mul_one, Int.one_mul]
+    simp only [Int.add_mul, Int.mul_one, Int.one_mul]
     simp only [cM, Fraction.mul]
     ac_nf
   exact Fraction.le_equiv_right (Fraction.magnitudes.le_trans hfirst hsecond) he
@@ -278,10 +278,9 @@ theorem parameter_budget_power (w hσ hτ : Fraction) (s : Point × Point) :
           simp) hm
       have hsum := Fraction.add_le_add h₁ hD
       apply Fraction.le_equiv_right hsum
-      simp only [d, b, parameterErrorBudget, parameterPowerBudget,
+      simp only [d, b, parameterPowerBudget,
         fpower, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt]
-      simp only [Int.natCast_add, Int.natCast_one, Int.add_mul, Int.mul_add,
-        Int.one_mul, Int.mul_one]
+      simp only [Int.natCast_add, Int.natCast_one, Int.add_mul, Int.one_mul]
       ac_nf
 
 -- Modern dependency score: 40/111 (M=40, H=71; transitive project theorems/axioms).
@@ -311,7 +310,7 @@ theorem actual_coarse_parameter_uniform (w hσ hτ : Fraction)
   have hchain := Fraction.magnitudes.le_trans
     (Fraction.magnitudes.le_trans h₁ h₂) hn
   apply Fraction.le_equiv_right hchain
-  simp only [parameterPowerBudget, d, Fraction.equiv, Fraction.mul,
+  simp only [d, Fraction.equiv, Fraction.mul,
     Fraction.ofInt]
   ac_nf
 
@@ -404,7 +403,7 @@ theorem count_duration_difference (T U : Fraction) (j : Nat) :
   simp only [blocks, duration, durationDifference, negF, Fraction.equiv,
     Fraction.ofInt, Fraction.add, Fraction.mul, Int.natCast_pow]
   simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.one_mul, Int.mul_one]
+    Int.one_mul]
   ac_nf
 
 -- Modern dependency score: 1/18 (M=1, H=17; transitive project theorems/axioms).

@@ -21,7 +21,7 @@ def cubic (c : Fraction) : Fraction → Fraction :=
 theorem cubic_ratio (c t : Fraction) (ht : positive t) :
     equiv (ratio (cubic c) t) (add c t) := by
   simp only [ratio, dite_eq_left ht, cubic, deflectionRatio, add, mul, equiv,
-    Int.add_mul, Int.mul_add] <;> ac_nf <;> omega
+    Int.add_mul] <;> ac_nf <;> omega
 
 theorem cubic_upper (c : Fraction) : Ultimate magnitudes (fun t => add c t) c := by
   intro a b hac hcb
@@ -37,7 +37,7 @@ theorem cubic_upper (c : Fraction) : Ultimate magnitudes (fun t => add c t) c :=
     change lt (add c h) b
     unfold lt add at *
     dsimp only at *
-    simp only [Int.add_mul, Int.mul_add, Int.neg_mul] at *
+    simp only [Int.add_mul, Int.neg_mul] at *
     ac_nf at *
     omega
 

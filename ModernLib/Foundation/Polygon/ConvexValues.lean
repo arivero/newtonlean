@@ -16,7 +16,7 @@ theorem lerp_distance (a : Fraction) (ha : UnitInterval a)
       (pointAdd (pointScale (complement a) (pointSub p p'))
         (pointScale a (pointSub q q'))) := by
     constructor <;>
-      simp only [pointEquiv,lerp,pointSub,pointNeg,pointAdd,pointScale,
+      simp only [lerp,pointSub,pointNeg,pointAdd,pointScale,
         Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
         Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
   have hca : Fraction.le (complement a) (Fraction.ofInt 1) := by
@@ -43,7 +43,7 @@ theorem lerp_distance (a : Fraction) (ha : UnitInterval a)
         (Fraction.mul (Fraction.ofInt 1) (pointDistance q q')))
       (Fraction.add (pointDistance p p') (pointDistance q q')) := by
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one]
+      Int.one_mul]
   exact Fraction.magnitudes.le_trans (Fraction.le_equiv_left (pointNorm_equiv he) hb)
     (Fraction.le_equiv_right hlast hone)
 

@@ -285,7 +285,7 @@ theorem count_cellAreaBudget (C T R P V : Fraction) (j : Nat) (hT : 0 ≤ T.num)
     apply Fraction.equiv_trans (Fraction.add_equiv
       (Fraction.mul_equiv_right _ (Fraction.abs_of_nonnegative (duration T j) hT)) (Fraction.equiv_refl _))
     simp only [K,remainder,stateBudget,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.add_mul,Int.mul_add,Int.one_mul]
     ac_nf
   exact Fraction.equiv_trans (Fraction.mul_equiv_left _ hc)
     (Fraction.equiv_trans (count_remainder K T j)
@@ -413,7 +413,7 @@ theorem radial_width_bound (a : Point → Point) (C T P V : Fraction)
     apply Fraction.le_equiv_right (Fraction.magnitudes.le_trans hstep
       (Fraction.add_le_add (remainder_le_width C T j hC hT)
         (Fraction.le_of_equiv (Fraction.mul_equiv_right V (Fraction.abs_of_nonnegative _ hT)))))
-    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul]
     ac_nf
   have hhigh := det_chord_bound _ _ P _ hP hp hstep'
   have hi := Fraction.mul_le_mul_nonnegative_left (Fraction.magnitudes.le_trans hlow hhigh)
@@ -422,7 +422,7 @@ theorem radial_width_bound (a : Point → Point) (C T P V : Fraction)
     Fraction.equiv_trans (Fraction.equiv_symm (Fraction.mul_assoc _ _ _))
       (Fraction.equiv_trans (Fraction.mul_equiv_right W
         (Fraction.equiv_trans (Fraction.mul_comm _ _) (TimeCalibration.inverse_product M hM)))
-        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]))
   apply Fraction.le_equiv_right (Fraction.le_equiv_left (Fraction.equiv_symm hcancel) hi)
   simp only [slopeCoefficient,M,R,Fraction.equiv,Fraction.mul]
   ac_nf
@@ -556,7 +556,7 @@ theorem sum_half (f : Nat → Fraction) (n : Nat) :
   | zero => simp only [sum,Fraction.half,Fraction.ofInt,Fraction.equiv,Int.zero_mul]
   | succ n ih =>
     apply Fraction.equiv_trans (Fraction.add_equiv_right _ ih)
-    simp only [sum,Fraction.equiv,Fraction.add,Fraction.half,Int.add_mul,Int.mul_add]
+    simp only [sum,Fraction.equiv,Fraction.add,Fraction.half,Int.add_mul]
     ac_nf
 
 theorem areaSum_half_fan (p : Nat → Point) (n : Nat) :
@@ -566,13 +566,13 @@ theorem half_difference (A B : Fraction) :
     Fraction.equiv (durationDifference A.half B.half).abs (durationDifference A B).abs.half := by
   have he : Fraction.equiv (durationDifference A.half B.half) (durationDifference A B).half := by
     simp only [durationDifference,HarmonicStability.negF,Fraction.equiv,Fraction.add,Fraction.half,
-      Int.add_mul,Int.mul_add,Int.neg_mul]
+      Int.add_mul,Int.neg_mul]
     ac_nf
   exact Fraction.abs_equiv he
 
 theorem half_le_self (A : Fraction) (hA : 0 ≤ A.num) : Fraction.le A.half A := by
   have hp := Int.mul_nonneg hA (Int.le_of_lt A.den_pos)
-  simp only [Fraction.le,Fraction.half,show (2 : Int)=1+1 by rfl,Int.mul_add,Int.add_mul,Int.one_mul,Int.mul_one]
+  simp only [Fraction.le,Fraction.half,show (2 : Int)=1+1 by rfl,Int.mul_add,Int.add_mul,Int.one_mul]
   omega
 
 theorem vanishing_add (f g : Nat → Fraction)
@@ -786,7 +786,7 @@ theorem sampled_chord_step_bound (a : Point → Point) (C T L B P V : Fraction)
     (Fraction.add_le_add (remainder_le_width C T j d.remainder_nonnegative d.time_nonnegative)
       (Fraction.le_of_equiv he)))
   simp only [Fraction.equiv,Fraction.add,Fraction.mul]
-  simp only [Int.add_mul,Int.mul_add]
+  simp only [Int.add_mul]
   ac_nf
 
 /-- One actual square encloses every point of a filled cell patch. Its
@@ -808,7 +808,7 @@ theorem sampled_filled_patch_square (a : Point → Point) (C T L B P V : Fractio
   have hE := stateBudget_nonnegative C T j d.remainder_nonnegative d.time_nonnegative
   have hR : Fraction.equiv (Fraction.add (stateBudget C T j) S) (chordRadius C T V j) := by
     simp only [stateBudget,S,chordRadius,chordRadiusCoefficient,Fraction.equiv,Fraction.add,Fraction.mul,
-      Fraction.ofInt,Int.add_mul,Int.mul_add]
+      Fraction.ofInt,Int.add_mul]
     ac_nf
     simp only [← Int.mul_assoc]
     omega

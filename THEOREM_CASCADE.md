@@ -145,7 +145,7 @@ attestation and temporary Rat bridge.
 
 | Entry | Own | Proof tree | Import tree |
 | --- | ---: | ---: | ---: |
-| `AreaLaw.lean` | 79 | 937 | 1939 |
+| `AreaLaw.lean` | 79 | 939 | 1942 |
 | `CompositionOfMotions.lean` | 13 | 48 | 183 |
 | `LawI.lean` | 0 | 0 | 111 |
 | `LawII.lean` | 0 | 0 | 97 |
@@ -157,7 +157,7 @@ attestation and temporary Rat bridge.
 | `LemmaIII/CorollaryI.lean` | 22 | 217 | 588 |
 | `LemmaIII/CorollaryII.lean` | 2 | 70 | 590 |
 | `LemmaIII/CorollaryIII.lean` | 10 | 213 | 724 |
-| `LemmaIII/CorollaryIV.lean` | 12 | 471 | 1454 |
+| `LemmaIII/CorollaryIV.lean` | 12 | 473 | 1457 |
 | `LemmaX.lean` | 4 | 14 | 81 |
 | `LemmaX/CorollaryI.lean` | 2 | 14 | 91 |
 | `LemmaX/CorollaryII.lean` | 4 | 24 | 93 |
@@ -170,7 +170,7 @@ attestation and temporary Rat bridge.
 | `ClassicsLib/NineChapters/FractionRules.lean` | 10 | 10 | 10 |
 | `ClassicsLib` | 26 | 26 | 36 |
 | `BarrowLib` | 1103 | 1103 | 1103 |
-| `ModernLib` | 1484 | 1819 | 2006 |
+| `ModernLib` | 1488 | 1823 | 2010 |
 
 The README additionally lists line counts and the individual classical files.
 Reproduce the compiled measurements and check the README with:
@@ -213,7 +213,14 @@ lemmas. [ChordAction](ModernLib/Polygon/ChordAction.lean) has 20,
 [KeplerAction](ModernLib/Diagnostic/KeplerAction.lean) six. These use the
 finite Cauchy–Schwarz proof, the drift–kick schedule, completed region
 geometry and the two radial exit certificates. The historical proof
-trees are unchanged.
+trees are unchanged by those derivations.
+
+The subsequent warning cleanup reclassifies four existing ModernLib
+proofs as theorems. Both AreaLaw and Lemma III Corollary IV use
+`Conditions.time_nonnegative` and `Conditions.bound_nonnegative`
+transitively. Their import trees also include `ball_frame`.
+`region_frame` enters only the ModernLib row. This affects counts
+without changing any mathematical premise or the earlier provenance census.
 The older census totals are retained for their reviewed set.
 
 These columns partition **theorem declarations**, using the same distinct

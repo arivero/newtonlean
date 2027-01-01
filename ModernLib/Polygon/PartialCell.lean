@@ -123,7 +123,7 @@ private theorem zero_drift_scalar (D : Nat) (hD : 0 < D) (x y : Fraction) :
     Fraction.equiv (Fraction.add x (Fraction.mul (duration D 0 hD) y)) x := by
   unfold Fraction.equiv Fraction.add Fraction.mul duration
   dsimp
-  simp only [Int.ofNat_zero, Int.zero_mul, Int.add_zero]
+  simp only [Int.zero_mul, Int.add_zero]
   ac_rfl
 
 /-- Boundary `u = 0`: the partial position is the actual prefix vertex. -/

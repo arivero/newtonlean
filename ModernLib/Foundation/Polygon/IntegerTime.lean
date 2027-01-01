@@ -26,7 +26,7 @@ theorem dyadic_fullTime (b : Nat → Bool) (T : Fraction) (m j : Nat) :
   have hd := Fraction.mul_equiv (Fraction.equiv_refl (Fraction.ofInt (blocks j:Int)))
     (dyadic_integer_duration b T m j)
   apply Fraction.equiv_trans hd
-  simp only [fullTime,duration,blocks,Fraction.equiv,Fraction.mul,Fraction.ofInt,
+  simp only [duration,blocks,Fraction.equiv,Fraction.mul,Fraction.ofInt,
     Int.natCast_pow]
   ac_nf
 

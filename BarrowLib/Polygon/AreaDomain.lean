@@ -68,7 +68,7 @@ theorem admissible_empty : Admissible (fun _ => False) :=
 private theorem translate_inverse (p c : Point) : pointEquiv (pointSub (pointAdd p c) c) p := by
   constructor <;>
     simp only [pointSub,pointAdd,pointNeg,Fraction.equiv,Fraction.add,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+      Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
 
 theorem admissible_translation {U : Point → Prop} (hU : Admissible U) (c : Point) :
     Admissible (translate c U) := by
@@ -81,7 +81,7 @@ theorem admissible_translation {U : Point → Prop} (hU : Admissible U) (c : Poi
     have h := Fraction.add_le_add_right (hmin _ hx) c.1
     have he : Fraction.equiv (Fraction.add (pointSub x c).1 c.1) x.1 := by
       simp only [pointSub,pointAdd,pointNeg,Fraction.equiv,Fraction.add,
-        Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg]
+        Int.add_mul,Int.neg_mul]
       ac_nf
       omega
     exact Fraction.le_equiv_right h he
@@ -112,7 +112,7 @@ private theorem triangle_lower (p q : Point) (m : Fraction)
   have he' : Fraction.equiv (affine r (Fraction.ofInt 0) (affine t p.1 q.1))
       (pointScale r (lerp t p q)).1 := by
     simp only [affine,pointScale,lerp,pointAdd,Fraction.equiv,Fraction.add,Fraction.mul,
-      Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.zero_add,Int.mul_one,Int.one_mul]
+      Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.zero_add,Int.mul_one]
     ac_nf
   exact Fraction.le_equiv_right
     (Fraction.le_equiv_right (affine_lower r m _ _ hr hm (affine_lower t m _ _ ht hp hq)) he')
@@ -234,7 +234,7 @@ theorem difference_ray (r : Fraction) (hr : UnitInterval r) (hp : 0 < r.num) :
     have hd := SectorFan.triangle_left (ray one z) (ray one one) (ray one one)
       (ray r two) h (by decide) (by decide)
     simp only [TimeSubdivision.det,ray,one,two,Fraction.ofInt,Fraction.add,Fraction.mul,
-      Int.mul_one,Int.one_mul,Int.mul_neg,Int.neg_mul] at hd
+      Int.mul_one,Int.neg_mul] at hd
     have hpden : 0 < r.num * r.den := Int.mul_pos hp r.den_pos
     have hdouble : r.num * 2 * r.den = 2 * (r.num * r.den) := by ac_nf
     rw [hdouble] at hd

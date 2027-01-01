@@ -119,13 +119,13 @@ private theorem grid_width (m i : Nat) : Fraction.equiv
     (durationDifference (countTime (Fraction.ofInt 1) m i) (countTime (Fraction.ofInt 1) m (i+1)))
     (duration (Fraction.ofInt 1) m) :=
   Fraction.equiv_trans (countTime_difference (Fraction.ofInt 1) m i 1)
-    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.natCast_one])
+    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.natCast_one])
 
 private def dyadic (m : Nat) : Partition (Fraction.ofInt 0) (Fraction.ofInt 1) where
   count := blocks m
   positive_count := by unfold blocks; exact Nat.pow_pos (by decide)
   nodes := countTime (Fraction.ofInt 1) m
-  first := by simp only [countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_zero,Int.zero_mul,Int.mul_zero]
+  first := by simp only [countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_zero,Int.zero_mul]
   last := blocks_duration (Fraction.ofInt 1) m
   ordered := by
     intro i _
@@ -361,7 +361,7 @@ private def doubled (m : Nat) : Fraction := Fraction.mul (Fraction.ofInt 2) (shr
 private theorem doubled_gap (m : Nat) :
     Fraction.equiv (durationDifference (shrinking m) (doubled m)) (shrinking m) := by
   simp only [doubled,shrinking,duration,durationDifference,HarmonicStability.negF,Fraction.equiv,Fraction.add,
-    Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.add_mul,Int.mul_add,Int.neg_mul]
+    Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.add_mul,Int.neg_mul]
   ac_nf
   omega
 private theorem shrinking_ratio (m : Nat) (h : 0 < (doubled m).num) :

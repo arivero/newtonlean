@@ -47,7 +47,7 @@ theorem intervalSum_compose (a : Nat → Fraction) (lo n k : Nat) :
         (Fraction.add (intervalSum a lo n)
           (Fraction.add (intervalSum a (lo+n) k) (a ((lo+n)+k)))) := by
       simp only [Fraction.equiv,Fraction.add]
-      simp only [Int.add_mul,Int.mul_add]
+      simp only [Int.add_mul]
       ac_nf
     simpa only [intervalSum, sum, Nat.add_succ, Nat.add_assoc] using!
       Fraction.equiv_trans h hassoc
@@ -66,8 +66,7 @@ theorem det_congr {p p' q q' : Point}
 theorem sub_add (a b c d : Fraction) :
     Fraction.equiv (sub (Fraction.add a c) (Fraction.add b d))
       (Fraction.add (sub a b) (sub c d)) := by
-  simp only [sub,neg,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add,
-    Int.neg_mul,Int.mul_neg]
+  simp only [sub,neg,Fraction.equiv,Fraction.add,Int.add_mul,Int.neg_mul]
   ac_nf <;> omega
 
 theorem abs_sub_abs_le (a b : Fraction) :
@@ -162,8 +161,7 @@ theorem sum_difference (a b : Nat → Fraction) : ∀ n,
     Fraction.equiv (sub (sum a n) (sum b n)) (sum (fun i => sub (a i) (b i)) n)
   | 0 => by
       simp only [sum,sub,neg,Fraction.equiv,Fraction.add,Fraction.ofInt,
-        Int.zero_mul,Int.mul_zero,Int.neg_zero,Int.add_zero,Int.zero_add,
-        Int.one_mul,Int.mul_one]
+        Int.neg_zero,Int.add_zero,Int.mul_one]
   | n+1 => Fraction.equiv_trans (sub_add _ _ _ _)
       (Fraction.add_equiv (sum_difference a b n) (Fraction.equiv_refl _))
 
@@ -218,7 +216,7 @@ theorem sum_constant (e : Fraction) : ∀ n,
       have ih := sum_constant e n
       apply Fraction.equiv_trans (Fraction.add_equiv ih (Fraction.equiv_refl _))
       simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-        Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+        Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
       ac_nf
 
 theorem sum_error (a b : Nat → Fraction) (e : Fraction) (n : Nat)

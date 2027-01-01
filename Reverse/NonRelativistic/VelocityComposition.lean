@@ -77,7 +77,7 @@ theorem galilean_fibre {kappa v w composed : Fraction} (hkappa : kappa.num = 0)
     Fraction.equiv composed (Fraction.add v w) := by
   unfold IsCollinearComposition at h
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add, Int.add_zero] at h ⊢
+    Int.zero_mul, Int.mul_one, Int.one_mul, Int.add_zero] at h ⊢
   apply Int.eq_of_mul_eq_mul_right
     (Int.ne_of_gt (Int.mul_pos kappa.den_pos (Int.mul_pos v.den_pos w.den_pos)))
   ac_nf at h ⊢
@@ -87,7 +87,7 @@ theorem fibre_solvable {kappa : Fraction} (v w : Fraction) (hkappa : kappa.num =
     IsCollinearComposition kappa v w (Fraction.add v w) := by
   unfold IsCollinearComposition
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add, Int.add_zero]
+    Int.zero_mul, Int.mul_one, Int.one_mul, Int.add_zero]
   ac_nf
 
 /-- For a positive denominator the quotient formula satisfies the relation. -/

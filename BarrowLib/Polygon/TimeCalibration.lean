@@ -49,7 +49,7 @@ theorem velocity_le_norm_inverse (tau : Fraction) (s : Point × Point)
     (Fraction.le_add_nonnegative (Fraction.mul tau (pointNorm s.2))
       (pointNorm s.1) (pointNorm_nonnegative _)) (Fraction.add_comm _ _)
   exact Fraction.le_equiv_left (by
-    simp only [inverse,Fraction.equiv,Fraction.mul,Fraction.ofInt]
+    simp only [inverse,Fraction.equiv,Fraction.mul]
     ac_nf) (Fraction.mul_le_mul_nonnegative hv (inverse tau ht)
       (Int.le_of_lt (inverse_positive tau ht)))
 
@@ -127,7 +127,7 @@ theorem norm_rescale (c tau : Fraction) (s : Point × Point)
   apply Fraction.equiv_trans (Fraction.add_equiv (Fraction.equiv_refl _)
     (Fraction.mul_equiv (Fraction.equiv_refl _) hn))
   simp only [norm, rescaleState, inverse, Fraction.equiv, Fraction.add, Fraction.mul,
-    Int.add_mul, Int.mul_add]
+    Int.add_mul]
   ac_nf
 
 theorem amplification_rescale (c tau h L : Fraction)
@@ -143,7 +143,7 @@ theorem amplification_rescale (c tau h L : Fraction)
   apply Fraction.mul_equiv
   · apply Fraction.add_equiv (Fraction.equiv_refl _)
     apply Fraction.equiv_trans (Fraction.mul_equiv hab (Fraction.equiv_refl _))
-    simp only [rescaleConstant, inverse, Fraction.equiv, Fraction.mul]
+    simp only [inverse, Fraction.equiv, Fraction.mul]
     ac_nf
   · apply Fraction.add_equiv (Fraction.equiv_refl _)
     apply Fraction.equiv_trans (Fraction.mul_equiv
@@ -271,13 +271,13 @@ theorem distance_rescale (c tau : Fraction) (s t : Point × Point) (hc : 0 < c.n
   apply Fraction.equiv_trans (Fraction.add_equiv (Fraction.equiv_refl _)
     (Fraction.mul_equiv (Fraction.equiv_refl _) hv))
   simp only [distance,rescaleState,inverse,Fraction.equiv,Fraction.add,Fraction.mul,
-    Int.add_mul,Int.mul_add]
+    Int.add_mul]
   ac_nf
 
 theorem norm_unit_calibration (s : Point × Point) :
     Fraction.equiv (norm (Fraction.ofInt 1) s) (stateNorm s) := by
   simp only [norm,stateNorm,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.mul_one,Int.one_mul]
+    Int.one_mul]
 
 /-- The calibrated distance is a finite rescaling of the ordinary coordinate gauge. -/
 theorem distance_le_uncalibrated (tau : Fraction) (ht : 0 < tau.num)
@@ -299,7 +299,7 @@ theorem distance_le_uncalibrated (tau : Fraction) (ht : 0 < tau.num)
       (Fraction.add (Fraction.mul (Fraction.ofInt 1) (pointDistance s.1 t.1))
         (Fraction.mul tau (pointDistance s.2 t.2))) (distance tau s t) := by
     simp only [distance,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one]
+      Int.one_mul]
   have hr : Fraction.equiv
       (Fraction.add (Fraction.mul C (pointDistance s.1 t.1))
         (Fraction.mul C (pointDistance s.2 t.2)))
@@ -319,7 +319,7 @@ theorem uncalibrated_le_distance (tau : Fraction) (ht : 0 < tau.num)
   have hct : Fraction.equiv (Fraction.mul C tau)
       (Fraction.add tau (Fraction.ofInt 1)) := by
     simp only [C,inverse,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.add_mul,Int.one_mul,Int.mul_one]
     ac_nf
   have hvt : Fraction.le (Fraction.ofInt 1) (Fraction.mul C tau) :=
     Fraction.le_equiv_right (Fraction.le_add_nonnegative _ tau (Int.le_of_lt ht))
@@ -334,7 +334,7 @@ theorem uncalibrated_le_distance (tau : Fraction) (ht : 0 < tau.num)
         (Fraction.mul (Fraction.ofInt 1) (pointDistance s.2 t.2)))
       (stateDistance s t) := by
     simp only [stateDistance,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one]
+      Int.one_mul]
   have hr : Fraction.equiv
       (Fraction.add (Fraction.mul C (pointDistance s.1 t.1))
         (Fraction.mul (Fraction.mul C tau) (pointDistance s.2 t.2)))
@@ -389,7 +389,7 @@ theorem unit_tolerance (tau eps : Fraction) (ht : 0 < tau.num)
 theorem distance_unit_calibration (s t : Point × Point) :
     Fraction.equiv (distance (Fraction.ofInt 1) s t) (stateDistance s t) := by
   simp only [distance,stateDistance,Fraction.equiv,Fraction.add,Fraction.mul,
-    Fraction.ofInt,Int.one_mul,Int.mul_one]
+    Fraction.ofInt,Int.one_mul]
 
 theorem amplification_nonnegative (tau h L : Fraction)
     (ht : 0 < tau.num) (hL : 0 ≤ L.num) :
@@ -422,7 +422,7 @@ theorem one_le_amplification (tau h L : Fraction)
       (Fraction.mul
         (Fraction.add (Fraction.ofInt 1) (Fraction.mul h.abs (inverse tau ht)))
         (Fraction.ofInt 1)) := Fraction.le_equiv_right hp (by
-    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])
+    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one])
   exact Fraction.magnitudes.le_trans hp' hfirst
 
 def Window (tau h L : Fraction) (ht : 0 < tau.num) (n : Nat) : Prop :=

@@ -32,7 +32,7 @@ theorem interval_elapsed_approx (b c : Nat → Bool) (T : Fraction) (hT : 0 ≤ 
           (HarmonicTimeComparison.durationDifference (timeApprox c T m) (timeApprox b T m))).abs)
         (countTime T m (intervalCount b c m))
       exact Fraction.equiv_trans (Fraction.abs_equiv (by
-        simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+        simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
         ac_nf))
         (Fraction.equiv_trans (durationDifference_abs_symm _ _)
           (Fraction.equiv_symm he))

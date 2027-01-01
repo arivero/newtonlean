@@ -27,7 +27,7 @@ theorem coefficient_nonnegative (T L B : Fraction) (s : Point × Point)
 
 /-- Actual completed triangle/H³ differs from det(v_left,a_left)/2 by
 at most H*L*V², including the cell ending at the full endpoint. -/
--- Modern dependency score: 138/336 (M=138, H=198; transitive project theorems/axioms).
+-- Modern dependency score: 140/338 (M=140, H=198; transitive project theorems/axioms).
 theorem cell_triangle_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (hT : 0 < T.num)
@@ -83,7 +83,7 @@ theorem cell_triangle_bound (o : CentralOracle) (E0 T tau L B : Fraction)
       apply Fraction.equiv_trans (Fraction.mul_equiv (Fraction.equiv_refl _)
         (Fraction.add_equiv (Fraction.equiv_refl _) (FiniteEstimates.stateDistance_self_zero _)))
       simp only [Fraction.equiv,Fraction.mul,Fraction.add,Fraction.ofInt,
-        Int.zero_mul,Int.mul_zero,Int.zero_add,Int.add_zero,Int.one_mul,Int.mul_one]
+        Int.zero_mul,Int.add_zero,Int.mul_one]
       ac_nf) hp
   apply nameBound_mono _ _ _ _ (Fraction.le_of_equiv ?_) hb
   rw [Fraction.abs_eq_of_nonnegative q hq]
@@ -94,7 +94,7 @@ theorem cell_triangle_bound (o : CentralOracle) (E0 T tau L B : Fraction)
 /-- Uniform leading signed doubled triangle on all constructed dyadic cells.
 Unsigned triangle area has half the absolute doubled-area value; lobe and
 matched-region area require their own geometric identifications. -/
--- Modern dependency score: 141/339 (M=141, H=198; transitive project theorems/axioms).
+-- Modern dependency score: 143/341 (M=143, H=198; transitive project theorems/axioms).
 theorem normalized_triangles_converge (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (hT : 0 < T.num)

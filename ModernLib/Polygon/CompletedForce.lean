@@ -33,7 +33,7 @@ theorem sampleError_tail (o : CentralOracle) (E0 : Fraction)
   have ht := Fraction.add_le_add (Fraction.add_le_add he he) he
   apply Fraction.le_equiv_right ht
   simp only [errorCoefficient,GeometricTail.tailCap,duration,Fraction.equiv,
-    Fraction.add,Int.add_mul,Int.mul_add]
+    Fraction.add,Int.add_mul]
   ac_nf
 
 -- Modern dependency score: 5/20 (M=5, H=15; transitive project theorems/axioms).
@@ -186,7 +186,7 @@ theorem force_precision_independent (o : CentralOracle) (E0 E1 L L' : Fraction)
 def curveErrorCoefficient (A E0 L : Fraction) : Fraction :=
   Fraction.add (Fraction.mul A L) (errorCoefficient E0)
 
--- Modern dependency score: 96/267 (M=96, H=171; transitive project theorems/axioms).
+-- Modern dependency score: 98/269 (M=98, H=171; transitive project theorems/axioms).
 theorem prefix_force_bound (b : Nat → Bool) (o : CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (j : Nat) :
@@ -208,12 +208,12 @@ theorem prefix_force_bound (b : Nat → Bool) (o : CentralOracle)
     (Fraction.mul (GeometricTail.tailCap A j) L)
   apply Fraction.le_equiv_right ht
   simp only [A,curveErrorCoefficient,GeometricTail.tailCap,duration,Fraction.equiv,
-    Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    Fraction.add,Fraction.mul,Int.add_mul]
   ac_nf
 
 /-- Uniform convergence of actual polygon force samples to the force at the
 constructed completed positions. This is not yet the acceleration equation. -/
--- Modern dependency score: 97/268 (M=97, H=171; transitive project theorems/axioms).
+-- Modern dependency score: 99/270 (M=99, H=171; transitive project theorems/axioms).
 theorem prefix_force_uniform_convergence (o : CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE)

@@ -18,8 +18,7 @@ theorem affine_zero_phase (x v : Point) (t : Fraction) (ht : t.num = 0) :
     stateEquiv (affineState x v t) (x,zeroPoint) := by
   constructor
   · constructor <;> simp only [affineState, pointAdd, pointScale,
-      Fraction.equiv, Fraction.add, Fraction.mul, ht, Int.zero_mul,
-      Int.zero_add] <;> ac_nf
+      Fraction.equiv, Fraction.add, Fraction.mul, ht, Int.zero_mul] <;> ac_nf
   · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 
 -- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
@@ -27,10 +26,10 @@ theorem affine_difference (x v : Point) (t u : Fraction) :
     stateEquiv (stateSub (affineState x v t) (affineState x v u))
       (pointScale (durationDifference u t) v, zeroPoint) := by
   constructor <;> constructor <;>
-    simp only [affineState, stateSub, zeroPoint, pointEquiv, pointSub, pointNeg,
+    simp only [affineState, stateSub, zeroPoint, pointSub, pointNeg,
       pointAdd, pointScale, durationDifference, HarmonicStability.negF,
       Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_mul] <;>
     ac_nf <;> omega
 
 -- Modern dependency score: 1/13 (M=1, H=12; transitive project theorems/axioms).
@@ -51,7 +50,7 @@ theorem shift_difference (c t u : Fraction) :
       (durationDifference (durationDifference c u) (durationDifference c t))
       (durationDifference u t) := by
   simp only [durationDifference, HarmonicStability.negF, Fraction.equiv,
-    Fraction.add, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+    Fraction.add, Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 

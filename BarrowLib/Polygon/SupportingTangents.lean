@@ -24,7 +24,7 @@ theorem affine_between (a u v : Fraction) (ha : UnitInterval a)
     exact Fraction.equiv_trans
       (Fraction.equiv_symm (Fraction.add_mul (complement a) a x))
       (Fraction.equiv_trans (Fraction.mul_equiv_right x (weights_sum_one a))
-        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]))
   constructor
   · exact Fraction.le_equiv_left (Fraction.equiv_symm (hconst u))
       (Fraction.add_le_add (Fraction.magnitudes.le_refl _)
@@ -46,7 +46,7 @@ private theorem balance (s d : Fraction) (hs : 0≤s.num) (hd : 0≤d.num) :
     refine ⟨a,⟨hS,by dsimp [a]; omega⟩,?_⟩
     simp only [a,complement,Fraction.equiv,Fraction.mul]
     dsimp [S,D]
-    simp only [Int.sub_mul,Int.add_mul,Int.mul_sub,Int.mul_add]
+    simp only [Int.sub_mul,Int.add_mul,Int.mul_add]
     ac_nf
     omega
   · have hz : S=0 := by omega
@@ -165,7 +165,7 @@ theorem meeting_rectangle (p q : Point) (c : Cell p q) (x : Point)
         ⟨complement_nonnegative a ha,by dsimp [complement]; have := ha.1; omega⟩ h'
       have hs : Fraction.equiv (affine a p.1 q.1) (affine (complement a) q.1 p.1) := by
         simp only [affine,complement,Fraction.equiv,Fraction.add,Fraction.mul,
-          Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+          Int.add_mul,Int.sub_mul]
         ac_nf
         omega
       have he' := Fraction.equiv_trans he hs
@@ -177,7 +177,7 @@ theorem meeting_rectangle (p q : Point) (c : Cell p q) (x : Point)
           Fraction.le v (affine a u v) ∧ Fraction.le (affine a u v) u := by
         have hc (z : Fraction) : Fraction.equiv (affine a z z) z := by
           simp only [affine,complement,Fraction.equiv,Fraction.add,Fraction.mul,
-            Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+            Int.add_mul,Int.sub_mul]
           ac_nf
           omega
         exact ⟨Fraction.le_equiv_left (Fraction.equiv_symm (hc v))

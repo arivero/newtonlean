@@ -100,7 +100,7 @@ private theorem interior_curve_sector : sector g z quarter xMid := by
   refine ⟨eighth,by decide,by decide,one,⟨by decide,by decide⟩,?_⟩
   unfold xMid g
   constructor <;>
-    simp [pointScale,ray,pointEquiv,Fraction.equiv,Fraction.add,Fraction.mul,
+    simp [pointScale,ray,Fraction.equiv,Fraction.add,Fraction.mul,
       one,eighth,nineEight,Fraction.ofInt]
 
 private theorem interior_upper :
@@ -177,7 +177,7 @@ private theorem interior_outside_chord :
   have hw : 0 ≤ w.num := (difference_nonnegative_iff _ _).mpr hs
   have htotal : Fraction.equiv (Fraction.add u (Fraction.add w v)) one := by
     simp only [w,durationDifference,negF,Fraction.equiv,Fraction.add,one,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one]
+      Int.add_mul,Int.neg_mul,Int.one_mul,Int.mul_one]
     ac_nf
     omega
   have he : pointEquiv xMid
@@ -185,9 +185,8 @@ private theorem interior_outside_chord :
         (pointAdd (pointScale w (z,z)) (pointScale v (ray fiveFour quarter)))) := by
     apply pointEquiv_trans hx
     constructor <;>
-      simp only [pointEquiv,pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-        z,Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.zero_add,Int.add_zero,
-        Int.add_mul,Int.mul_add] <;> ac_nf
+      simp only [pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
+        z,Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.zero_add,Int.add_mul] <;> ac_nf
   have hAt := TriangleExchange.triangleAt_of_weights
     (ray one z) (z,z) (ray fiveFour quarter) xMid u w v
     hu hw hv htotal he
@@ -249,7 +248,7 @@ theorem terminal_curve_outside_mechanical_at_zero_level :
     have hc := terminal_curve_point
     have hscale : pointEquiv (pointScale one (curve quarter).1) (curve quarter).1 := by
       constructor <;>
-        simp [pointScale,pointEquiv,Fraction.equiv,Fraction.mul,one,Fraction.ofInt]
+        simp [pointScale,Fraction.equiv,Fraction.mul,one,Fraction.ofInt]
     exact pointEquiv_trans (pointEquiv_symm hc) (pointEquiv_symm hscale)
   · rintro ⟨k,hk,htri⟩
     have h : k = 0 := by change k < 1 at hk; omega

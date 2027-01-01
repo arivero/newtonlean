@@ -30,7 +30,7 @@ theorem galilean_quadratic_potential_step (m g h : Fraction) (B v : Point) :
   simp only [potentialStep,linearPotential,inertial,quadraticPosition,fallAcceleration,
     negF,pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
     Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,
-    Int.zero_mul,Int.mul_zero,Int.mul_one,Int.one_mul]
+    Int.zero_mul,Int.mul_zero,Int.mul_one]
   ac_nf <;> omega
 
 /-- Both triangle and potential drop acquire the same half, so the motion-
@@ -47,7 +47,7 @@ theorem galilean_quadratic_cross_relation (m g h : Fraction) (B v : Point) :
     fallAcceleration,det,negF,pointSub,pointNeg,pointAdd,pointScale,
     Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,Fraction.ofInt,
     Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,
-    Int.zero_mul,Int.mul_zero,Int.mul_one,Int.one_mul]
+    Int.zero_mul,Int.mul_zero,Int.mul_one]
   ac_nf <;> omega
 
 /-- The point in the potential/triangle formulas is the actual completed

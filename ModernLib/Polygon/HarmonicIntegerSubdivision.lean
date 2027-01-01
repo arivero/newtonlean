@@ -37,7 +37,7 @@ theorem split_position_identity (w a b : Fraction) (s : Point × Point) :
       (pointScale (Fraction.mul a b)
         (linearField w (cell (linearField w) a s).1)) := by
   constructor <;>
-    simp only [stateSub, cell, linearField, negF, pointEquiv, pointSub,
+    simp only [stateSub, cell, linearField, negF, pointSub,
       pointNeg, pointAdd, pointScale, Fraction.equiv, Fraction.add,
       Fraction.mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -54,7 +54,7 @@ theorem split_velocity_identity (w a b : Fraction) (s : Point × Point) :
         (pointScale (Fraction.mul b (Fraction.mul a b))
           (linearField w (linearField w (cell (linearField w) a s).1)))) := by
   constructor <;>
-    simp only [stateSub, cell, linearField, negF, pointEquiv, pointSub,
+    simp only [stateSub, cell, linearField, negF, pointSub,
       pointNeg, pointAdd, pointScale, Fraction.equiv, Fraction.add,
       Fraction.mul, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -623,7 +623,7 @@ theorem coarseBlocks_norm_bound (w h : Fraction) (k : Nat)
         (kappa_nonnegative w (integerDuration h k))
       have hbound := Fraction.magnitudes.le_trans hc hm
       apply Fraction.le_equiv_right hbound
-      simp only [coarseBlocks, integerCoarse, fpower, Fraction.equiv,
+      simp only [fpower, Fraction.equiv,
         Fraction.mul]
       ac_nf
 

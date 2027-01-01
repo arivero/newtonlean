@@ -85,7 +85,7 @@ theorem det_add_right (x v w : Point) :
     Fraction.equiv (det x (pointAdd v w)) (Fraction.add (det x v) (det x w)) := by
   unfold Fraction.equiv det pointAdd Fraction.add Fraction.mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.mul_add, Int.neg_mul]
   ac_nf
   omega
 
@@ -105,7 +105,7 @@ theorem pointSub_add_self_left_equiv (x y : Point) :
     pointEquiv (pointSub (pointAdd x y) x) y := by
   constructor <;>
     simp only [pointSub,pointAdd,pointNeg,Fraction.add,Fraction.equiv,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+      Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
 
 theorem det_congr {p p' q q' : Point}
     (hp : pointEquiv p p') (hq : pointEquiv q q') :
@@ -122,7 +122,7 @@ theorem det_congr {p p' q q' : Point}
 theorem det_add_left (q x y : Point) :
     Fraction.equiv (det (pointAdd x y) q) (Fraction.add (det x q) (det y q)) := by
   simp only [det,pointAdd,Fraction.add,Fraction.mul,Fraction.equiv,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+    Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
 
 theorem det_scale_left (d : Fraction) (q x : Point) :
     Fraction.equiv (det (pointScale d x) q) (Fraction.mul d (det x q)) := by
@@ -136,7 +136,7 @@ theorem det_scale_right (d : Fraction) (p x : Point) :
 
 theorem det_self (x : Point) : Fraction.equiv (det x x) (Fraction.ofInt 0) := by
   simp only [det,Fraction.add,Fraction.mul,Fraction.ofInt,Fraction.equiv,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+    Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
 
 /-- The two transverse coordinates recover a point after multiplication by
     the determinant of the directions. No division is used. -/
@@ -144,8 +144,8 @@ theorem det_coordinate_resolution (u v x : Point) :
     pointEquiv (pointScale (det u v) x)
       (pointSub (pointScale (det x v) u) (pointScale (det x u) v)) := by
   constructor <;>
-    simp only [pointEquiv,pointScale,pointSub,pointNeg,pointAdd,det,Fraction.equiv,Fraction.add,
-      Fraction.mul,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;>
+    simp only [pointScale,pointSub,pointNeg,pointAdd,det,Fraction.equiv,Fraction.add,
+      Fraction.mul,Int.add_mul,Int.neg_mul] <;>
     ac_nf <;> omega
 
 /-- Two independent transverse coordinates determine the point. -/

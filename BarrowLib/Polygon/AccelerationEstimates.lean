@@ -69,7 +69,7 @@ theorem velocity_remainder_from_samples (a : Point → Point) (h : Fraction)
         ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩ (inertial_step h (s.2,a s.1) n)) hc
     apply Fraction.le_equiv_right hd
     simp only [time,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
     ac_nf
 
 def source (L E t V : Fraction) : Fraction :=

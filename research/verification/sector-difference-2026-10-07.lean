@@ -77,7 +77,7 @@ example : ¬ Region p 2 x := by
   rintro ⟨k,_,u,v,_,_,hs,hx⟩
   have he : Fraction.equiv x.1 (Fraction.add u v) := Fraction.equiv_trans hx.1 (by
     simp only [p,pointAdd,pointScale,o,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one])
+      Int.mul_one])
   have hb := Fraction.le_equiv_left he hs
   have hn : ¬ Fraction.le x.1 (Fraction.ofInt 1) := by decide
   exact hn hb

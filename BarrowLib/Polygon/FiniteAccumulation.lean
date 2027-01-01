@@ -287,7 +287,7 @@ theorem errorBudget_le_constant (a : Point → Point)
         (hV n (Nat.lt_succ_self n))
       have hs := Fraction.add_le_add h₄ h₅
       apply Fraction.le_equiv_right hs
-      simp only [errorBudget, twoStepBudget, constantErrorBudget,
+      simp only [constantErrorBudget,
         uniformBlockSource, Fraction.equiv, Fraction.add, Fraction.mul]
       simp only [Int.add_mul, Int.mul_add]
       ac_nf
@@ -353,7 +353,7 @@ theorem constant_budget_power_bound (h L E B V : Fraction)
       change _ ≤ ((n + 1 : Nat) : Rat) * C * (r ^ n * r)
       change r * (constantErrorBudget h L E B V n).toRat ≤
         r * ((n : Rat) * C * r ^ n) at hm
-      simp only [factorPower, Rat.pow_succ] at hc
+      simp only [Rat.pow_succ] at hc
       simp only [r, C, blockFactor, Fraction.toRat_mul] at hm hc ⊢
       grind
 

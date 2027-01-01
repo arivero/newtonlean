@@ -163,7 +163,7 @@ theorem samples_comparison_contract (o : Oracle) (L : Fraction)
   have hs := Fraction.add_le_add (hL.2 i p q hp hq)
     (sample_point_error o i j hij q hq)
   apply Fraction.le_equiv_right (Fraction.magnitudes.le_trans ht hs)
-  simp only [Fraction.equiv, Fraction.add, Int.add_mul, Int.mul_add]
+  simp only [Fraction.equiv, Fraction.add, Int.add_mul]
   ac_nf
 
 /-- Distance is encoded by its square; no rational square root is assumed. -/

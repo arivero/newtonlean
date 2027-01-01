@@ -63,7 +63,7 @@ theorem newtonian_fibre {kappa m psq K : Fraction} (hkappa : kappa.num = 0)
   unfold RestSubtractedDispersion at h
   unfold twice
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add, Int.add_zero] at h ⊢
+    Int.mul_zero, Int.zero_mul, Int.one_mul, Int.zero_add] at h ⊢
   apply Int.eq_of_mul_eq_mul_right (Int.ne_of_gt (Int.mul_pos K.den_pos kappa.den_pos))
   ac_nf at h ⊢
 
@@ -73,7 +73,7 @@ theorem kinetic_energy_at_zero_invC {kappa m psq K : Fraction} (hm : Fraction.po
     Fraction.equiv K (Fraction.quotient psq (twice m) (twice_positive hm)) := by
   have h2 := newtonian_fibre hkappa h
   simp only [Fraction.equiv, Fraction.mul, Fraction.quotient, twice, Fraction.ofInt,
-    Int.mul_one, Int.one_mul] at h2 ⊢
+    Int.one_mul] at h2 ⊢
   ac_nf at h2 ⊢
 
 /-- The fibre relation is solvable in the rationals: p²/(2m) satisfies it. -/
@@ -81,7 +81,7 @@ theorem fibre_solvable {kappa m psq : Fraction} (hm : Fraction.positive m) (hkap
     RestSubtractedDispersion kappa m psq (Fraction.quotient psq (twice m) (twice_positive hm)) := by
   unfold RestSubtractedDispersion twice
   simp only [Fraction.equiv, Fraction.mul, Fraction.add, Fraction.quotient, Fraction.ofInt, hkappa,
-    Int.mul_zero, Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add, Int.add_zero]
+    Int.mul_zero, Int.zero_mul, Int.one_mul, Int.zero_add]
   ac_nf
 
 /-- Exact rearrangement for every kappa: 2mK + K² kappa = p². -/

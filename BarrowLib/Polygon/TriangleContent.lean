@@ -36,26 +36,26 @@ private theorem undo_translation (x c : Point) :
     pointEquiv (pointSub (pointSub x c) (pointNeg c)) x := by
   constructor <;>
     simp only [pointSub, pointAdd, pointNeg, Fraction.equiv, Fraction.add,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.neg_neg] <;>
+      Int.add_mul, Int.neg_mul, Int.neg_neg] <;>
     ac_nf <;> omega
 
 private theorem translated_y (x : Point) (H : Fraction) :
     Fraction.equiv (pointSub x (pointNeg (Fraction.ofInt 0,H))).2
       (Fraction.add H x.2) := by
   simp only [pointSub, pointAdd, pointNeg, Fraction.equiv, Fraction.add,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.neg_neg]
+    Int.add_mul, Int.neg_neg]
   ac_nf
 
 private theorem horizontal_right (x : Point) :
     Fraction.equiv (det x (Fraction.ofInt 1,Fraction.ofInt 0)) (negF x.2) := by
   simp only [det, negF, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-    Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.zero_add, Int.add_zero]
+    Int.zero_mul, Int.mul_zero, Int.mul_one, Int.zero_add]
   ac_nf
 
 private theorem horizontal_left (x : Point) :
     Fraction.equiv (det (Fraction.ofInt 1,Fraction.ofInt 0) x) x.2 := by
   simp only [det, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-    Int.zero_mul, Int.mul_zero, Int.one_mul, Int.mul_one, Int.zero_add, Int.add_zero,
+    Int.zero_mul, Int.one_mul, Int.add_zero,
     Int.neg_zero]
   ac_nf
 
@@ -115,7 +115,7 @@ private theorem ramp_parameters (r t s W : Fraction) :
   constructor
   · exact Fraction.mul_equiv_left r (RadialSector.affine_constant t W)
   · simp only [pointScale, lerp, pointAdd, Fraction.equiv, Fraction.add, Fraction.mul,
-      Fraction.ofInt, Int.mul_zero, Int.zero_mul, Int.zero_add, Int.mul_one, Int.one_mul]
+      Fraction.ofInt, Int.mul_zero, Int.zero_mul, Int.zero_add, Int.mul_one]
     ac_nf
 
 /-- A right triangle is exactly the subgraph of a nonnegative linear ramp.
@@ -134,7 +134,7 @@ theorem ramp_triangle (s W : Fraction) (hs : 0 ≤ s.num) (hW : 0 ≤ W.num) (z 
     have ht1 : Fraction.le t (Fraction.ofInt 1) := by
       simpa only [Fraction.le, Fraction.ofInt, Int.mul_one, Int.one_mul] using ht.2
     have one_mul (v : Fraction) : Fraction.equiv (Fraction.mul (Fraction.ofInt 1) v) v := by
-      simp only [Fraction.equiv, Fraction.mul, Fraction.ofInt, Int.one_mul, Int.mul_one]
+      simp only [Fraction.equiv, Fraction.mul, Fraction.ofInt, Int.one_mul]
     exact ⟨Fraction.nonnegative_equiv he'.1 hX,
       Fraction.le_equiv_left he'.1 (Fraction.le_equiv_right
         (Fraction.mul_le_mul_nonnegative hr1 W hW) (one_mul W)),
@@ -164,7 +164,7 @@ theorem ramp_area (area : AreaRules) (s W : Fraction) (hs : 0 ≤ s.num) (hW : 0
   have he : Fraction.equiv (det (W,Fraction.ofInt 0) (W,Fraction.mul s W))
       (Fraction.mul W (Fraction.mul s W)) := by
     simp only [det, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-      Int.mul_zero, Int.zero_mul, Int.neg_zero, Int.add_zero, Int.mul_one, Int.one_mul]
+      Int.zero_mul, Int.neg_zero, Int.add_zero, Int.one_mul]
     ac_nf
   have ht := area.triangle (W,Fraction.ofInt 0) (W,Fraction.mul s W)
     (Fraction.nonnegative_equiv he (Fraction.nonnegative_mul _ _ hW
@@ -247,7 +247,7 @@ theorem trapezoid_identity (W H s : Fraction) :
       (Fraction.add (Fraction.mul W H) (Fraction.mul W (Fraction.mul s W)).half)
       (Fraction.mul W (Fraction.add H (Fraction.add H (Fraction.mul s W))).half) := by
   simp only [Fraction.equiv, Fraction.add, Fraction.mul, Fraction.half,
-    show (2 : Int) = 1+1 by rfl, Int.add_mul, Int.mul_add, Int.one_mul, Int.mul_one]
+    show (2 : Int) = 1+1 by rfl, Int.add_mul, Int.mul_add, Int.one_mul]
   ac_nf
 
 /-- The trapezoid area is width times the mean of its endpoint heights,

@@ -33,16 +33,14 @@ def discretePosition (h : Fraction) (s : Point × Point) (a : Point) (n : Nat) :
 theorem discrete_zero (h : Fraction) (s : Point × Point) (a : Point) :
     pointEquiv (discretePosition h s a 0) s.1 := by
   constructor <;>
-    simp only [discretePosition,discreteWeight,inertialPosition,time,pointEquiv,
-      pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
-      Fraction.ofInt,Int.natCast_zero,Int.zero_mul,Int.mul_zero,Int.add_zero] <;> ac_nf
+    simp only [discretePosition,discreteWeight,inertialPosition,time,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
+      Fraction.ofInt,Int.natCast_zero,Int.zero_mul,Int.add_zero] <;> ac_nf
 
 theorem discrete_step (h : Fraction) (s : Point × Point) (a : Point) (n : Nat) :
     pointEquiv (discretePosition h s a (n+1))
       (pointAdd (discretePosition h s a n) (pointScale h (inertialPosition h (s.2,a) n))) := by
   constructor <;>
-    simp only [discretePosition,discreteWeight,inertialPosition,time,pointEquiv,
-      pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
+    simp only [discretePosition,discreteWeight,inertialPosition,time,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
       Fraction.ofInt,Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,
       Int.neg_mul,Int.mul_neg] <;>
     simp only [show (2 : Int)=1+1 by rfl,Int.add_mul,Int.mul_add] <;> ac_nf <;> omega
@@ -118,7 +116,7 @@ theorem discrete_quadratic_offset (h : Fraction) (s : Point × Point) (a : Point
       (pointScale (Fraction.mul (time h n) h).half a) := by
   constructor <;>
     simp only [quadraticPosition,discretePosition,discreteWeight,inertialPosition,
-      pointEquiv,pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,
+      pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,
       Fraction.add,Fraction.mul,Fraction.half,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;>
     ac_nf <;> omega
 

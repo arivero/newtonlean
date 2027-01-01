@@ -116,7 +116,7 @@ private theorem triangle_cell_ball (p q x : Point) (R delta : Fraction)
         (Fraction.mul (Fraction.ofInt 1) delta))
       (Fraction.add delta (duration R j)) := by
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,duration,
-      Int.add_mul,Int.mul_add]
+      Int.add_mul]
     ac_nf
   exact Fraction.le_equiv_right (Fraction.magnitudes.le_trans hraw hmul) htarget
 

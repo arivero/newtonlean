@@ -87,7 +87,7 @@ theorem left_time_coordinate (T : Fraction) (hT : 0 ≤ T.num) :
 -- Modern dependency score: 0/1 (M=0, H=1; transitive project theorems/axioms).
 theorem right_ticks (j : Nat) : ticks rightAddress j + 1 = blocks j := by
   induction j with
-  | zero => simp [ticks, rightAddress, bit, blocks]
+  | zero => simp [ticks, blocks]
   | succ j ih =>
       rw [ticks, blocks_succ]
       simp only [rightAddress, bit, ite_true]
@@ -106,7 +106,7 @@ theorem right_time_difference (T : Fraction) (j : Nat) :
     exact hr'
   simp only [timeApprox, durationDifference, negF, Fraction.equiv,
     Fraction.add, Fraction.mul, Fraction.ofInt, duration]
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.neg_mul]
   rw [← hk]
   simp only [Int.add_mul, Int.mul_add, Int.one_mul, Int.mul_one]
   ac_nf <;> omega

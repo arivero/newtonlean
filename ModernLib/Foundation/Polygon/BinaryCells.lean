@@ -21,7 +21,7 @@ theorem coarse_upper (b : Nat → Bool) (T : Fraction) (m : Nat) :
     Fraction.equiv (Fraction.add (timeApprox b T m) (duration T m))
       (Fraction.mul (Fraction.ofInt ((ticks b m+1:Int))) (duration T m)) := by
   simp only [timeApprox, Fraction.equiv, Fraction.add, Fraction.mul,
-    Fraction.ofInt, Int.add_mul, Int.mul_add]
+    Fraction.ofInt, Int.add_mul]
   ac_nf
 
 -- Modern dependency score: 7/51 (M=7, H=44; transitive project theorems/axioms).
@@ -40,10 +40,10 @@ theorem coarse_two_step (b : Nat → Bool) (T : Fraction) (m : Nat) :
       (Fraction.add (Fraction.add (timeApprox b T m) (duration T m)) (duration T m))
       (Fraction.mul (Fraction.ofInt ((ticks b m+2:Int))) (duration T m)) := by
   simp only [timeApprox, Fraction.equiv, Fraction.add, Fraction.mul,
-    Fraction.ofInt, Int.add_mul, Int.mul_add]
-  simp only [show (2:Int)=1+1 by rfl, Int.mul_add, Int.mul_one]
+    Fraction.ofInt, Int.add_mul]
+  simp only [show (2:Int)=1+1 by rfl]
   ac_nf
-  simp only [Int.mul_add, Int.mul_one, Int.add_mul]
+  simp only [Int.mul_add, Int.mul_one]
   ac_nf
 
 -- Modern dependency score: 10/56 (M=10, H=46; transitive project theorems/axioms).

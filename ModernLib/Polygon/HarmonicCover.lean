@@ -181,7 +181,7 @@ private theorem full_drift_le (h : Fraction) (s t : Point × Point)
   simp only [fullDriftBudget, two, four, Fraction.equiv, Fraction.add,
     Fraction.mul, Fraction.ofInt]
   simp only [show (4 : Int) = 2 + 2 by rfl,
-    Int.add_mul, Int.mul_add]
+    Int.add_mul]
   ac_nf
 
 def coarseStart (w h : Fraction) (s : Point × Point) (i : Nat) : Point :=
@@ -383,7 +383,7 @@ theorem coverBudget_formula (w h : Fraction) (s : Point × Point) (n : Nat) :
   have harea := Fraction.mul_equiv (Fraction.equiv_refl (Fraction.ofInt 4)) hsq
   have hbudget := Fraction.mul_equiv (Fraction.equiv_refl (Fraction.ofInt (n : Int))) harea
   apply Fraction.equiv_trans hbudget
-  simp only [coverBudget, squareArea, R, Q, M, totalTime,
+  simp only [totalTime,
     Fraction.equiv, Fraction.mul, Fraction.ofInt]
   simp only [show (4 : Int) = 2 * 2 by rfl]
   ac_nf

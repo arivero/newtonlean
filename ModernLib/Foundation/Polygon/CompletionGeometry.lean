@@ -70,8 +70,8 @@ theorem position_distance_zero (s : Point × Point) :
     (pointNorm s.1)
   simp only [distance,HarmonicComparison.stateSub,pointSub,
     pointAdd,pointNeg,stateNorm,pointNorm,Fraction.equiv,Fraction.add,Fraction.abs,Fraction.ofInt,
-    Int.zero_mul,Int.mul_zero,Int.add_zero,Int.natAbs_zero,Int.ofNat_zero,Int.neg_zero,
-    Int.mul_one,Int.one_mul]
+    Int.zero_mul,Int.add_zero,Int.natAbs_zero,Int.ofNat_zero,Int.neg_zero,
+    Int.mul_one]
 
 /-- A finite coordinate band is closed under Cauchy realization. The inner
 bound excludes every smaller closed ball, without adding a completed norm. -/

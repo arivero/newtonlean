@@ -49,7 +49,7 @@ theorem pointNorm_add_le (p q : Point) :
     (Fraction.abs_add_le p.2 q.2)
   apply Fraction.le_equiv_right h
   simp only [Fraction.equiv, Fraction.add, pointNorm]
-  simp only [Int.add_mul, Int.mul_add]
+  simp only [Int.add_mul]
   ac_nf
 
 theorem pointNorm_scale (d : Fraction) (p : Point) :
@@ -66,7 +66,7 @@ theorem stateNorm_add_le (s t : Point × Point) :
     (pointNorm_add_le s.2 t.2)
   apply Fraction.le_equiv_right h
   simp only [Fraction.equiv, Fraction.add, stateNorm]
-  simp only [Int.add_mul, Int.mul_add]
+  simp only [Int.add_mul]
   ac_nf
 
 theorem stateNorm_scale (d : Fraction) (s : Point × Point) :

@@ -36,10 +36,12 @@ structure Conditions (o : CentralOracle) (E0 T tau L B : Fraction)
 namespace Conditions
 variable {o : CentralOracle} {E0 T tau L B : Fraction} {s : Point × Point} {hE : 0 < E0.num}
 
-def time_nonnegative (d : Conditions o E0 T tau L B s hE) : 0 ≤ T.num :=
+-- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
+theorem time_nonnegative (d : Conditions o E0 T tau L B s hE) : 0 ≤ T.num :=
   d.frame.time_nonnegative
 
-def bound_nonnegative (d : Conditions o E0 T tau L B s hE) : 0 ≤ B.num :=
+-- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
+theorem bound_nonnegative (d : Conditions o E0 T tau L B s hE) : 0 ≤ B.num :=
   d.frame.bound_nonnegative
 
 -- Modern dependency score: 12/60 (M=12, H=48; transitive project theorems/axioms).
@@ -58,14 +60,14 @@ theorem run_region (d : Conditions o E0 T tau L B s hE)
     o.region (BoundedIteration.run (field o E0 hE j) h s n).1 :=
   d.frame.contains_band _ (d.run_band j h hh n hn)
 
--- Modern dependency score: 13/62 (M=13, H=49; transitive project theorems/axioms).
+-- Modern dependency score: 14/63 (M=14, H=49; transitive project theorems/axioms).
 theorem actual_samples (d : Conditions o E0 T tau L B s hE) (j : Nat) :
     BoundedIteration.BoundedSamples (field o E0 hE j) (duration T j) s B (blocks j) :=
   RegionConfinement.run_bounded_samples o.region T B _ _ s d.frame _
     (sample_central o _) (d.samples_on_band j) (duration T j) d.time_nonnegative (blocks j)
     (Fraction.le_of_equiv (blocks_duration T j))
 
--- Modern dependency score: 14/64 (M=14, H=50; transitive project theorems/axioms).
+-- Modern dependency score: 15/65 (M=15, H=50; transitive project theorems/axioms).
 theorem coarse_samples (d : Conditions o E0 T tau L B s hE) (j : Nat) :
     BoundedIteration.BoundedSamples (field o E0 hE j)
       (Fraction.add (duration T (j+1)) (duration T (j+1))) s B (blocks j) :=
@@ -120,7 +122,7 @@ theorem local_contract (o : CentralOracle) (E0 T tau L B : Fraction)
       (Fraction.add (Fraction.mul L (FiniteEstimates.pointDistance p q)) (sampleError o E0 hE j)) :=
   samples_comparison_contract o.toOracle L d.lipschitz _ _ (Nat.le_refl _) p q hp hq
 
--- Modern dependency score: 15/68 (M=15, H=53; transitive project theorems/axioms).
+-- Modern dependency score: 17/70 (M=17, H=53; transitive project theorems/axioms).
 theorem coarse_velocity (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j k : Nat) (hk : k < blocks j) :
@@ -138,7 +140,7 @@ theorem coarse_velocity (o : CentralOracle) (E0 T tau L B : Fraction)
     (Fraction.le_of_equiv (coarse_time T j))
   exact BoundedIteration.velocity_bound_at_time _ _ s B T hh d.bound_nonnegative k hb ht
 
--- Modern dependency score: 1/23 (M=1, H=22; transitive project theorems/axioms).
+-- Modern dependency score: 2/24 (M=2, H=22; transitive project theorems/axioms).
 theorem fine_window (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -149,7 +151,7 @@ theorem fine_window (o : CentralOracle) (E0 T tau L B : Fraction)
   exact TimeCalibration.window_of_elapsed _ _ T _ d.calibration_positive d.lipschitz.1 _
     (Fraction.le_of_equiv ht) d.window
 
--- Modern dependency score: 1/23 (M=1, H=22; transitive project theorems/axioms).
+-- Modern dependency score: 2/24 (M=2, H=22; transitive project theorems/axioms).
 theorem coarse_window (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -164,7 +166,7 @@ theorem coarse_window (o : CentralOracle) (E0 T tau L B : Fraction)
     (Fraction.le_of_equiv ht) d.window
 
 /-- Actual prefix comparison with a full-window budget, including representation error. -/
--- Modern dependency score: 24/154 (M=24, H=130; transitive project theorems/axioms).
+-- Modern dependency score: 26/156 (M=26, H=130; transitive project theorems/axioms).
 theorem paired_finite_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n ≤ blocks j) :
@@ -225,7 +227,7 @@ theorem paired_finite_bound (o : CentralOracle) (E0 T tau L B : Fraction)
   exact Fraction.magnitudes.le_trans hb (Fraction.add_le_add
     (Fraction.mul_le_mul_nonnegative hc _ hs) (Fraction.mul_le_mul_nonnegative hc _ he))
 
--- Modern dependency score: 25/155 (M=25, H=130; transitive project theorems/axioms).
+-- Modern dependency score: 27/157 (M=27, H=130; transitive project theorems/axioms).
 theorem adjacent_finite_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -246,7 +248,7 @@ theorem adjacent_finite_bound (o : CentralOracle) (E0 T tau L B : Fraction)
   exact hb
 
 /-- The same mesh estimate holds uniformly at every paired prefix. -/
--- Modern dependency score: 26/159 (M=26, H=133; transitive project theorems/axioms).
+-- Modern dependency score: 28/161 (M=28, H=133; transitive project theorems/axioms).
 theorem paired_mesh_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n ≤ blocks j) :
@@ -269,13 +271,13 @@ theorem paired_mesh_bound (o : CentralOracle) (E0 T tau L B : Fraction)
   have hsmall1 : TimeCalibration.Window tau h L d.calibration_positive 1 := by
     apply TimeCalibration.window_of_elapsed _ _ T _ d.calibration_positive d.lipschitz.1 1 _ d.window
     exact Fraction.le_equiv_left (by
-      simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.natCast_one]) hHT
+      simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.natCast_one]) hHT
   have hpow := TimeCalibration.amplification_power_le_two tau h L
     d.calibration_positive d.lipschitz.1 1 hsmall1
   have hK : Fraction.le (TimeCalibration.amplification tau h L d.calibration_positive)
       (Fraction.ofInt 2) := Fraction.le_equiv_left (by
     simp only [HarmonicAccumulation.fpower,Fraction.equiv,Fraction.mul,Fraction.ofInt,
-      Int.one_mul,Int.mul_one]) hpow
+      Int.mul_one]) hpow
   have hsrc := CalibratedRefinement.blockSource_bound tau d.calibration_positive h T L E B V
     d.lipschitz.1 (sampleError_nonnegative o E0 hE j) d.bound_nonnegative hHT hK
   have hm := Fraction.mul_le_mul_nonnegative_left hsrc
@@ -288,10 +290,10 @@ theorem paired_mesh_bound (o : CentralOracle) (E0 T tau L B : Fraction)
   apply Fraction.le_equiv_right hb
   simp only [h,E,V,blocks,duration,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
     Int.natCast_pow,Int.pow_succ,show (7 : Int) = 5+1+1 by rfl,
-    Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    Int.add_mul,Int.mul_add,Int.one_mul]
   ac_nf
 
--- Modern dependency score: 27/160 (M=27, H=133; transitive project theorems/axioms).
+-- Modern dependency score: 29/162 (M=29, H=133; transitive project theorems/axioms).
 theorem adjacent_mesh_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -331,7 +333,7 @@ theorem weightedCoefficient_nonnegative (E0 T tau L B : Fraction) (s : Point × 
         (Int.le_of_lt hE)))
 
 /-- Geometric force precision and actual mesh consistency give a derived adjacent tail. -/
--- Modern dependency score: 30/163 (M=30, H=133; transitive project theorems/axioms).
+-- Modern dependency score: 32/165 (M=32, H=133; transitive project theorems/axioms).
 theorem paired_weighted_tail (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n ≤ blocks j) :
@@ -345,7 +347,7 @@ theorem paired_weighted_tail (o : CentralOracle) (E0 T tau L B : Fraction)
       (Fraction.mul (Fraction.ofInt 3) (GeometricTail.tailCap E0 j)) := by
     apply Fraction.le_equiv_right he
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      show (3 : Int) = 1+1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      show (3 : Int) = 1+1+1 by rfl,Int.add_mul,Int.one_mul]
     ac_nf
   have hm := Fraction.mul_le_mul_nonnegative_left
     (Fraction.mul_le_mul_nonnegative_left he3 (Fraction.mul tau T)
@@ -358,10 +360,10 @@ theorem paired_weighted_tail (o : CentralOracle) (E0 T tau L B : Fraction)
   apply Fraction.le_equiv_right hb
   simp only [weightedCoefficient,GeometricTail.tailCap,duration,Fraction.equiv,
     Fraction.add,Fraction.mul,Fraction.ofInt,Int.pow_succ,
-    show (42 : Int) = 7*3*2 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    show (42 : Int) = 7*3*2 by rfl,Int.add_mul,Int.one_mul]
   ac_nf
 
--- Modern dependency score: 31/164 (M=31, H=133; transitive project theorems/axioms).
+-- Modern dependency score: 33/166 (M=33, H=133; transitive project theorems/axioms).
 theorem adjacent_weighted_tail (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -387,7 +389,7 @@ theorem coefficient_nonnegative (E0 T tau L B : Fraction) (s : Point × Point)
     (Fraction.nonnegative_add _ _ (by decide) (Int.le_of_lt tau.den_pos))
     (weightedCoefficient_nonnegative E0 T tau L B s hE hT ht hL hB)
 
--- Modern dependency score: 32/166 (M=32, H=134; transitive project theorems/axioms).
+-- Modern dependency score: 34/168 (M=34, H=134; transitive project theorems/axioms).
 theorem adjacent_tail (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -424,7 +426,7 @@ noncomputable def endpointValue (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE) : Value :=
   realize (endpointName o E0 T tau L B s hE d)
 
--- Modern dependency score: 53/201 (M=53, H=148; transitive project theorems/axioms).
+-- Modern dependency score: 55/203 (M=55, H=148; transitive project theorems/axioms).
 theorem approximants_converge (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (eps : Fraction) (heps : 0 < eps.num) :
@@ -438,7 +440,7 @@ theorem zero_time_endpoint (o : CentralOracle) (E0 T : Fraction)
     stateEquiv (endpoint o E0 T hE s j) s :=
   BoundedIteration.zero_duration_run (field o E0 hE j) (duration T j) hT s (blocks j)
 
--- Modern dependency score: 47/202 (M=47, H=155; transitive project theorems/axioms).
+-- Modern dependency score: 49/204 (M=49, H=155; transitive project theorems/axioms).
 theorem zero_time_value (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (hT : T.num = 0) : endpointValue o E0 T tau L B s hE d = embed s := by

@@ -226,7 +226,7 @@ theorem actual_uniform_error_at (tau : Fraction) (ht : 0 < tau.num)
     have hm := Fraction.mul_le_mul_nonnegative_left hb K hK
     have h1 : Fraction.le (Fraction.ofInt 1) (Fraction.mul K (Fraction.ofInt 1)) :=
       Fraction.le_equiv_right hb (by
-        simp only [K,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])
+        simp only [K,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one])
     exact Fraction.magnitudes.le_trans h1 hm
   have hp := Fraction.le_equiv_left (FiniteFactorProducts.fpower_square K n)
     (TimeCalibration.amplification_power_le_two tau h L ht hL (2*n) hs)
@@ -298,7 +298,7 @@ theorem blockSource_bound (tau : Fraction) (ht : 0 < tau.num)
   apply Fraction.le_equiv_right (Fraction.le_equiv_right hsum he)
   simp only [S,W,H,consistencyCoefficient,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
     show (5 : Int) = 2+1+1+1 by rfl,
-    Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    Int.add_mul,Int.mul_add,Int.one_mul]
   ac_nf
 
 theorem coarseAt_eq_run (a : Point → Point) (h : Fraction) (s : Point × Point) :

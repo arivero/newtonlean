@@ -24,7 +24,7 @@ private def oracle : CentralOracle where
       exact Fraction.le_of_equiv (HarmonicAccumulation.stateSub_self_norm_zero _) }
   inward := fun _ _ => ⟨one,by decide,⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩⟩
 
-private def frame : Frame oracle.region eighth two quarter two initial where
+private theorem frame : Frame oracle.region eighth two quarter two initial where
   time_nonnegative := by decide
   bound_nonnegative := by decide
   inner_zero_or_speed_positive := Or.inr (by decide)

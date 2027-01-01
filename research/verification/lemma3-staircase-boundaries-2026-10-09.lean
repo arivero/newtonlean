@@ -147,7 +147,7 @@ private theorem grid_width (m i : Nat) :
     Fraction.equiv (durationDifference (countTime one m i) (countTime one m (i+1)))
       (duration one m) := by
   exact Fraction.equiv_trans (countTime_difference one m i 1)
-    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.natCast_one])
+    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.natCast_one])
 
 private def dyadic (m : Nat) : Partition z one where
   count := blocks m

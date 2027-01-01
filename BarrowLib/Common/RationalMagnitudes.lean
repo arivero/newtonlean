@@ -279,7 +279,7 @@ theorem square_ratio (k t : Fraction) (ht : positive t) :
 theorem add_assoc (a b c : Fraction) : equiv (add (add a b) c) (add a (add b c)) := by
   unfold equiv add
   dsimp
-  simp only [Int.add_mul, Int.mul_add]
+  simp only [Int.add_mul]
   ac_rfl
 
 theorem mul_assoc (a b c : Fraction) : equiv (mul (mul a b) c) (mul a (mul b c)) := by
@@ -459,7 +459,7 @@ theorem add_mul (a b c : Fraction) :
       (add (mul a c) (mul b c)) := by
   unfold equiv add mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add]
+  simp only [Int.add_mul]
   try ac_nf
 
 theorem le_add_cancel_left (z a b : Fraction)
@@ -490,7 +490,7 @@ theorem add_lt_add_left {a b : Fraction}
   have hm := Int.mul_lt_mul_of_pos_right hab hp
   unfold lt add at *
   dsimp at *
-  simp only [Int.add_mul, Int.mul_add] at *
+  simp only [Int.add_mul] at *
   have he₁ : c.num * a.den * (c.den * b.den) =
       c.num * b.den * (c.den * a.den) := by ac_rfl
   have he₂ : a.num * c.den * (c.den * b.den) =

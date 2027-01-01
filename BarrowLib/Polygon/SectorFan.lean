@@ -88,8 +88,7 @@ theorem unsigned_triangle_area (area : AreaRules) (p q : Point) :
   · let neg : Fraction := ⟨-(det p q).num,(det p q).den,(det p q).den_pos⟩
     have hn : 0 ≤ neg.num := by dsimp [neg]; omega
     have he : Fraction.equiv (det q p) neg := by
-      simp only [neg,det,Fraction.equiv,Fraction.add,Fraction.mul,Int.neg_mul,Int.mul_neg,
-        Int.neg_add,Int.add_mul,Int.mul_add,Int.neg_neg]
+      simp only [neg,det,Fraction.equiv,Fraction.add,Fraction.mul,Int.neg_mul,Int.neg_add,Int.add_mul,Int.neg_neg]
       ac_nf
     have habs : Fraction.equiv neg (det p q).abs :=
       Fraction.equiv_trans (Fraction.equiv_symm (Fraction.abs_of_nonnegative neg hn))
@@ -107,7 +106,7 @@ def slope (p : Point) (hp : 0 < p.1.num) : Fraction :=
 theorem slope_order (p q : Point) (hp : 0 < p.1.num) (hq : 0 < q.1.num) :
     Fraction.le (slope p hp) (slope q hq) ↔ 0 ≤ (det p q).num := by
   simp only [slope, Fraction.le, det, Fraction.add, Fraction.mul,
-    Int.neg_mul, Int.mul_neg]
+    Int.neg_mul]
   ac_nf
   omega
 

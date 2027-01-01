@@ -55,7 +55,7 @@ theorem velocity_bound (a : Point → Point) (h : Fraction) (s : Point × Point)
   | zero =>
       apply Fraction.le_of_equiv
       simp only [run, time, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-        Int.natCast_zero, Int.zero_mul, Int.mul_zero, Int.add_zero, Int.one_mul, Int.mul_one]
+        Int.natCast_zero, Int.zero_mul, Int.add_zero, Int.one_mul]
       ac_nf
   | succ n ih =>
       have hb0 : BoundedSamples a h s B n := fun i hi => hb i (by omega)
@@ -69,8 +69,7 @@ theorem velocity_bound (a : Point → Point) (h : Fraction) (s : Point × Point)
           (Fraction.equiv_refl (Fraction.add (pointNorm s.2) (Fraction.mul (time h n) B)))
           (Fraction.mul_equiv (Fraction.abs_of_nonnegative h hh) (Fraction.equiv_refl B)))
         simp only [time, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
-          Int.natCast_add, Int.natCast_one, Int.add_mul, Int.mul_add,
-          Int.one_mul, Int.mul_one]
+          Int.natCast_add, Int.natCast_one, Int.add_mul, Int.one_mul]
         ac_nf
       exact Fraction.le_equiv_right (Fraction.magnitudes.le_trans hc hi) he
 
@@ -99,7 +98,7 @@ theorem position_cap_step (h P V B : Fraction) (n : Nat)
   apply Fraction.le_equiv_right (Fraction.le_add_nonnegative A E hE)
   simp only [A, E, time, Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
     Int.natCast_add, Int.natCast_one, Int.add_mul, Int.mul_add,
-    Int.one_mul, Int.mul_one]
+    Int.one_mul]
   ac_nf
 
 theorem position_bound (a : Point → Point) (h : Fraction) (s : Point × Point)
@@ -110,7 +109,7 @@ theorem position_bound (a : Point → Point) (h : Fraction) (s : Point × Point)
   | zero =>
       apply Fraction.le_of_equiv
       simp only [run, positionCap, time, Fraction.equiv, Fraction.add, Fraction.mul,
-        Fraction.ofInt, Int.natCast_zero, Int.zero_mul, Int.mul_zero, Int.add_zero, Int.one_mul, Int.mul_one]
+        Fraction.ofInt, Int.natCast_zero, Int.zero_mul, Int.mul_zero, Int.add_zero, Int.one_mul]
       ac_nf
   | succ n ih =>
       have hb0 : BoundedSamples a h s B n := fun i hi => hb i (by omega)

@@ -50,14 +50,14 @@ private theorem time_equiv (j k : Nat) : Fraction.equiv (timeAt j k) (countTime 
   by_cases h : k=0
   · subst k
     simp only [timeAt,ite_eq_left,z,countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,
-      Int.natCast_zero,Int.zero_mul,Int.mul_zero]
+      Int.natCast_zero,Int.zero_mul]
   · simp only [timeAt,ite_eq_right h]; exact Fraction.equiv_refl _
 private theorem time_next (j k : Nat) :
     Fraction.equiv (timeAt j (k+1)) (Fraction.add (timeAt j k) (duration T j)) := by
   apply Fraction.equiv_trans (time_equiv j (k+1))
   apply Fraction.equiv_trans (b := Fraction.add (countTime T j k) (duration T j))
   · simp only [countTime,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
     ac_nf
   · exact Fraction.add_equiv_right _ (Fraction.equiv_symm (time_equiv j k))
 private theorem curve_congr {s t : Fraction} (h : Fraction.equiv s t) : stateEquiv (curve s) (curve t) :=
@@ -71,12 +71,12 @@ private theorem polynomial_residual (t h : Fraction) (hh : 0 ≤ h.num) :
     constructor <;> constructor <;>
       simp only [HarmonicComparison.stateSub,curve,force,cell,pointSub,pointAdd,pointScale,pointNeg,
         z,o,two,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-        Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero] <;>
+        Int.add_mul,Int.mul_add,Int.neg_mul,Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero] <;>
       ac_nf <;> (try simp only [← Int.mul_assoc]) <;> omega
   apply Fraction.equiv_trans (stateNorm_equiv he)
   apply Fraction.equiv_trans (b := (Fraction.mul h h).abs)
   · simp only [stateNorm,pointNorm,z,Fraction.equiv,Fraction.abs,Fraction.add,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,Int.one_mul,Int.mul_one,
+      Int.zero_mul,Int.add_zero,Int.mul_one,
       Int.natAbs_zero,Int.natCast_zero]
   · exact Fraction.abs_of_nonnegative _ (Fraction.nonnegative_mul _ _ hh hh)
 
@@ -112,7 +112,7 @@ private theorem conditions : Conditions force o T z two o two curve := by
       (pointDistance_equiv hc.2 ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩)
     apply Fraction.le_of_equiv (Fraction.equiv_trans he (Fraction.equiv_trans
       (polynomial_residual (timeAt j k) (duration T j) (by change (0 : Int) ≤ 1; decide)) ?_))
-    simp only [remainder,o,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+    simp only [remainder,o,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
   · intro j k _
     change (2 : Int) ≤ 2
     decide

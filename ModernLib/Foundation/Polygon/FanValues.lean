@@ -24,7 +24,7 @@ theorem sum_state_bound (s t u v : Point × Point) :
       (durationDifference (Fraction.add u.1.1 v.1.1) (Fraction.add s.1.1 t.1.1))
       (Fraction.add (durationDifference u.1.1 s.1.1) (durationDifference v.1.1 t.1.1)) := by
     simp only [durationDifference,HarmonicStability.negF,Fraction.equiv,Fraction.add,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg]
+      Int.add_mul,Int.neg_mul]
     ac_nf <;> omega
   have hb := Fraction.magnitudes.le_trans (Fraction.abs_add_le _ _)
     (Fraction.add_le_add (first_coordinate_gap s u) (first_coordinate_gap t v))
@@ -238,7 +238,7 @@ theorem half_scalar_product (c t : Fraction) :
   · constructor <;>
       simp only [halfState,zeroState,secantState,pointState,pointSub,pointNeg,pointAdd,pointScale,
         hscalar,hzero,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,Fraction.ofInt,
-        Int.zero_mul,Int.mul_zero,Int.neg_zero,Int.zero_add,Int.add_zero,Int.one_mul,Int.mul_one]
+        Int.zero_mul,Int.mul_zero,Int.neg_zero,Int.add_zero,Int.one_mul,Int.mul_one]
       <;> ac_nf
   · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 

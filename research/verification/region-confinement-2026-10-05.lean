@@ -16,7 +16,7 @@ private def quarter : Fraction := ⟨1,4,by decide⟩
 private def eighth : Fraction := ⟨1,8,by decide⟩
 private def initial : Point × Point := ((⟨1,2,by decide⟩,z),(z,one))
 
-private def frame : Frame (fun _ => True) eighth two quarter two initial where
+private theorem frame : Frame (fun _ => True) eighth two quarter two initial where
   time_nonnegative := by decide
   bound_nonnegative := by decide
   inner_zero_or_speed_positive := Or.inr (by decide)

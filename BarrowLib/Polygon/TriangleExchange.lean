@@ -30,8 +30,7 @@ theorem quotient_mul (a b : Fraction) (hb : 0 < b.num) :
   ac_nf
 
 theorem det_swap_neg (a b : Point) : Fraction.equiv (det a b) (negF (det b a)) := by
-  simp only [det,negF,Fraction.equiv,Fraction.add,Fraction.mul,Int.neg_mul,Int.mul_neg,
-    Int.neg_add,Int.add_mul,Int.mul_add,Int.neg_neg]
+  simp only [det,negF,Fraction.equiv,Fraction.add,Fraction.mul,Int.neg_mul,Int.neg_add,Int.add_mul,Int.neg_neg]
   ac_nf
 
 /-- Every point has explicit rational coordinates in an oriented independent
@@ -68,7 +67,7 @@ theorem coordinates (a b p : Point) (hd : 0 < (det a b).num) :
 theorem det_vertical (p : Point) :
     Fraction.equiv (det p (Fraction.ofInt 0,Fraction.ofInt 1)) p.1 := by
   simp only [det,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.neg_zero,Int.add_zero]
+    Int.zero_mul,Int.mul_zero,Int.mul_one,Int.neg_zero,Int.add_zero]
   ac_nf
 
 /-- Collinearity with a positive horizontal ray derives the scale factor;
@@ -80,7 +79,7 @@ theorem collinear_scale (p q : Point) (hq : 0 < q.1.num)
   let w := Fraction.quotient p.1 q.1 hq
   have hn : (det q e).num ≠ 0 := by
     simp only [e,det,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.neg_zero,Int.add_zero]
+      Int.zero_mul,Int.mul_zero,Int.mul_one,Int.neg_zero,Int.add_zero]
     exact Int.ne_of_gt (Int.mul_pos hq q.2.den_pos)
   apply det_coordinates_injective q e hn
   · exact Fraction.equiv_trans (det_vertical p)
@@ -115,7 +114,7 @@ theorem triangle_collinear_radial (a b x : Point) (ha : 0 ≤ a.1.num) (hb : 0 <
     apply Fraction.le_equiv_left (Fraction.equiv_symm (Fraction.add_mul u v b.1))
     exact Fraction.le_equiv_right
       (Fraction.mul_le_mul_nonnegative hs b.1 (Int.le_of_lt hb))
-      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])
+      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul])
   have hlower : 0 ≤ x.1.num := by
     exact Fraction.nonnegative_equiv he.1 (Fraction.nonnegative_add _ _
       (Fraction.nonnegative_mul _ _ hu ha) (Fraction.nonnegative_mul _ _ hv (Int.le_of_lt hb)))
@@ -134,8 +133,7 @@ theorem residuals_total (s v u w t : Fraction) :
         (durationDifference (Fraction.add u w) (Fraction.ofInt 1)))
       (residual s t u)) (residual v t w)) (complement t) := by
   simp only [residual,durationDifference,negF,complement,Fraction.equiv,Fraction.add,Fraction.mul,
-    Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.sub_mul,Int.mul_sub,
-    Int.one_mul,Int.mul_one,Int.neg_add,Int.neg_neg]
+    Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.sub_mul,Int.one_mul,Int.mul_one,Int.neg_add,Int.neg_neg]
   ac_nf
   omega
 
@@ -145,13 +143,13 @@ theorem residuals_decomposition (a b : Point) (s v u w t : Fraction) :
         (pointAdd (pointScale (residual s t u) a) (pointScale (residual v t w) b))) := by
   constructor <;>
     simp only [residual,durationDifference,negF,pointAdd,pointScale,Fraction.equiv,Fraction.add,
-      Fraction.mul,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+      Fraction.mul,Int.add_mul,Int.mul_add,Int.neg_mul] <;> ac_nf <;> omega
 
 theorem barycentric_total (u v : Fraction) :
     Fraction.equiv (Fraction.add (Fraction.add
       (durationDifference (Fraction.add u v) (Fraction.ofInt 1)) u) v) (Fraction.ofInt 1) := by
   simp only [durationDifference,negF,Fraction.equiv,Fraction.add,Fraction.ofInt,
-    Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one]
+    Int.add_mul,Int.neg_mul,Int.one_mul,Int.mul_one]
   ac_nf
   omega
 
@@ -168,7 +166,7 @@ theorem remaining_weight (u v w : Fraction)
   have he : Fraction.equiv
       (durationDifference (Fraction.add v w) (Fraction.add u (Fraction.add v w))) u := by
     simp only [durationDifference,negF,Fraction.equiv,Fraction.add,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg]
+      Int.add_mul,Int.neg_mul]
     ac_nf
     omega
   exact Fraction.equiv_trans (Fraction.equiv_symm he)
@@ -247,36 +245,36 @@ theorem exchange_of_coordinates (a b p x : Point) (u w : Fraction)
     have hsum : Fraction.equiv (Fraction.add r1 (Fraction.add t r2)) (Fraction.ofInt 1) := by
       apply Fraction.equiv_trans (b := Fraction.add (Fraction.add (Fraction.add r0 r1) r2) t) ?_ htotal
       simp only [Fraction.equiv,Fraction.add,hnum,Int.zero_mul,Int.zero_add,
-        Int.add_mul,Int.mul_add]
+        Int.add_mul]
       ac_nf
     right; left
     apply triangleAt_of_weights a p b x r1 t r2 hr1 ht hr2 hsum
     apply pointEquiv_trans hx'
-    constructor <;> simp only [pointAdd,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add] <;> ac_nf
+    constructor <;> simp only [pointAdd,Fraction.equiv,Fraction.add,Int.add_mul] <;> ac_nf
   · have hr : Fraction.equiv r1 (Fraction.ofInt 0) := residual_zero s t u hz
     have hnum : r1.num=0 := by simpa only [Fraction.equiv,Fraction.ofInt,Int.mul_one,Int.zero_mul] using hr
     have hsum : Fraction.equiv (Fraction.add r0 (Fraction.add t r2)) (Fraction.ofInt 1) := by
       apply Fraction.equiv_trans (b := Fraction.add (Fraction.add (Fraction.add r0 r1) r2) t) ?_ htotal
       simp only [Fraction.equiv,Fraction.add,hnum,Int.zero_mul,Int.add_zero,
-        Int.add_mul,Int.mul_add]
+        Int.add_mul]
       ac_nf
     right; right
     refine ⟨t,r2,ht,hr2,weights_pair_bound r0 t r2 hr0 hsum,?_⟩
     apply pointEquiv_trans hx'
     constructor <;> simp only [pointScale,pointAdd,Fraction.equiv,Fraction.add,Fraction.mul,hnum,
-      Int.zero_mul,Int.zero_add,Int.add_mul,Int.mul_add] <;> ac_nf
+      Int.zero_mul,Int.zero_add,Int.add_mul] <;> ac_nf
   · have hr : Fraction.equiv r2 (Fraction.ofInt 0) := residual_zero v t w hz
     have hnum : r2.num=0 := by simpa only [Fraction.equiv,Fraction.ofInt,Int.mul_one,Int.zero_mul] using hr
     have hsum : Fraction.equiv (Fraction.add r0 (Fraction.add r1 t)) (Fraction.ofInt 1) := by
       apply Fraction.equiv_trans (b := Fraction.add (Fraction.add (Fraction.add r0 r1) r2) t) ?_ htotal
       simp only [Fraction.equiv,Fraction.add,hnum,Int.zero_mul,Int.add_zero,
-        Int.add_mul,Int.mul_add]
+        Int.add_mul]
       ac_nf
     left
     refine ⟨r1,t,hr1,ht,weights_pair_bound r0 r1 t hr0 hsum,?_⟩
     apply pointEquiv_trans hx'
     constructor <;> simp only [pointScale,pointAdd,Fraction.equiv,Fraction.add,Fraction.mul,hnum,
-      Int.zero_mul,Int.add_zero,Int.add_mul,Int.mul_add] <;> ac_nf
+      Int.zero_mul,Int.add_zero,Int.add_mul] <;> ac_nf
 
 /-- The independent-direction case of finite triangle exchange, with the
 inserted point's coordinates derived, rather than supplied nonnegative. -/
@@ -292,7 +290,7 @@ theorem triangle_radial_endpoint (a b x : Point) (w : Fraction)
       Int.one_mul,Int.zero_add] using hw.2
   · apply pointEquiv_trans he
     constructor <;> simp only [pointScale,pointAdd,Fraction.equiv,Fraction.mul,Fraction.add,
-      Fraction.ofInt,Int.zero_mul,Int.zero_add,Int.one_mul,Int.mul_one] <;> ac_nf
+      Fraction.ofInt,Int.zero_mul,Int.zero_add,Int.one_mul] <;> ac_nf
 
 /-- Finite triangle exchange in the positive horizontal chart, including
 collinear and coincident original rays. The inserted vertex is arbitrary.
@@ -304,14 +302,14 @@ theorem exchange_positive (a b p x : Point) (ha : 0 < a.1.num) (hb : 0 < b.1.num
   · exact exchange_independent a b p x hpos hx
   · have hnum : (det a b).num=0 := by omega
     have hz : Fraction.equiv (det a b) (Fraction.ofInt 0) := by
-      simp only [Fraction.equiv,Fraction.ofInt,hnum,Int.zero_mul,Int.mul_zero]
+      simp only [Fraction.equiv,Fraction.ofInt,hnum,Int.zero_mul]
     by_cases hab : Fraction.le a.1 b.1
     · obtain ⟨w,hw,he⟩ := triangle_collinear_radial a b x (Int.le_of_lt ha) hb hab hz hx
       exact Or.inr (Or.inr (triangle_radial_endpoint p b x w hw he))
     · have hba : Fraction.le b.1 a.1 := by unfold Fraction.le at *; omega
       have hz' : Fraction.equiv (det b a) (Fraction.ofInt 0) :=
         Fraction.equiv_trans (det_swap_neg b a) (by
-          simp only [negF,Fraction.equiv,Fraction.ofInt,hnum,Int.neg_zero,Int.zero_mul,Int.mul_zero])
+          simp only [negF,Fraction.equiv,Fraction.ofInt,hnum,Int.neg_zero,Int.zero_mul])
       obtain ⟨w,hw,he⟩ := triangle_collinear_radial b a x (Int.le_of_lt hb) ha hba hz'
         ((triangle_swap a b x).mp hx)
       exact Or.inl ((triangle_swap p a x).mp (triangle_radial_endpoint p a x w hw he))
@@ -325,7 +323,7 @@ theorem triangleAt_radial (a b c x : Point) (hx : TriangleAt a b c x) :
   refine ⟨r,u,hr,hu,?_⟩
   have hi : pointEquiv x (pointAdd a (pointSub x a)) := by
     constructor <;> simp only [pointSub,pointNeg,pointAdd,Fraction.equiv,Fraction.add,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+      Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
   apply pointEquiv_trans hi
   apply pointEquiv_trans (pointAdd_congr ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩ he)
   constructor <;> simp only [lerp,complement,pointSub,pointNeg,pointAdd,pointScale,

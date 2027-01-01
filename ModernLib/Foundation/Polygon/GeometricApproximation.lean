@@ -56,7 +56,7 @@ def name (reference : EndpointCauchyName) (approx : Nat → State)
       have htotal' := lt_equiv_right htotal (Fraction.half_add_self eps)
       exact Fraction.magnitudes.lt_of_le_lt
         (Fraction.le_of_equiv (by
-          simp only [distance,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+          simp only [distance,Fraction.equiv,Fraction.add,Int.add_mul]
           ac_nf <;> omega)) htotal'
     exact Fraction.magnitudes.lt_of_le_lt ht hsum
 

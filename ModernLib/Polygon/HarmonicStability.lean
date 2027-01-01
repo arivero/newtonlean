@@ -32,7 +32,7 @@ theorem linearField_central (w : Fraction) : central (linearField w) := by
   intro p
   unfold linearField negF pointScale det Fraction.equiv Fraction.add Fraction.mul Fraction.ofInt
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_one, Int.zero_mul]
+  simp only [Int.neg_mul, Int.mul_neg, Int.mul_one, Int.zero_mul]
   ac_nf
   omega
 
@@ -76,7 +76,7 @@ theorem invariant_square (w c : Fraction) (s : Point × Point) :
   unfold invariant margin dot negF pointAdd pointScale Fraction.equiv Fraction.add Fraction.mul
     Fraction.ofInt
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_one, Int.one_mul]
+  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_one, Int.one_mul]
   ac_nf
   omega
 

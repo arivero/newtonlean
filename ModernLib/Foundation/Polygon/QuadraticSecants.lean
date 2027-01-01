@@ -26,9 +26,9 @@ theorem second_identity (t : Fraction) (ht : 0 < t.num) (s u : Point × Point) (
         (pointSub u.1 (quadraticPosition t s a))) := by
   constructor <;>
     simp only [secondState,secantState,pointState,velocityState,quadraticPosition,
-      TimeCalibration.inverse,pointEquiv,pointSub,pointNeg,pointAdd,pointScale,
+      TimeCalibration.inverse,pointSub,pointNeg,pointAdd,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one] <;>
+      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul] <;>
     ac_nf <;> omega
 
 -- Modern dependency score: 0/15 (M=0, H=15; transitive project theorems/axioms).

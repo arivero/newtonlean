@@ -54,7 +54,7 @@ theorem galilean_potential_step (m g h : Fraction) (B v : Point) :
   simp only [potentialStep, linearPotential, inertial, deflected, fallAcceleration,
     negF, pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
     Fraction.ofInt, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.zero_mul, Int.mul_zero, Int.mul_one, Int.one_mul]
+    Int.zero_mul, Int.mul_zero, Int.mul_one]
   ac_nf <;> omega
 
 /-- A division-free exact proportionality. For m,g,h,v_x ≥ 0 and g>0,
@@ -71,7 +71,7 @@ theorem galilean_area_potential_cross_relation (m g h : Fraction) (B v : Point) 
     fallAcceleration, det, negF, pointSub, pointNeg, pointAdd, pointScale,
     Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
     Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.zero_mul, Int.mul_zero, Int.mul_one, Int.one_mul]
+    Int.zero_mul, Int.mul_zero, Int.mul_one]
   ac_nf <;> omega
 
 /-- Exact harmonic correction terms: the leading potential drop is

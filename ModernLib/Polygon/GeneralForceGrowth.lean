@@ -54,7 +54,7 @@ theorem field_growth (o : CentralOracle) (E0 T tau L : Fraction)
     (Fraction.magnitudes.le_trans he ht)
   have htwo : Fraction.equiv (Fraction.add E0 E0) (Fraction.mul (Fraction.ofInt 2) E0) := by
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt]
-    simp only [show (2:Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    simp only [show (2:Int)=1+1 by rfl,Int.add_mul,Int.one_mul]
     ac_nf
   exact Fraction.magnitudes.le_trans
     (sample_linear_growth o L d.lipschitz hzero _ p hp)
@@ -71,7 +71,8 @@ theorem forceCap_nonnegative (o : CentralOracle) (E0 T tau L : Fraction)
 
 /-- The outer budget follows from the existing calibrated window. No
 membership of an iterate or shadow is included in Data. -/
-def region_frame (o : CentralOracle) (E0 T tau L : Fraction)
+-- Modern dependency score: 3/27 (M=3, H=24; transitive project theorems/axioms).
+theorem region_frame (o : CentralOracle) (E0 T tau L : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Data o E0 T tau L s) :
     RegionConfinement.Frame o.region T (forceCap E0 T tau L s d.calibration_positive)
       (Fraction.ofInt 0) (shadowCap E0 T tau s d.calibration_positive) s :=
@@ -94,7 +95,7 @@ theorem field_bound_on_ball (o : CentralOracle) (E0 T tau L : Fraction)
     (Fraction.add_le_add_right (Fraction.mul_le_mul_nonnegative_left hp.2 L d.lipschitz.1) _)
 
 /-- Actual iterates are bounded independently of mesh or level precision. -/
--- Modern dependency score: 22/120 (M=22, H=98; transitive project theorems/axioms).
+-- Modern dependency score: 24/122 (M=24, H=98; transitive project theorems/axioms).
 theorem run_state_bound (o : CentralOracle) (E0 T tau L : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Data o E0 T tau L s)
     (j : Nat) (h : Fraction) (hh : 0 ≤ h.num) (n : Nat)
@@ -114,7 +115,7 @@ theorem run_state_bound (o : CentralOracle) (E0 T tau L : Fraction)
   exact field_growth o E0 T tau L s hE d j _ (d.ball_contained _ hb.2)
 
 /-- One finite argument covers actual and doubled-half meshes. -/
--- Modern dependency score: 23/82 (M=23, H=59; transitive project theorems/axioms).
+-- Modern dependency score: 25/84 (M=25, H=59; transitive project theorems/axioms).
 theorem bounded_samples (o : CentralOracle) (E0 T tau L : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Data o E0 T tau L s)
     (j : Nat) (h : Fraction) (hh : 0 ≤ h.num) (n : Nat)

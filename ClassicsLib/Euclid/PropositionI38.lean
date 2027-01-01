@@ -15,7 +15,7 @@ The existing proof and qualified name are preserved. -/
 namespace NewtonLimitDynamics.Polygon
 
 theorem extension_identity (p q : LatticePoint) : det q (extend p q) = det p q := by
-  simp only [det, extend, Int.mul_sub, Int.mul_assoc]
+  simp only [det, extend, Int.mul_sub]
   have h : q.1 * (2 * q.2) = q.2 * (2 * q.1) := by ac_rfl
   have h1 : q.1 * p.2 = p.2 * q.1 := Int.mul_comm _ _
   have h2 : q.2 * p.1 = p.1 * q.2 := Int.mul_comm _ _

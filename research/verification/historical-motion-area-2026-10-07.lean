@@ -22,14 +22,14 @@ private theorem time_equiv (j k : Nat) : Fraction.equiv (timeAt j k) (countTime 
   by_cases h : k=0
   · subst k
     simp only [timeAt,ite_eq_left,z,countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,
-      Int.natCast_zero,Int.zero_mul,Int.mul_zero]
+      Int.natCast_zero,Int.zero_mul]
   · simp only [timeAt,ite_eq_right h]; exact Fraction.equiv_refl _
 private theorem time_next (j k : Nat) :
     Fraction.equiv (timeAt j (k+1)) (Fraction.add (timeAt j k) (duration T j)) := by
   apply Fraction.equiv_trans (time_equiv j (k+1))
   apply Fraction.equiv_trans (b := Fraction.add (countTime T j k) (duration T j))
   · simp only [countTime,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
     ac_nf
   · exact Fraction.add_equiv_right _ (Fraction.equiv_symm (time_equiv j k))
 private theorem curve_congr {s t : Fraction} (h : Fraction.equiv s t) : stateEquiv (curve s) (curve t) :=
@@ -38,7 +38,7 @@ private theorem curve_cell (t h : Fraction) :
     stateEquiv (curve (Fraction.add t h)) (cell force h (curve t)) := by
   constructor <;> constructor <;>
     simp only [curve,force,cell,pointAdd,pointScale,z,o,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.zero_add,Int.add_zero] <;> ac_nf
+      Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.add_zero] <;> ac_nf
 private theorem conditions : Conditions force z T z z two o curve := by
   refine ⟨by decide,by decide,by decide,by decide,by decide,by decide,?_,?_,by decide,?_,?_,?_⟩
   · intro p r
@@ -76,18 +76,18 @@ private def parts (j : Nat) : Partition z T where
   positive_count := by unfold blocks; exact Nat.pow_pos (by decide)
   nodes := countTime T j
   first := by simp only [countTime,z,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_zero,
-    Int.zero_mul,Int.mul_zero]
+    Int.zero_mul]
   last := blocks_duration T j
   ordered := by
     intro i _
     simp only [Fraction.le,countTime,Fraction.mul,Fraction.ofInt,Int.natCast_add,Int.natCast_one,
-      Int.mul_one,Int.one_mul,duration,T,Int.add_mul,Int.mul_add]
+      Int.mul_one,Int.one_mul,duration,T,Int.add_mul]
     have hp : 0 < (2 : Int)^j := Int.pow_pos (by decide)
     omega
 private theorem curve_ray (t : Fraction) : pointEquiv (curve t).1 (ray (g t) t) := by
   constructor
   · exact Fraction.equiv_refl _
-  · simp only [ray,curve,g,o,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+  · simp only [ray,curve,g,o,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
 private theorem chart : RadialChart g z T T parts curve where
   monotone := fun _ _ _ _ _ => Fraction.magnitudes.le_refl _
   positive := by decide

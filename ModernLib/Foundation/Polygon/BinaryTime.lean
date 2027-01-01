@@ -38,10 +38,10 @@ theorem scalarState_distance (t u : Fraction) :
       (durationDifference u t).abs := by
   simp only [distance, scalarState, stateNorm, stateSub, pointNorm,
     pointSub, pointAdd, pointNeg, durationDifference, negF,
-    Fraction.equiv, Fraction.abs, Fraction.add, Fraction.mul, zero]
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
+    Fraction.equiv, Fraction.abs, Fraction.add, zero]
+  simp only [Int.zero_mul, Int.add_zero,
     Int.natAbs_zero, Int.ofNat_zero, Int.neg_zero,
-    Int.mul_one, Int.one_mul]
+    Int.mul_one]
 
 -- Modern dependency score: 1/1 (M=1, H=0; transitive project theorems/axioms).
 theorem timeState_distance (b c : Nat → Bool) (T : Fraction) (j : Nat) :
@@ -57,8 +57,7 @@ theorem time_step_difference (b : Nat → Bool) (T : Fraction) (j : Nat) :
   simp only [timeApprox, durationDifference, negF, Fraction.equiv,
     Fraction.add, Fraction.mul, Fraction.ofInt, duration,
     ticks_next, Int.natCast_add, Int.pow_succ]
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.one_mul, Int.mul_one]
+  simp only [Int.add_mul, Int.neg_mul, Int.one_mul]
   simp only [show (2 : Int) = 1 + 1 by rfl,
     Int.add_mul, Int.mul_add]
   ac_nf <;> omega

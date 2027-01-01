@@ -26,16 +26,14 @@ private theorem first_square_region (x : Point) :
     region leftSquare x ↔ Fraction.le (o (-1)) x.1 ∧ Fraction.le x.1 (o 1) ∧
       Fraction.le (o (-1)) x.2 ∧ Fraction.le x.2 (o 1) := by
   unfold leftSquare square region o durationDifference negF Fraction.add Fraction.ofInt
-  simp only [Fraction.le, Int.mul_one, Int.one_mul, Int.zero_mul, Int.mul_zero,
-    Int.zero_add, Int.add_zero]
+  simp only [Fraction.le, Int.mul_one, Int.one_mul, Int.zero_add]
   all_goals omega
 
 private theorem second_square_region (x : Point) :
     region rightSquare x ↔ Fraction.le (o 0) x.1 ∧ Fraction.le x.1 (o 2) ∧
       Fraction.le (o (-1)) x.2 ∧ Fraction.le x.2 (o 1) := by
   unfold rightSquare square region o durationDifference negF Fraction.add Fraction.ofInt
-  simp only [Fraction.le, Int.mul_one, Int.one_mul, Int.zero_mul, Int.mul_zero,
-    Int.zero_add, Int.add_zero]
+  simp only [Fraction.le, Int.mul_one, Int.one_mul, Int.zero_mul, Int.zero_add]
   all_goals omega
 
 private theorem split_union (x : Point) :

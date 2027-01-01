@@ -140,7 +140,7 @@ theorem collar_cell_square (a : Point → Point) (C T L B P V : Fraction)
         (Fraction.mul (g r) (Fraction.mul (slopeCoefficient (g l) P V C T chart.positive) (duration T j))))
       (collarRadius C T P V g l r chart.positive j) := by
     simp only [collarRadius,collarCoefficient,Fraction.equiv,Fraction.add,Fraction.mul,
-      Int.add_mul,Int.mul_add]
+      Int.add_mul]
     ac_nf
   have hb' := Fraction.le_equiv_right (Fraction.magnitudes.le_trans hb hbound) hradius
   apply ConvexCover.ball_inside_square
@@ -222,7 +222,7 @@ theorem radius_parts (C T B P V : Fraction) (s : Point × Point) (g : Fraction �
       (Fraction.add (MotionSectorCover.radius C T B V s j) (collarRadius C T P V g l r hbase j))
       (radius C T B P V s g l r hbase j) := by
   simp only [MotionSectorCover.radius,collarRadius,radius,coefficient,duration,Fraction.equiv,
-    Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    Fraction.add,Fraction.mul,Int.add_mul]
   ac_nf
 
 theorem mechanical_cover_inside (a : Point → Point) (C T B P V : Fraction)

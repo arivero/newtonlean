@@ -29,7 +29,7 @@ theorem finite_work_remainder (mass w : Fraction) (p q : Point) :
   simp only [quadratic,durationDifference,linearField,negF,dot,pointSub,pointNeg,
     pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
     Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg]
-  simp only [show (2 : Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+  simp only [show (2 : Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul]
   ac_nf <;> omega
 
 private structure Frame where
@@ -105,16 +105,15 @@ theorem force_work_eq_energy (mass w : Fraction) (x : Value) :
     have hscalar : ∀ q, scalarState q=((q,Fraction.ofInt 0),(Fraction.ofInt 0,Fraction.ofInt 0)) := fun _ => rfl
     constructor
     · constructor <;>
-        simp only [forceEnergyValue,HarmonicCompletedForce.linearValue,secantName,secantState,
-          pointState,pairingName,BinaryLift.name,secantOperation,pairingOperation,
+        simp only [secantState,
+          pointState,BinaryLift.name,secantOperation,pairingOperation,
           pairingState,dotForm,constantName,hscalar,hzero,dot,
-          pointEquiv,pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,
+          pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,
           Fraction.mul,Fraction.half,Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,
-          Int.mul_neg,Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,
-          Int.neg_zero] <;> ac_nf <;> omega
+          Int.mul_neg,Int.mul_one,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.neg_zero] <;> ac_nf <;> omega
     · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 
--- Modern dependency score: 109/287 (M=109, H=178; transitive project theorems/axioms).
+-- Modern dependency score: 112/290 (M=112, H=178; transitive project theorems/axioms).
 private theorem node_frame_bounds (w T : Fraction) (s : Point × Point)
     (hw : 0 ≤ w.num) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w T) (ht : 0 < T.num)
     (m k : Nat) (hk : k+1≤blocks m) (j : Nat) :
@@ -165,8 +164,8 @@ private theorem node_frame_bounds (w T : Fraction) (s : Point × Point)
       (Fraction.add (Fraction.mul (duration T m) f.U)
         (Fraction.mul (duration (Fraction.ofInt 1) j) (pointNorm (linearField w (a.approx j).1)))) := by
     simp only [f,frame,sampleError,harmonicOracle,exactOracle,Fraction.equiv,Fraction.add,
-      Fraction.mul,Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,
-      Int.one_mul,Int.mul_one,Int.add_mul,Int.mul_add]
+      Fraction.mul,Fraction.ofInt,Int.zero_mul,Int.add_zero,Int.zero_add,
+      Int.one_mul,Int.mul_one,Int.add_mul]
     ac_nf
   have hd : Fraction.le (pointDistance z (linearField w (a.approx j).1))
       (Fraction.add (Fraction.mul (duration T m) f.U)
@@ -181,16 +180,16 @@ private theorem node_frame_bounds (w T : Fraction) (s : Point × Point)
       (Fraction.add (Fraction.mul T f.U) f.A) := Fraction.magnitudes.le_trans hd (Fraction.add_le_add
     (Fraction.mul_le_mul_nonnegative hsmall f.U hU)
     (Fraction.le_equiv_right (Fraction.mul_le_mul_nonnegative hunit f.A hA)
-      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])))
+      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul])))
   have hz := Fraction.magnitudes.le_trans (pointNorm_le_distance_add z (linearField w (a.approx j).1))
     (Fraction.add_le_add hd' hf)
   refine ⟨hp,hv,Fraction.le_equiv_right hz ?_,hd⟩
-  simp only [f,frame,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+  simp only [f,frame,Fraction.equiv,Fraction.add,Int.add_mul]
   ac_nf
 
 /-- The potential difference is evaluated on the actual constructed endpoint
 and the tangent continuation. Its normalized drop has an explicit O(H) bound. -/
--- Modern dependency score: 250/458 (M=250, H=208; transitive project theorems/axioms).
+-- Modern dependency score: 253/461 (M=253, H=208; transitive project theorems/axioms).
 theorem normalized_potential_cell_bound (mass w T : Fraction) (s : Point × Point)
     (hw : 0 ≤ w.num) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w T) (ht : 0 < T.num)
     (m k : Nat) (hk : k+1≤blocks m) :
@@ -222,7 +221,7 @@ theorem normalized_potential_cell_bound (mass w T : Fraction) (s : Point × Poin
   · intro eps heps
     obtain ⟨N,hN⟩ := duration_eventually_small Q eps hQ heps
     refine ⟨N,fun j hj => Fraction.magnitudes.lt_of_le_lt (Fraction.le_of_equiv ?_) (hN j hj)⟩
-    simp only [duration,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+    simp only [duration,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
     ac_nf
   · intro j
     obtain ⟨hp,hv,hz,hd⟩ := node_frame_bounds w T s hw hT hs ht m k hk j
@@ -236,7 +235,7 @@ theorem normalized_potential_cell_bound (mass w T : Fraction) (s : Point × Poin
 
 /-- Uniform leading-order potential drop on all constructed dyadic cells,
 including the last cell: Delta V/H² tends to -mass*dot(a_left,a_left)/2. -/
--- Modern dependency score: 255/463 (M=255, H=208; transitive project theorems/axioms).
+-- Modern dependency score: 258/466 (M=258, H=208; transitive project theorems/axioms).
 theorem normalized_potential_steps_converge (mass w T : Fraction) (s : Point × Point)
     (hw : 0 ≤ w.num) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w T) (ht : 0 < T.num)
     (eps : Fraction) (heps : 0 < eps.num) :

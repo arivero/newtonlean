@@ -26,7 +26,7 @@ private def oracle : CentralOracle where
       exact Fraction.le_of_equiv (HarmonicAccumulation.stateSub_self_norm_zero _) }
   inward := fun _ _ => ⟨one,by decide,⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩⟩
 
-private def frame : Frame oracle.region eighth two quarter two initial where
+private theorem frame : Frame oracle.region eighth two quarter two initial where
   time_nonnegative := by decide
   bound_nonnegative := by decide
   inner_zero_or_speed_positive := Or.inr (by decide)
@@ -108,7 +108,7 @@ private def ballOracle : CentralOracle where
       exact Fraction.le_of_equiv (HarmonicAccumulation.stateSub_self_norm_zero _) }
   inward := fun _ _ => ⟨one,by decide,⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩⟩
 
-private def ballData : GeneralForceGrowth.Data ballOracle E0 eighth one one.abs initial where
+private theorem ballData : GeneralForceGrowth.Data ballOracle E0 eighth one one.abs initial where
   time_nonnegative := by decide
   calibration_positive := by decide
   lipschitz := by

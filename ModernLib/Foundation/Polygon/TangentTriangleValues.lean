@@ -31,13 +31,13 @@ theorem triangleValue_embed (h : Fraction) (s u : Point × Point) :
   have hscalar : ∀ q, scalarState q=((q,Fraction.ofInt 0),(Fraction.ofInt 0,Fraction.ofInt 0)) := fun _ => rfl
   constructor
   · constructor <;>
-      simp only [triangleValue,inertialValue,inertialName,secantName,secantState,pointState,
-        velocityValue,mapValue,mapName,velocityState,pairingName,BinaryLift.name,
+      simp only [secantState,pointState,
+        mapName,velocityState,BinaryLift.name,
         secantOperation,pairingOperation,pairingState,detForm,det,
-        TriangleBounds.triangleTwice,constantName,hscalar,hzero,pointEquiv,pointSub,pointNeg,
+        TriangleBounds.triangleTwice,constantName,hscalar,hzero,pointSub,pointNeg,
         pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
         Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one,
-        Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,Int.neg_zero] <;>
+        Int.zero_mul,Int.add_zero,Int.neg_zero] <;>
       ac_nf <;> omega
   · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 
@@ -59,13 +59,12 @@ theorem normalized_triangle_identity (h : Fraction) (ht : 0 < h.num) (x y : Valu
       have hscalar : ∀ q, scalarState q=((q,Fraction.ofInt 0),(Fraction.ofInt 0,Fraction.ofInt 0)) := fun _ => rfl
       constructor
       · constructor <;>
-          simp only [normalizedTriangleValue,triangleValue,inertialValue,inertialName,QuadraticSecants.secondValue,
-            velocityValue,mapValue,mapName,velocityState,secantName,secantState,pointState,
-            pairingName,BinaryLift.name,secantOperation,pairingOperation,
+          simp only [mapName,velocityState,secantState,pointState,
+            BinaryLift.name,secantOperation,pairingOperation,
             pairingState,detForm,det,constantName,hscalar,hzero,TimeCalibration.inverse,
-            pointEquiv,pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,
+            pointSub,pointNeg,pointAdd,pointScale,negF,Fraction.equiv,Fraction.add,
             Fraction.mul,Fraction.half,Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,
-            Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,Int.neg_zero] <;>
+            Int.one_mul,Int.mul_one,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.neg_zero] <;>
           ac_nf <;> omega
       · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 

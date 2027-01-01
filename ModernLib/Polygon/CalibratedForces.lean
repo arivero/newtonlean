@@ -78,7 +78,7 @@ theorem harmonic_cell_rescale (c w h : Fraction) (hc : 0 < c.num)
       (cell (linearField (TimeCalibration.rescaleConstant c w hc))
         (Fraction.mul c h) (TimeCalibration.rescaleState c hc s)) := by
   constructor <;> constructor <;>
-    simp only [stateEquiv,pointEquiv,cell,linearField,negF,pointAdd,pointScale,
+    simp only [cell,linearField,negF,pointAdd,pointScale,
       TimeCalibration.rescaleState,TimeCalibration.rescaleConstant,TimeCalibration.inverse,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
       Int.neg_mul,Int.mul_neg] <;> ac_nf

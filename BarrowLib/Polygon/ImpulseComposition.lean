@@ -40,7 +40,7 @@ theorem uniform_endpoint_lines (p u v : Point) (t : Fraction) :
   constructor <;>
     simp only [ParallelThrough,ZeroForce.inertialAt,pointAdd,pointScale,det,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
-      Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+      Int.neg_mul] <;> ac_nf <;> omega
 
 /-- Newton's independent endpoint-line argument: any endpoint with the two
 unchanged transverse coordinates is the opposite corner. Uniform motion or

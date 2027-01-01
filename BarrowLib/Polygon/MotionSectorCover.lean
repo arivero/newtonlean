@@ -72,7 +72,7 @@ theorem coefficient_nonnegative (C T B V : Fraction) (s : Point × Point)
 private theorem duration_add (A B : Fraction) (j : Nat) :
     Fraction.equiv (Fraction.add (duration A j) (duration B j))
       (duration (Fraction.add A B) j) := by
-  simp only [duration,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+  simp only [duration,Fraction.equiv,Fraction.add,Int.add_mul]
   ac_nf
 
 private theorem duration_mul (A B : Fraction) (j : Nat) :

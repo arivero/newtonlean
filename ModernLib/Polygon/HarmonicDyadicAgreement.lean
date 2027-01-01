@@ -56,8 +56,7 @@ theorem dyadic_integer_error_cap (b : Nat → Bool) (w T : Fraction)
     simp only [blocks,Int.natCast_pow]
     rfl
   simp only [blockSource,dyadicIntegerCoefficient,duration,hb,
-    Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_pow,
-    Int.pow_add]
+    Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.pow_add]
   simp only [show (4:Int)=2*2 by rfl]
   ac_nf
 

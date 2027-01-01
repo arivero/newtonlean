@@ -34,9 +34,9 @@ theorem segment_on_line (a : Fraction) (p q : Point) :
   have he : pointEquiv (ConvexCover.lerp a p q)
       (pointAdd p (pointScale a (pointSub q p))) := by
     constructor <;>
-      simp only [ConvexCover.lerp,ConvexCover.complement,pointEquiv,pointSub,
+      simp only [ConvexCover.lerp,ConvexCover.complement,pointSub,
         pointNeg,pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-        Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub,Int.neg_mul,Int.mul_neg] <;>
+        Int.add_mul,Int.mul_add,Int.sub_mul,Int.neg_mul,Int.mul_neg] <;>
       ac_nf <;> omega
   exact Fraction.equiv_trans
     (det_congr he ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩)
@@ -53,7 +53,7 @@ theorem diagonal_on_lines (p u v : Point) :
   · have he : pointEquiv (diagonal p u v) (pointAdd (pointAdd p v) u) := by
       constructor <;>
         simp only [diagonal,pointAdd,Fraction.equiv,Fraction.add,
-          Int.add_mul,Int.mul_add] <;> ac_nf
+          Int.add_mul] <;> ac_nf
     exact Fraction.equiv_trans (det_congr he ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩)
       (Fraction.equiv_trans (det_add_left u (pointAdd p v) u)
         (Fraction.equiv_trans (Fraction.add_equiv (Fraction.equiv_refl _) (det_self u))

@@ -78,7 +78,7 @@ theorem repeated_pair_le_two (P Q : Fraction) (n : Nat)
     rw [pairWeights_sum]
     unfold Fraction.le Fraction.mul Fraction.add Fraction.ofInt at hs
     dsimp at hs
-    simp only [Int.one_mul,Int.mul_one] at hs
+    simp only [Int.one_mul] at hs
     simpa only [Int.mul_comm,Int.mul_left_comm,Int.mul_assoc] using hs
   apply (Fraction.le_iff_toRat _ _).mpr
   rw [Fraction.toRat_ofInt,Rat.intCast_ofNat,← repeated_pair_product P Q n]

@@ -82,7 +82,7 @@ theorem drift_bound (h : Fraction) (s : Point × Point) :
     have hhh := Fraction.add_equiv hh (Fraction.equiv_refl (pointNorm s.2))
     exact Fraction.equiv_trans hhh (by
       simp only [Fraction.equiv, Fraction.add, Fraction.mul]
-      simp only [Int.add_mul, Int.mul_add]
+      simp only [Int.add_mul]
       ac_nf)
   have h₃ := Fraction.le_equiv_right h₁ h₂
   exact Fraction.magnitudes.le_trans h₃
@@ -118,7 +118,7 @@ theorem kick_bound (w h : Fraction) (s : Point × Point) :
     have hhh := Fraction.add_equiv (Fraction.equiv_refl (pointNorm s.1)) hh
     exact Fraction.equiv_trans hhh (by
       simp only [Fraction.equiv, Fraction.add, Fraction.mul]
-      simp only [Int.add_mul, Int.mul_add]
+      simp only [Int.add_mul]
       ac_nf)
   have h₃ := Fraction.le_equiv_right h₁ h₂
   exact Fraction.magnitudes.le_trans h₃
@@ -157,7 +157,7 @@ theorem cell_difference (w h : Fraction) (s t : Point × Point) :
     stateEquiv (stateSub (cell (linearField w) h s) (cell (linearField w) h t))
       (cell (linearField w) h (stateSub s t)) := by
   constructor <;> constructor <;>
-    simp only [zero, stateSub, pointEquiv, pointSub, pointNeg, cell, linearField,
+    simp only [stateSub, pointSub, pointNeg, cell, linearField,
       negF, pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
       Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -197,10 +197,10 @@ private def sample : Point × Point := ((one, zero), (zero, one))
 theorem zero_step (w : Fraction) (s : Point × Point) :
     stateEquiv (cell (linearField w) zero s) s := by
   constructor <;> constructor <;>
-    simp only [zero, stateSub, pointEquiv, pointSub, pointNeg, cell, linearField,
+    simp only [zero, cell, linearField,
       negF, pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-      Int.zero_mul, Int.mul_zero, Int.add_zero] <;>
+      Int.add_mul, Int.neg_mul, Int.mul_neg,
+      Int.zero_mul, Int.add_zero] <;>
     ac_nf <;> omega
 
 -- Modern dependency score: 1/11 (M=1, H=10; transitive project theorems/axioms).
@@ -213,7 +213,7 @@ theorem zero_kappa (w : Fraction) : Fraction.equiv (kappa w zero) one := by
   simp only [kappa, zero, one, Fraction.equiv, Fraction.abs, Fraction.ofInt,
     Fraction.add, Fraction.mul]
   dsimp
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero, Int.mul_one, Int.one_mul]
+  simp only [Int.zero_mul, Int.add_zero, Int.mul_one, Int.one_mul]
 
 -- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
 theorem sample_kappa : Fraction.equiv (kappa one half) ⟨9, 4, by decide⟩ := by decide

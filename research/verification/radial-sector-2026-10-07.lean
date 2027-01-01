@@ -42,7 +42,7 @@ example : ¬ chordFigure g cell (f 3 1,f 3 3) := by
   have he : i=0 := by omega
   subst i
   simp [cell,g,z,o,f,ray,pointAdd,pointScale,Fraction.add,Fraction.mul,
-    Fraction.ofInt,Fraction.equiv,Int.mul_add,Int.add_mul,Int.mul_assoc] at hx hy
+    Fraction.ofInt,Fraction.equiv,Int.add_mul,Int.mul_assoc] at hx hy
   simp only [Fraction.le,Fraction.add,Fraction.ofInt,Int.mul_one,Int.one_mul] at hsum
   have hden : 0 < u.den * v.den := Int.mul_pos u.den_pos v.den_pos
   ac_nf at hx hy hsum hden

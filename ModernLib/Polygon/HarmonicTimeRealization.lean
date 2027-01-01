@@ -365,7 +365,7 @@ theorem right_prefix_endpoint_bound (w T : Fraction)
   apply Fraction.le_equiv_right hb
   simp only [Fraction.equiv, Fraction.mul, Fraction.ofInt,
     Int.natCast_one,
-    Int.one_mul, Int.mul_one]
+    Int.one_mul]
 
 -- Modern dependency score: 142/248 (M=142, H=106; transitive project theorems/axioms).
 theorem right_endpoint_value (w T : Fraction) (s : Point × Point)
@@ -429,7 +429,7 @@ theorem alias_time_distance (T : Fraction) (j : Nat)
   apply Fraction.equiv_trans hd
   apply Fraction.equiv_trans htime
   simp only [Fraction.equiv, Fraction.mul, Fraction.ofInt,
-    Int.natCast_one, Int.one_mul, Int.mul_one]
+    Int.natCast_one, Int.one_mul]
 
 -- Modern dependency score: 8/56 (M=8, H=48; transitive project theorems/axioms).
 theorem alias_address_equiv (T : Fraction) (hT : 0 ≤ T.num) :
@@ -485,7 +485,7 @@ theorem zero_state_norm_value (b : Nat → Bool) (w T : Fraction)
   have hC : (stateTimeFactor w s).num = 0 := by
     unfold stateTimeFactor Fraction.mul
     dsimp
-    simp only [hzero, Int.mul_zero, Int.zero_mul]
+    simp only [hzero, Int.mul_zero]
   calc
     gammaValue w T s hT hs (Quotient.mk _ b) =
         gammaValue w T s hT hs (leftTime T hT) := by

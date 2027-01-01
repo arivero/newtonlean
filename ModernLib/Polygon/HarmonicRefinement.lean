@@ -114,10 +114,10 @@ theorem absolute_closed_defect_cubic (w h : Fraction) (s : Point × Point) :
 theorem swept_equal (w h : Fraction) (s : Point × Point) :
     Fraction.equiv (swept (linearField w) [h, h] s)
       (swept (linearField w) [Fraction.add h h] s) := by
-  simp only [swept, fine, coarse, middle, cell, linearField, negF,
+  simp only [swept, cell, linearField, negF,
     pointAdd, pointScale, det, Fraction.equiv, Fraction.add, Fraction.mul,
     Fraction.ofInt, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.mul_one, Int.one_mul, Int.zero_mul, Int.mul_zero] <;>
+    Int.mul_one, Int.zero_mul] <;>
     ac_nf <;> omega
 
 private def one : Fraction := ⟨1, 1, by decide⟩

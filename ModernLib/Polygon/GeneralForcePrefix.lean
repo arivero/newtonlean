@@ -16,7 +16,7 @@ structure Conditions (o : CentralOracle) (E0 T tau L B : Fraction)
 namespace Conditions
 variable {o : CentralOracle} {E0 T tau L B : Fraction} {s : Point × Point} {hE : 0 < E0.num}
 
--- Modern dependency score: 14/63 (M=14, H=49; transitive project theorems/axioms).
+-- Modern dependency score: 15/64 (M=15, H=49; transitive project theorems/axioms).
 theorem actual_samples (d : Conditions o E0 T tau L B s hE) (j : Nat) :
     BoundedIteration.BoundedSamples (field o E0 hE j) (duration T j) s B (blocks j) :=
   d.toConditions.actual_samples j
@@ -38,7 +38,7 @@ theorem count_time_le (T : Fraction) (hT : 0 ≤ T.num) (j n : Nat) (hn : n ≤ 
     (BoundedIteration.time_monotone (duration T j) hT n (blocks j) hn)
     (Fraction.le_of_equiv (blocks_duration T j))
 
--- Modern dependency score: 16/67 (M=16, H=51; transitive project theorems/axioms).
+-- Modern dependency score: 18/69 (M=18, H=51; transitive project theorems/axioms).
 theorem count_velocity (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n ≤ blocks j) :
@@ -48,7 +48,7 @@ theorem count_velocity (o : CentralOracle) (E0 T tau L B : Fraction)
     n (fun i hi => d.actual_samples j i (by omega))
     (count_time_le T d.time_nonnegative j n hn)
 
--- Modern dependency score: 15/64 (M=15, H=49; transitive project theorems/axioms).
+-- Modern dependency score: 16/65 (M=16, H=49; transitive project theorems/axioms).
 theorem count_region (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n ≤ blocks j) : o.region (countState o E0 T s hE j n).1 :=
@@ -56,7 +56,7 @@ theorem count_region (o : CentralOracle) (E0 T tau L B : Fraction)
     (count_time_le T d.time_nonnegative j n hn)
 
 /-- Every restarted comparison uses two certified points of the original run. -/
--- Modern dependency score: 20/74 (M=20, H=54; transitive project theorems/axioms).
+-- Modern dependency score: 21/75 (M=21, H=54; transitive project theorems/axioms).
 theorem restarted_comparison (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n k : Nat) (hn : n+k ≤ blocks j) (i : Nat) (hi : i<k) :
@@ -86,7 +86,7 @@ theorem speedCap_nonnegative (T tau B : Fraction) (s : Point × Point)
     (Fraction.nonnegative_mul _ _ (Int.le_of_lt ht) hB)
 
 /-- Every increment samples the actual arrival of the represented family. -/
--- Modern dependency score: 17/73 (M=17, H=56; transitive project theorems/axioms).
+-- Modern dependency score: 19/75 (M=19, H=56; transitive project theorems/axioms).
 theorem count_step_bound (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j n : Nat) (hn : n < blocks j) :
@@ -122,7 +122,7 @@ theorem weightedCoefficient_nonnegative (E0 T tau L B : Fraction) (s : Point × 
     (GeneralForceEndpoint.weightedCoefficient_nonnegative E0 T tau L B s hE hT ht hL hB)
     (Fraction.nonnegative_mul _ _ hT (speedCap_nonnegative T tau B s hT ht hB))
 
--- Modern dependency score: 39/181 (M=39, H=142; transitive project theorems/axioms).
+-- Modern dependency score: 41/183 (M=41, H=142; transitive project theorems/axioms).
 theorem adjacent_weighted_tail (b : Nat → Bool) (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :
@@ -171,7 +171,7 @@ theorem coefficient_nonnegative (E0 T tau L B : Fraction) (s : Point × Point)
     (Fraction.nonnegative_add _ _ (by decide) (Int.le_of_lt tau.den_pos))
     (weightedCoefficient_nonnegative E0 T tau L B s hE hT ht hL hB)
 
--- Modern dependency score: 40/183 (M=40, H=143; transitive project theorems/axioms).
+-- Modern dependency score: 42/185 (M=42, H=143; transitive project theorems/axioms).
 theorem adjacent_tail (b : Nat → Bool) (o : CentralOracle) (E0 T tau L B : Fraction)
     (s : Point × Point) (hE : 0 < E0.num) (d : Conditions o E0 T tau L B s hE)
     (j : Nat) :

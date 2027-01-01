@@ -169,7 +169,7 @@ theorem sampledName_offset_equiv (f : Family) (a : EndpointCauchyName)
       (Fraction.mul_equiv (HarmonicAccumulation.stateSub_self_norm_zero _) (Fraction.equiv_refl _))
       (Fraction.equiv_refl _))
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.zero_add,Int.mul_one,Int.one_mul]
+      Int.zero_mul,Int.zero_add,Int.one_mul]
     ac_nf
   exact Fraction.magnitudes.lt_of_le_lt (Fraction.le_equiv_right hc hz) (hN j hj)
 
@@ -278,7 +278,7 @@ theorem nameBound_affine (a b ta tb : EndpointCauchyName)
   have hc : Fraction.equiv
       (Fraction.add (Fraction.add (Fraction.mul R C) eps.half) E)
       (Fraction.add (Fraction.add (Fraction.mul R C) E) eps.half) := by
-    simp only [Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+    simp only [Fraction.equiv,Fraction.add,Int.add_mul]
     ac_nf
   exact Fraction.magnitudes.lt_of_le_lt (Fraction.le_equiv_right hb hc)
     (CauchyValues.add_lt_add_left (Fraction.half_lt eps heps) _)

@@ -29,7 +29,7 @@ theorem scaled_cap_data (s r : Fraction) (c x : Point) (hr : UnitInterval r)
     (Fraction.nonnegative_mul _ _ hr.1 (Int.le_of_lt hc)),?_,?_⟩
   · exact Fraction.le_equiv_left he.1
       (Fraction.le_equiv_right (Fraction.mul_le_mul_nonnegative hr1 c.1 (Int.le_of_lt hc))
-        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]))
   · exact Fraction.equiv_trans (det_congr ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩ he)
       (Fraction.equiv_trans (det_scale_right r _ c)
         (Fraction.equiv_trans (Fraction.mul_equiv_left r hcRay) (Fraction.mul_zero r)))

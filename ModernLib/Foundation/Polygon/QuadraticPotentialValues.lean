@@ -52,8 +52,8 @@ theorem normalized_remainder_identity (c h : Fraction) (ht : 0 < h.num)
   simp only [normalizedStep,quadratic,QuadraticSecants.secondState,
     secantState,pointState,velocityState,dot,durationDifference,negF,TimeCalibration.inverse,
     pointSub,pointNeg,pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.half,
-    Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one]
-  simp only [show (2 : Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    Fraction.ofInt,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul]
+  simp only [show (2 : Int)=1+1 by rfl,Int.add_mul,Int.mul_add,Int.one_mul]
   ac_nf <;> omega
 
 -- Modern dependency score: 2/32 (M=2, H=30; transitive project theorems/axioms).
@@ -162,10 +162,10 @@ theorem normalized_step_approximant (c h : Fraction) (ht : 0 < h.num)
         secantName,secantState,pointState,pairingName,BinaryLift.name,
         secantOperation,pairingOperation,pairingState,dotForm,hscalar,
         mapName,velocityState,constantName,hzero,
-        pointEquiv,pointSub,pointNeg,pointAdd,pointScale,dot,durationDifference,negF,
+        pointSub,pointNeg,pointAdd,pointScale,dot,durationDifference,negF,
         Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
         Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.one_mul,Int.mul_one,
-        Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add,Int.neg_zero] <;>
+        Int.zero_mul,Int.mul_zero,Int.add_zero,Int.neg_zero] <;>
       ac_nf <;> omega
   · exact ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩
 

@@ -63,8 +63,8 @@ theorem uniform_budget (centres : Nat → Point) (R : NonnegativeRadius) :
       have he := Fraction.add_equiv (uniform_budget centres R n)
         (Fraction.equiv_refl (squareArea R.val))
       apply Fraction.equiv_trans he
-      simp only [Square.area,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-        Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
+        Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
       ac_nf
 
 /-- Exact lower-cut representation of the infimum over all finite square covers.

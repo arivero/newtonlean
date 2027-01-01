@@ -64,7 +64,7 @@ theorem det_kick_direction_constant (s : Fraction) (w a : Point) :
     Fraction.mul_zero s
   have t4 : Fraction.equiv (Fraction.add (det w a) (Fraction.ofInt 0)) (det w a) := by
     simp only [Fraction.add, Fraction.ofInt, Fraction.equiv,
-      Int.add_mul, Int.mul_add] <;> ac_nf <;> omega
+      Int.add_mul] <;> ac_nf <;> omega
   exact Fraction.equiv_trans t1
     (Fraction.equiv_trans (Fraction.add_equiv_left (det w a) (Fraction.equiv_trans t2 t3)) t4)
 
@@ -99,7 +99,7 @@ theorem two_cell_triangle_constant (h : Fraction) (v a : Point) (n : Nat) :
       (Fraction.equiv_trans
         (Fraction.add_equiv_left (Fraction.ofInt 0) s5)
         (by simp only [Fraction.add, Fraction.ofInt, Fraction.mul, Fraction.equiv,
-            Int.add_mul, Int.mul_add] <;> ac_nf <;> omega))
+            Int.add_mul] <;> ac_nf <;> omega))
   have rhs := Fraction.mul_equiv_left h (Fraction.mul_equiv_left h inner)
   exact Fraction.equiv_trans (Fraction.equiv_trans s1 s2) rhs
 
@@ -130,7 +130,7 @@ theorem total_strip_area (h : Fraction) (v a : Point) (k : Nat) :
     exact Fraction.equiv_trans
       (Fraction.add_equiv ih (two_cell_triangle_constant h v a k))
       (by simp only [Fraction.mul, Fraction.add, Fraction.ofInt, Fraction.equiv,
-          Int.add_mul, Int.mul_add, Int.natCast_add, Int.mul_one, Int.one_mul] <;>
+          Int.add_mul, Int.natCast_add, Int.one_mul] <;>
         ac_nf <;> omega)
 
 end NewtonLimitDynamics.Polygon.StripArea

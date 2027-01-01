@@ -61,7 +61,7 @@ theorem time_le_one (w T : Fraction) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w 
     (Fraction.abs_num_nonnegative w)
   have hm := Fraction.mul_le_mul_nonnegative_left hone T hT
   have he : Fraction.equiv (Fraction.mul T (Fraction.ofInt 1)) T := by
-    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one]
   have ht := Fraction.magnitudes.le_trans
     (Fraction.le_equiv_left (Fraction.equiv_symm he) hm) hs
   exact Fraction.magnitudes.le_trans ht (by
@@ -94,7 +94,7 @@ theorem shadow_position_bound (w T : Fraction) (s : Point × Point)
     (Fraction.add_le_add hp hmv)
   apply Fraction.le_equiv_right hc
   simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    show (4 : Int) = 2+2 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    show (4 : Int) = 2+2 by rfl,Int.add_mul,Int.one_mul]
   ac_nf
 
 /-- The retained harmonic window supplies a finite regional ball budget. -/
@@ -123,7 +123,7 @@ theorem harmonic_band_budget (w T : Fraction) (s : Point × Point)
       (Fraction.mul (Fraction.ofInt 3) (stateNorm s)) :=
     Fraction.le_equiv_right (Fraction.add_le_add (velocity_le_state s) hTB)
       (by simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-        show (3 : Int)=1+2 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]; ac_nf)
+        show (3 : Int)=1+2 by rfl,Int.add_mul,Int.one_mul]; ac_nf)
   have hTV := Fraction.magnitudes.le_trans
     (Fraction.mul_le_mul_nonnegative_left hV T hT)
     (Fraction.mul_le_mul_nonnegative (time_le_one w T hT hs)
@@ -131,7 +131,7 @@ theorem harmonic_band_budget (w T : Fraction) (s : Point × Point)
       (Fraction.nonnegative_mul _ _ (by decide) (stateNorm_nonnegative s)))
   apply Fraction.le_equiv_right (Fraction.add_le_add (point_le_state s) hTV)
   simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    show (4 : Int)=1+3 by rfl,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    show (4 : Int)=1+3 by rfl,Int.add_mul,Int.one_mul]
   ac_nf
 
 /-- Every force-data premise of the general construction is derived for the old harmonic window. -/
@@ -161,7 +161,7 @@ theorem harmonic_endpoint_eq (w E0 T : Fraction) (s : Point × Point)
   rw [GeneralForceEndpoint.endpoint,harmonic_field,run_eq_schedule]
   rfl
 
--- Modern dependency score: 119/279 (M=119, H=160; transitive project theorems/axioms).
+-- Modern dependency score: 122/282 (M=122, H=160; transitive project theorems/axioms).
 theorem harmonic_name_equiv (w E0 T : Fraction) (s : Point × Point)
     (hw : 0 ≤ w.num) (hE : 0 < E0.num) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w T) :
     CauchyValues.NameEquiv
@@ -177,7 +177,7 @@ theorem harmonic_name_equiv (w E0 T : Fraction) (s : Point × Point)
     (Fraction.le_of_equiv (FiniteEstimates.stateDistance_self_zero _))
     ((Fraction.positive_iff_zero_lt eps).mp heps)
 
--- Modern dependency score: 127/289 (M=127, H=162; transitive project theorems/axioms).
+-- Modern dependency score: 130/292 (M=130, H=162; transitive project theorems/axioms).
 theorem harmonic_value_eq (w E0 T : Fraction) (s : Point × Point)
     (hw : 0 ≤ w.num) (hE : 0 < E0.num) (hT : 0 ≤ T.num) (hs : DyadicSmallTime w T) :
     GeneralForceEndpoint.endpointValue (harmonicOracle w hw) E0 T (Fraction.ofInt 1) w.abs

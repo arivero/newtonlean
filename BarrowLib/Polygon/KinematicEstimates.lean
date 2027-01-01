@@ -15,17 +15,17 @@ def inertialPosition (h : Fraction) (s : Point × Point) (n : Nat) : Point :=
 theorem inertial_zero (h : Fraction) (s : Point × Point) :
     pointEquiv (inertialPosition h s 0) s.1 := by
   constructor <;>
-    simp only [inertialPosition,time,pointEquiv,pointAdd,pointScale,Fraction.equiv,
+    simp only [inertialPosition,time,pointAdd,pointScale,Fraction.equiv,
       Fraction.add,Fraction.mul,Fraction.ofInt,Int.natCast_zero,Int.zero_mul,
-      Int.mul_zero,Int.add_zero,Int.one_mul,Int.mul_one] <;> ac_nf
+      Int.add_zero,Int.one_mul] <;> ac_nf
 
 theorem inertial_step (h : Fraction) (s : Point × Point) (n : Nat) :
     pointEquiv (inertialPosition h s (n+1))
       (pointAdd (inertialPosition h s n) (pointScale h s.2)) := by
   constructor <;>
-    simp only [inertialPosition,time,pointEquiv,pointAdd,pointScale,Fraction.equiv,
+    simp only [inertialPosition,time,pointAdd,pointScale,Fraction.equiv,
       Fraction.add,Fraction.mul,Fraction.ofInt,Int.natCast_add,Int.natCast_one,
-      Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one] <;> ac_nf
+      Int.add_mul,Int.one_mul] <;> ac_nf
 
 theorem velocity_increment (a : Point → Point) (h : Fraction) (s : Point × Point) :
     Fraction.equiv (pointDistance (cell a h s).2 s.2)
@@ -69,7 +69,7 @@ theorem quadratic_step (h B : Fraction) (hh : 0 ≤ h.num) (hB : 0 ≤ B.num) (n
     (Fraction.nonnegative_mul _ _ (time_nonnegative h hh _) hh) hB
   apply Fraction.le_equiv_right (Fraction.le_add_nonnegative A E hE)
   simp only [A,E,time,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+    Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul]
   ac_nf
 
 /-- Position's actual finite remainder from its inertial continuation. -/
@@ -109,7 +109,7 @@ theorem secant_identity (t : Fraction) (ht : 0 < t.num) (p x v : Point) :
       (pointScale (TimeCalibration.inverse t ht)
         (pointSub p (pointAdd x (pointScale t v)))) := by
   constructor <;>
-    simp only [TimeCalibration.inverse,pointEquiv,pointSub,pointAdd,pointNeg,pointScale,
+    simp only [TimeCalibration.inverse,pointSub,pointAdd,pointNeg,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;>
     ac_nf <;> omega
 

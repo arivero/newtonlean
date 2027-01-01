@@ -75,7 +75,7 @@ theorem box_area (area : TriangleContent.AreaRules) (B : Box) :
     intro x
     have hx : Fraction.equiv (pointSub x (Fraction.ofInt 0,B.bottom)).1 x.1 := by
       simp only [pointSub,pointAdd,pointNeg,Fraction.equiv,Fraction.add,Fraction.ofInt,
-        Int.neg_zero,Int.mul_zero,Int.zero_mul,Int.mul_one,Int.one_mul,Int.add_zero]
+        Int.neg_zero,Int.zero_mul,Int.mul_one,Int.add_zero]
     have hy : Fraction.equiv (pointSub x (Fraction.ofInt 0,B.bottom)).2
         (durationDifference B.bottom x.2) := Fraction.equiv_refl _
     change (Fraction.le B.left (pointSub x (Fraction.ofInt 0,B.bottom)).1 ∧
@@ -338,7 +338,7 @@ private theorem frame_replacement_le
       (Fraction.add (frameValue AL AD AI AU AR) AB) := by
   have hbase := Fraction.le_add_nonnegative (frameValue AL AD AB AU AR) AI hAI
   apply Fraction.le_equiv_right hbase
-  simp only [frameValue,Fraction.equiv,Fraction.add,Int.add_mul,Int.mul_add]
+  simp only [frameValue,Fraction.equiv,Fraction.add,Int.add_mul]
   ac_nf
 
 private theorem frame_box_area (area : TriangleContent.AreaRules)
@@ -439,7 +439,7 @@ private theorem abs_le_iff (a R : Fraction) :
     refine ⟨?_,Fraction.magnitudes.le_trans (Fraction.le_abs a) h⟩
     change (-a.num) * R.den ≤ R.num * a.den at hn
     change (-R.num) * a.den ≤ a.num * R.den
-    simp only [Fraction.le,negF,Int.neg_mul,Int.mul_neg] at hn ⊢
+    simp only [Int.neg_mul] at hn ⊢
     omega
   · intro h
     by_cases ha : 0 ≤ a.num
@@ -449,7 +449,7 @@ private theorem abs_le_iff (a R : Fraction) :
         (Fraction.equiv_symm (Fraction.abs_neg a)) (Fraction.abs_of_nonnegative (negF a) hn)
       apply Fraction.le_equiv_left he
       have hl := h.1
-      simp only [Fraction.le,negF,Int.neg_mul,Int.mul_neg] at hl ⊢
+      simp only [Fraction.le,negF,Int.neg_mul] at hl ⊢
       omega
 
 theorem coordinate_interval (a R x : Fraction) :
@@ -485,7 +485,7 @@ theorem square_ordered (q : Point) (R : Fraction) (hR : 0 ≤ R.num) : ordered (
         simp only [durationDifference,negF,Fraction.add,Int.neg_mul]
         omega
       simp only [Fraction.equiv,Fraction.abs,Fraction.ofInt,he,Int.natAbs_zero,
-        Int.natCast_zero,Int.zero_mul,Int.mul_zero]
+        Int.natCast_zero,Int.zero_mul]
     exact Fraction.le_equiv_left hz
       (by simpa only [Fraction.le,Fraction.ofInt,Int.zero_mul,Int.mul_one] using hR)
   have hx := (coordinate_interval q.1 R q.1).mp (hcoord q.1)
@@ -501,13 +501,13 @@ theorem square_value (q : Point) (R : Fraction) (hR : 0 ≤ R.num) :
       (durationDifference (durationDifference R a) (Fraction.add a R))
       (Fraction.mul (Fraction.ofInt 2) R) := by
     simp only [durationDifference,negF,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.neg_add,Int.neg_neg,
-      Int.one_mul,Int.mul_one]
+      Int.add_mul,Int.neg_mul,Int.neg_add,Int.neg_neg,
+      Int.one_mul]
     ac_nf
     simp only [← Int.mul_assoc]
     omega
   apply Fraction.equiv_trans (Fraction.mul_equiv (hwidth q.1) (hwidth q.2))
-  simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+  simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
   ac_nf
 
 theorem square_cover (q : Nat → Point) (R : Fraction) (n : Nat) (x : Point) :

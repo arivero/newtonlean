@@ -64,9 +64,9 @@ theorem elapsed_replicate (d : Fraction) :
       have ih := elapsed_replicate d n
       have he := Fraction.add_equiv (Fraction.equiv_refl d) ih
       apply Fraction.equiv_trans he
-      simp only [elapsed, List.replicate_succ, Fraction.equiv,
+      simp only [Fraction.equiv,
         Fraction.add, Fraction.mul, Fraction.ofInt, Int.natCast_add]
-      simp only [Int.add_mul, Int.mul_add, Int.one_mul, Int.mul_one]
+      simp only [Int.add_mul, Int.one_mul]
       ac_nf
 
 -- Modern dependency score: 1/9 (M=1, H=8; transitive project theorems/axioms).
@@ -212,9 +212,8 @@ theorem cell_increment_bound (w h : Fraction) (s : Point × Point)
   apply Fraction.le_equiv_right hfirst
   simp only [durationDifference, zero, negF, Fraction.equiv,
     Fraction.abs, Fraction.add, Fraction.mul]
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-    Int.natAbs_zero, Int.ofNat_zero, Int.mul_one, Int.one_mul,
-    Int.neg_zero]
+  simp only [Int.zero_mul, Int.add_zero,
+    Int.mul_one, Int.neg_zero]
 
 -- Modern dependency score: 27/74 (M=27, H=47; transitive project theorems/axioms).
 theorem fine_prefix_state_le_two (b : Nat → Bool) (w T : Fraction)
@@ -358,8 +357,8 @@ private theorem le_add_optional (a c : Fraction) (hc : 0 ≤ c.num) :
   have h := Fraction.add_le_add_left hz a
   have he : Fraction.equiv (Fraction.add a (Fraction.ofInt 0)) a := by
     simp only [Fraction.equiv, Fraction.add, Fraction.ofInt]
-    simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-      Int.mul_one, Int.one_mul]
+    simp only [Int.zero_mul, Int.add_zero,
+      Int.mul_one]
   exact Fraction.le_equiv_right
     (Fraction.le_equiv_left (Fraction.equiv_symm he) h)
     (Fraction.add_comm a c)

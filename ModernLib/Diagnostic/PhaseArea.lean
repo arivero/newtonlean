@@ -52,7 +52,7 @@ theorem drift_rigid (d q q' v : Fraction) :
     Fraction.equiv (fsub (drift d (q', v)).1 (drift d (q, v)).1) (fsub q' q) := by
   unfold fsub negF drift Fraction.equiv Fraction.add Fraction.mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
@@ -63,7 +63,7 @@ theorem kick_rigid (F : Fraction → Fraction) (d q v v' : Fraction) :
     Fraction.equiv (fsub (kick F d (q, v')).2 (kick F d (q, v)).2) (fsub v' v) := by
   unfold fsub negF kick Fraction.equiv Fraction.add Fraction.mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
@@ -123,7 +123,7 @@ theorem cell_energyD (a d : Fraction) (z : Phase) :
     Fraction.equiv (energyD a d (cell (fun _ => a) d z)) (energyD a d z) := by
   unfold energyD fsub negF cell kick drift Fraction.equiv Fraction.add Fraction.mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.mul_add, Int.neg_mul]
   ac_nf
   omega
 

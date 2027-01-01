@@ -31,7 +31,7 @@ def sector (g : Fraction → Fraction) (a b : Fraction) (x : Point) : Prop :=
 theorem affine_constant (u t : Fraction) : Fraction.equiv (affine u t t) t :=
   Fraction.equiv_trans (Fraction.equiv_symm (Fraction.add_mul _ _ _))
     (Fraction.equiv_trans (Fraction.mul_equiv_right t (weights_sum_one u))
-      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]))
 
 /-- Every point of an ordered scalar interval has a convex parameter,
 including a collapsed interval. -/
@@ -66,7 +66,7 @@ theorem scale_to_cap (r R S : Fraction) (hr : UnitInterval r)
     simpa only [Fraction.le,Fraction.ofInt,Int.mul_one,Int.one_mul] using hr.2
   have hzS : Fraction.le z S := Fraction.magnitudes.le_trans
     (Fraction.le_equiv_right (Fraction.mul_le_mul_nonnegative hr1 R hR)
-      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one])) hRS
+      (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul])) hRS
   refine ⟨u,⟨Int.mul_nonneg hz (Int.le_of_lt S.den_pos),?_⟩,?_⟩
   · change z.num*S.den ≤ z.den*S.num
     simpa only [Fraction.le,Int.mul_comm] using hzS
@@ -116,7 +116,7 @@ theorem triangle_radial (p q x : Point) :
     have hsum : Fraction.equiv (Fraction.add s t) r :=
       Fraction.equiv_trans (Fraction.equiv_symm (Fraction.mul_add _ _ _))
         (Fraction.equiv_trans (Fraction.mul_equiv_left r (weights_sum_one u))
-          (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+          (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one]))
     refine ⟨s,t,Fraction.nonnegative_mul _ _ hr.1 (complement_nonnegative u hu),
       Fraction.nonnegative_mul _ _ hr.1 hu.1,?_,?_⟩
     · exact Fraction.le_equiv_left hsum
@@ -163,7 +163,7 @@ theorem triangle_inclusion {p q v w : Point}
     (Fraction.mul_le_mul_nonnegative_left hab s hs)
     (Fraction.mul_le_mul_nonnegative_left hcd t ht)
   have hone (r : Fraction) : Fraction.equiv (Fraction.mul r (Fraction.ofInt 1)) r := by
-    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one,Int.one_mul]
+    simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.mul_one]
   refine ⟨A,B,Fraction.nonnegative_add _ _ (Fraction.nonnegative_mul _ _ hs ha)
       (Fraction.nonnegative_mul _ _ ht hc),
     Fraction.nonnegative_add _ _ (Fraction.nonnegative_mul _ _ hs hb)
@@ -179,12 +179,12 @@ theorem triangle_inclusion {p q v w : Point}
 theorem triangle_vertex_left (p q : Point) : SectorFan.Triangle p q p := by
   refine ⟨Fraction.ofInt 1,Fraction.ofInt 0,by decide,by decide,by simp [Fraction.le,Fraction.add,Fraction.ofInt],?_⟩
   constructor <;> simp only [pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-    Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.add_zero] <;> ac_nf
+    Fraction.ofInt,Int.zero_mul,Int.one_mul,Int.add_zero] <;> ac_nf
 
 theorem triangle_vertex_right (p q : Point) : SectorFan.Triangle p q q := by
   refine ⟨Fraction.ofInt 0,Fraction.ofInt 1,by decide,by decide,by simp [Fraction.le,Fraction.add,Fraction.ofInt],?_⟩
   constructor <;> simp only [pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-    Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.zero_add] <;> ac_nf
+    Fraction.ofInt,Int.zero_mul,Int.one_mul,Int.zero_add] <;> ac_nf
 
 theorem triangle_congr_point {p q x y : Point} (h : pointEquiv x y)
     (hy : SectorFan.Triangle p q y) : SectorFan.Triangle p q x := by
@@ -197,7 +197,7 @@ theorem triangle_scale_left (p q : Point) (u : Fraction) (hu : UnitInterval u) :
   · exact Fraction.le_equiv_left (Fraction.add_zero u)
       (by simpa only [Fraction.le,Fraction.ofInt,Int.mul_one,Int.one_mul] using hu.2)
   · constructor <;> simp only [pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-      Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.add_zero] <;> ac_nf
+      Fraction.ofInt,Int.zero_mul,Int.one_mul,Int.add_zero] <;> ac_nf
 
 theorem triangle_scale_right (p q : Point) (u : Fraction) (hu : UnitInterval u) :
     SectorFan.Triangle p q (pointScale u q) := by
@@ -205,7 +205,7 @@ theorem triangle_scale_right (p q : Point) (u : Fraction) (hu : UnitInterval u) 
   · exact Fraction.le_equiv_left (Fraction.equiv_trans (Fraction.add_comm _ _) (Fraction.add_zero u))
       (by simpa only [Fraction.le,Fraction.ofInt,Int.mul_one,Int.one_mul] using hu.2)
   · constructor <;> simp only [pointAdd,pointScale,Fraction.equiv,Fraction.add,Fraction.mul,
-      Fraction.ofInt,Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.zero_add] <;> ac_nf
+      Fraction.ofInt,Int.zero_mul,Int.one_mul,Int.zero_add] <;> ac_nf
 
 /-- A smaller point on either radial side belongs to its larger cap. -/
 theorem radial_vertex (R S t : Fraction) (hR : 0 ≤ R.num) (hS : 0 < S.num)
@@ -214,7 +214,7 @@ theorem radial_vertex (R S t : Fraction) (hR : 0 ≤ R.num) (hS : 0 < S.num)
   obtain ⟨u,hu,he⟩ := scale_to_cap (Fraction.ofInt 1) R S ⟨by decide,by decide⟩ hR hS hRS
   refine ⟨u,hu,pointEquiv_symm (pointEquiv_trans (scale_ray u S t) (ray_congr_radius t ?_))⟩
   exact Fraction.equiv_trans he (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,
-    Int.one_mul,Int.mul_one])
+    Int.one_mul])
 
 /-- The actual lower triangle and upper triangle enclose the filled radial
 graph sector. The inclusion is derived from radial monotonicity. -/

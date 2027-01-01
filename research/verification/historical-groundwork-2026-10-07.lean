@@ -75,8 +75,7 @@ private theorem vertical_distance (s t : Fraction) :
   apply Fraction.equiv_trans (pointDistance_symm _ _)
   simp only [pointDistance, pointNorm, vertical, z, pointSub, pointAdd, pointNeg,
     durationDifference, HarmonicStability.negF, Fraction.abs, Fraction.add,
-    Fraction.ofInt, Fraction.equiv, Int.neg_zero, Int.zero_mul, Int.mul_zero,
-    Int.add_zero, Int.zero_add, Int.natAbs_zero, Int.natCast_zero,
+    Fraction.ofInt, Fraction.equiv, Int.neg_zero, Int.zero_mul, Int.add_zero, Int.zero_add, Int.natAbs_zero, Int.natCast_zero,
     Int.mul_one, Int.one_mul]
 
 private theorem vertical_uniform : UniformOn vertical z one := by

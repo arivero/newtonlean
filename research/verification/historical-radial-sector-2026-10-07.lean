@@ -16,13 +16,13 @@ private theorem hg : MonotoneOn g z o := by
 private theorem grid_width (m i : Nat) : Fraction.equiv
     (durationDifference (countTime o m i) (countTime o m (i+1))) (duration o m) :=
   Fraction.equiv_trans (countTime_difference o m i 1)
-    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one,Int.natCast_one])
+    (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.natCast_one])
 private def dyadic (m : Nat) : Partition z o where
   count := blocks m
   positive_count := by unfold blocks; exact Nat.pow_pos (by decide)
   nodes := countTime o m
   first := by simp only [countTime,z,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_zero,
-    Int.zero_mul,Int.mul_zero]
+    Int.zero_mul]
   last := blocks_duration o m
   ordered := by
     intro i _

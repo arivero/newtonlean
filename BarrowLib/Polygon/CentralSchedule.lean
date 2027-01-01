@@ -50,7 +50,7 @@ theorem det_drift (x v : Point) (d : Fraction) :
     Fraction.equiv (det (pointAdd x (pointScale d v)) v) (det x v) := by
   unfold Fraction.equiv det pointAdd pointScale Fraction.add Fraction.mul
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+  simp only [Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
@@ -228,7 +228,7 @@ theorem harmonic_central : central harmonic := by
   intro p
   unfold harmonic pointNeg det Fraction.equiv Fraction.add Fraction.mul Fraction.ofInt
   dsimp
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg, Int.mul_one, Int.zero_mul]
+  simp only [Int.neg_mul, Int.mul_neg, Int.mul_one, Int.zero_mul]
   ac_nf
   omega
 

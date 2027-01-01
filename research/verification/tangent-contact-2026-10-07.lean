@@ -65,10 +65,10 @@ private theorem right_formula (x h : Fraction) (hh : Fraction.positive h) :
     Fraction.equiv (rightSlope g x h)
       (Fraction.add (d x) (negF h)) := by
   simp only [rightSlope, dite_eq_left hh, g, d, durationDifference, negF,
-    Fraction.equiv, Fraction.quotient, Fraction.add, Fraction.mul, Fraction.ofInt]
-  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg]
+    Fraction.equiv, Fraction.quotient, Fraction.add, Fraction.ofInt]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.neg_mul]
   ac_nf
-  simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+  simp only [Int.mul_comm, Int.mul_left_comm]
   simp only [← Int.mul_assoc]
   omega
 
@@ -76,10 +76,10 @@ private theorem left_formula (x h : Fraction) (hh : Fraction.positive h) :
     Fraction.equiv (leftSlope g x h)
       (Fraction.add (d x) h) := by
   simp only [leftSlope, dite_eq_left hh, g, d, durationDifference, negF,
-    Fraction.equiv, Fraction.quotient, Fraction.add, Fraction.mul, Fraction.ofInt]
-  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub, Int.neg_mul, Int.mul_neg]
+    Fraction.equiv, Fraction.quotient, Fraction.add, Fraction.ofInt]
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.neg_mul, Int.mul_neg]
   ac_nf
-  simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+  simp only [Int.mul_comm, Int.mul_left_comm]
   simp only [← Int.mul_assoc]
   omega
 
@@ -95,7 +95,7 @@ private theorem g_congr (x y : Fraction) (h : Fraction.equiv x y) :
   unfold Fraction.equiv g at *
   dsimp at *
   have h2 := congrArg (fun z : Int => z * z) h
-  simp only [Int.sub_mul, Int.mul_sub] at *
+  simp only [Int.sub_mul] at *
   simp only [Int.mul_assoc, Int.mul_comm, Int.mul_left_comm] at h2 ⊢
   simp only [← Int.mul_assoc] at h2 ⊢
   omega
@@ -163,7 +163,7 @@ private theorem minus_contact (c : Fraction) :
   · have hneg := Fraction.add_lt_add_left (neg_lt hhd) c
     have he : Fraction.equiv (Fraction.add c (negF δ)) a := by
       simp only [δ, durationDifference, negF, Fraction.equiv, Fraction.add,
-        Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+        Int.add_mul, Int.neg_mul]
       ac_nf
       omega
     exact Fraction.magnitudes.lt_of_le_lt (Fraction.le_of_equiv (Fraction.equiv_symm he)) hneg

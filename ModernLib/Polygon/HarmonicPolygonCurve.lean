@@ -56,7 +56,7 @@ theorem edgeCoefficient_nonnegative (w T : Fraction) (s : Point × Point)
 theorem edgeRadius_geometric (w T : Fraction) (s : Point × Point) (m : Nat) :
     Fraction.equiv (edgeRadius w T s m) (duration (edgeCoefficient w T s) m) := by
   simp only [edgeRadius, edgeCoefficient, duration, HarmonicBinaryPrefix.tailCap,
-    Fraction.equiv, Fraction.add, Fraction.mul, Int.add_mul, Int.mul_add]
+    Fraction.equiv, Fraction.add, Fraction.mul, Int.add_mul]
   ac_nf
 
 -- Modern dependency score: 3/16 (M=3, H=13; transitive project theorems/axioms).

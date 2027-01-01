@@ -58,7 +58,7 @@ private theorem natp00090_additive
   have hc : pointEquiv (pointAdd u (pointSub (update u j) u)) (update u j) := by
     constructor <;>
       simp only [pointSub,pointNeg,pointAdd,Fraction.equiv,Fraction.add,
-        Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+        Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
   exact pointEquiv_trans (pointEquiv_symm hc)
     (pointAdd_congr ⟨Fraction.equiv_refl _,Fraction.equiv_refl _⟩ (hII u j))
 

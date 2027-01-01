@@ -39,7 +39,7 @@ private theorem pair_split (a b : Fraction) (ha : 0 ≤ a.num) (hb : 0 ≤ b.num
   have hr : Fraction.equiv (Fraction.mul theta S) b := by
     have hz : Fraction.equiv (affine theta zero S) (Fraction.mul theta S) := by
       simp only [affine,zero,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-        complement,Int.zero_mul,Int.mul_zero,Int.add_zero,Int.zero_add]
+        complement,Int.zero_mul,Int.mul_zero,Int.zero_add]
       ac_nf
     exact Fraction.equiv_trans (Fraction.equiv_symm hz) he
   refine ⟨theta,ht,?_,hr⟩
@@ -47,7 +47,7 @@ private theorem pair_split (a b : Fraction) (ha : 0 ≤ a.num) (hb : 0 ≤ b.num
       (Fraction.add (Fraction.mul (complement theta) S) (Fraction.mul theta S)) S := by
     exact Fraction.equiv_trans (Fraction.equiv_symm (Fraction.add_mul _ _ _))
       (Fraction.equiv_trans (Fraction.mul_equiv_right S (weights_sum_one theta))
-        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]))
+        (by simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]))
   have heq : Fraction.equiv
       (Fraction.add (Fraction.mul (complement theta) S) b) (Fraction.add a b) :=
     Fraction.equiv_trans (Fraction.add_equiv_left _ (Fraction.equiv_symm hr))
@@ -96,7 +96,7 @@ private theorem patch_weights_total (theta mu lambda : Fraction) :
           (Fraction.mul lambda (complement mu))
           (Fraction.mul lambda mu))) one := by
   simp only [complement,one,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-    Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+    Int.add_mul,Int.sub_mul,Int.mul_sub]
   ac_nf
   omega
 
@@ -195,7 +195,7 @@ private theorem blend_total (r a0 a1 a2 a3 b0 b1 b2 b3 : Fraction)
       (blend r (Fraction.add (Fraction.add a0 a1) (Fraction.add a2 a3))
         (Fraction.add (Fraction.add b0 b1) (Fraction.add b2 b3))) := by
     simp only [blend,complement,Fraction.equiv,Fraction.add,Fraction.mul,
-      Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub]
+      Int.add_mul,Int.mul_add,Int.sub_mul]
     ac_nf
   exact Fraction.equiv_trans hdist
     (Fraction.equiv_trans (blend_equiv r _ _ one one ha hb)
@@ -211,7 +211,7 @@ private theorem weightedPoint_blend (r a0 a1 a2 a3 b0 b1 b2 b3 : Fraction)
   constructor <;>
     simp only [weightedPoint,blend,lerp,complement,pointAdd,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
-      Int.sub_mul,Int.mul_sub] <;>
+      Int.sub_mul] <;>
     ac_nf
 
 private theorem lerp_congr (r : Fraction) {a b c d : Point}
@@ -258,7 +258,7 @@ theorem p_edge (p0 p1 q0 q1 : Point) (theta : Fraction)
     simp only [filledPatch,lerp,complement,zero,Fraction.ofInt,pointAdd,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
       Int.sub_mul,Int.mul_sub,Int.zero_mul,Int.mul_zero,Int.one_mul,
-      Int.mul_one,Int.zero_add,Int.add_zero] <;>
+      Int.add_zero] <;>
     ac_nf <;> omega
 
 theorem q_edge (p0 p1 q0 q1 : Point) (mu : Fraction)
@@ -270,7 +270,7 @@ theorem q_edge (p0 p1 q0 q1 : Point) (mu : Fraction)
     simp only [filledPatch,lerp,complement,zero,one,Fraction.ofInt,pointAdd,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
       Int.sub_mul,Int.mul_sub,Int.zero_mul,Int.mul_zero,Int.one_mul,
-      Int.mul_one,Int.zero_add,Int.add_zero] <;>
+      Int.add_zero] <;>
     ac_nf <;> omega
 
 theorem start_connector (p0 p1 q0 q1 : Point) (lambda : Fraction)
@@ -280,9 +280,8 @@ theorem start_connector (p0 p1 q0 q1 : Point) (lambda : Fraction)
     ⟨by decide,by decide⟩,hl,?_⟩
   constructor <;>
     simp only [filledPatch,lerp,complement,zero,Fraction.ofInt,pointAdd,pointScale,
-      Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
-      Int.sub_mul,Int.mul_sub,Int.zero_mul,Int.mul_zero,Int.one_mul,
-      Int.mul_one,Int.zero_add,Int.add_zero] <;>
+      Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.sub_mul,Int.mul_sub,Int.zero_mul,Int.mul_zero,Int.one_mul,
+      Int.add_zero] <;>
     ac_nf <;> omega
 
 theorem end_connector (p0 p1 q0 q1 : Point) (lambda : Fraction)
@@ -293,8 +292,7 @@ theorem end_connector (p0 p1 q0 q1 : Point) (lambda : Fraction)
   constructor <;>
     simp only [filledPatch,lerp,complement,one,Fraction.ofInt,pointAdd,pointScale,
       Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add,
-      Int.sub_mul,Int.mul_sub,Int.zero_mul,Int.mul_zero,Int.one_mul,
-      Int.mul_one,Int.zero_add,Int.add_zero] <;>
+      Int.sub_mul,Int.mul_sub,Int.one_mul] <;>
     ac_nf <;> omega
 
 end NewtonLimitDynamics.Polygon.FilledStrips

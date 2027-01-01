@@ -22,7 +22,7 @@ theorem integerDuration_closed (h : Fraction) :
       apply Fraction.equiv_trans ha
       simp only [Fraction.equiv, Fraction.add, Fraction.mul, Fraction.ofInt,
         Int.natCast_add, Int.natCast_one]
-      simp only [Int.add_mul, Int.mul_add, Int.one_mul, Int.mul_one]
+      simp only [Int.add_mul, Int.one_mul]
       ac_nf
 
 theorem integerDuration_nonnegative (h : Fraction) (hh : 0 ≤ h.num) :

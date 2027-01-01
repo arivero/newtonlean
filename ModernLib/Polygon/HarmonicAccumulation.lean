@@ -46,7 +46,7 @@ theorem local_error_identity (w h : Fraction) (s : Point × Point) :
   constructor <;> constructor <;>
     simp only [stateSub, localA, localC, HarmonicRefinement.fine,
       HarmonicRefinement.coarse, middle,
-      pointEquiv, pointSub, pointNeg, cell, linearField, negF,
+      pointSub, pointNeg, cell, linearField, negF,
       pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
       Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -301,7 +301,7 @@ theorem coarse_norm_bound (w h : Fraction) (s : Point × Point) :
   | 0 => by
       apply Fraction.le_of_equiv
       simp only [coarseAt, fpower, Fraction.equiv, Fraction.mul, Fraction.ofInt]
-      simp only [Int.one_mul, Int.mul_one]
+      simp only [Int.one_mul]
   | n + 1 => by
       have hc := cell_bound w (Fraction.add h h) (coarseAt w h s n)
       have hi := coarse_norm_bound w h s n
@@ -309,7 +309,7 @@ theorem coarse_norm_bound (w h : Fraction) (s : Point × Point) :
         (coarseFactor_nonnegative w h)
       have hchain := Fraction.magnitudes.le_trans hc hm
       apply Fraction.le_equiv_right hchain
-      simp only [coarseAt, fpower, coarseFactor, Fraction.equiv, Fraction.mul]
+      simp only [fpower, coarseFactor, Fraction.equiv, Fraction.mul]
       ac_nf
 
 /-- The actual endpoints after `n` common blocks obey the recursively
@@ -342,7 +342,7 @@ theorem actual_error_bound (w h : Fraction) (s : Point × Point) :
       have hchain := Fraction.magnitudes.le_trans hraw hbudget
       apply Fraction.le_equiv_right hchain
       simp only [errorBudget, Fraction.equiv, Fraction.add, Fraction.mul]
-      simp only [Int.add_mul, Int.mul_add]
+      simp only [Int.add_mul]
       ac_nf
 
 private def one : Fraction := ⟨1, 1, by decide⟩

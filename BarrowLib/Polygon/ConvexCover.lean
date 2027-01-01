@@ -35,7 +35,7 @@ theorem weights_sum_one (a : Fraction) :
     Fraction.equiv (Fraction.add (complement a) a) (Fraction.ofInt 1) := by
   unfold complement Fraction.equiv Fraction.add Fraction.ofInt
   dsimp
-  simp only [Int.sub_mul, Int.mul_sub]
+  simp only [Int.sub_mul]
   ac_nf
   omega
 
@@ -47,15 +47,15 @@ theorem pointSub_self_zero (p : Point) :
   have hz (a : Int) : (a + -a).natAbs = 0 := by omega
   simp only [pointNorm, pointSub, pointNeg, pointAdd, Fraction.equiv,
     Fraction.abs, Fraction.add, Fraction.ofInt,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
-  simp only [hz, Int.ofNat_zero, Int.zero_mul, Int.mul_zero, Int.add_zero]
+    Int.add_mul, Int.neg_mul]
+  simp only [hz, Int.ofNat_zero, Int.zero_mul, Int.add_zero]
 
 theorem pointSub_chain (a b c : Point) :
     pointEquiv (pointSub a c)
       (pointAdd (pointSub a b) (pointSub b c)) := by
   constructor <;>
     simp only [pointSub, pointNeg, pointAdd, Fraction.equiv, Fraction.add,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_mul] <;>
     ac_nf <;> omega
 
 theorem pointSub_triangle (a b c : Point) :
@@ -68,8 +68,7 @@ theorem drift_offset (h : Fraction) (x v : Point) :
     pointEquiv (pointSub (pointAdd x (pointScale h v)) x) (pointScale h v) := by
   constructor <;>
     simp only [pointSub, pointNeg, pointAdd, pointScale, Fraction.equiv,
-      Fraction.add, Fraction.mul, Int.add_mul, Int.mul_add,
-      Int.neg_mul, Int.mul_neg] <;>
+      Fraction.add, Fraction.mul, Int.add_mul, Int.neg_mul] <;>
     ac_nf <;> omega
 
 /-- Translation of a lerp is the same weighted sum of endpoint offsets. -/
@@ -78,10 +77,9 @@ theorem lerp_offset (a : Fraction) (anchor p q : Point) :
       (pointAdd (pointScale (complement a) (pointSub p anchor))
         (pointScale a (pointSub q anchor))) := by
   constructor <;>
-    simp only [lerp, complement, pointEquiv, pointSub, pointNeg, pointAdd,
+    simp only [lerp, complement, pointSub, pointNeg, pointAdd,
       pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
-      Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
-      Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.mul_add, Int.sub_mul, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
 
 /-- A convex combination of two points in the L1 ball remains in that ball. -/
@@ -112,7 +110,7 @@ theorem lerp_ball_bound (a : Fraction) (ha : UnitInterval a)
     have hz : Fraction.equiv (Fraction.mul (Fraction.add c a) R)
         (Fraction.add (Fraction.mul c R) (Fraction.mul a R)) := by
       simp only [Fraction.equiv, Fraction.add, Fraction.mul]
-      simp only [Int.add_mul, Int.mul_add]
+      simp only [Int.add_mul]
       ac_nf
     have hone : Fraction.equiv (Fraction.mul R (Fraction.ofInt 1)) R := by
       simp only [Fraction.equiv, Fraction.mul, Fraction.ofInt]
@@ -273,7 +271,7 @@ theorem lerp_swap (a : Fraction) (p q : Point) :
     pointEquiv (lerp a p q) (lerp (complement a) q p) := by
   constructor <;>
     simp only [lerp,complement,pointAdd,pointScale,Fraction.equiv,Fraction.add,
-      Fraction.mul,Int.add_mul,Int.mul_add,Int.sub_mul,Int.mul_sub] <;>
+      Fraction.mul,Int.add_mul,Int.sub_mul] <;>
     ac_nf <;> omega
 
 end NewtonLimitDynamics.Polygon.ConvexCover

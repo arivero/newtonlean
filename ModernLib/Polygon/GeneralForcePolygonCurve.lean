@@ -41,10 +41,10 @@ theorem edgeRadius_geometric (E0 T tau L B : Fraction) (s : Point × Point)
         (GeometricTail.tailCap (GeneralForcePrefix.coefficient E0 T tau L B s ht) m))
       (duration (edgeCoefficient E0 T tau L B s ht) m) := by
   simp only [edgeCoefficient,GeometricTail.tailCap,duration,Fraction.equiv,Fraction.add,
-    Fraction.mul,Int.add_mul,Int.mul_add]
+    Fraction.mul,Int.add_mul]
   ac_nf
 
--- Modern dependency score: 81/187 (M=81, H=106; transitive project theorems/axioms).
+-- Modern dependency score: 83/189 (M=83, H=106; transitive project theorems/axioms).
 theorem polygon_vertex_bound (b : Nat → Bool) (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (m : Nat) :
@@ -56,7 +56,7 @@ theorem polygon_vertex_bound (b : Nat → Bool) (o : ForceClasses.CentralOracle)
 
 /-- Every point of every coarse edge is controlled against the constructed
 curve, with an explicit geometric mesh bound. No area is supplied. -/
--- Modern dependency score: 121/304 (M=121, H=183; transitive project theorems/axioms).
+-- Modern dependency score: 123/306 (M=123, H=183; transitive project theorems/axioms).
 theorem whole_edge_bound (b : Nat → Bool) (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (m : Nat) :
@@ -69,7 +69,7 @@ theorem whole_edge_bound (b : Nat → Bool) (o : ForceClasses.CentralOracle)
   exact within_mono _ _ _ _
     (Fraction.le_of_equiv (edgeRadius_geometric E0 T tau L B s d.calibration_positive m)) hb
 
--- Modern dependency score: 122/305 (M=122, H=183; transitive project theorems/axioms).
+-- Modern dependency score: 124/307 (M=124, H=183; transitive project theorems/axioms).
 theorem polygonMap_whole_edge_bound (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (m : Nat)
@@ -80,7 +80,7 @@ theorem polygonMap_whole_edge_bound (o : ForceClasses.CentralOracle)
   induction t using Quotient.inductionOn with
   | _ b => exact whole_edge_bound b o E0 T tau L B s hE d m
 
--- Modern dependency score: 124/308 (M=124, H=184; transitive project theorems/axioms).
+-- Modern dependency score: 126/310 (M=126, H=184; transitive project theorems/axioms).
 theorem polygonMap_uniform_convergence (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (eps : Fraction) (heps : 0 < eps.num) :
@@ -100,7 +100,7 @@ theorem polygonMap_left (o : ForceClasses.CentralOracle) (E0 T : Fraction)
     polygonMap o E0 T s hE hT m (leftTime T hT) = embedPosition s.1 :=
   PolygonValues.polygonMap_left T hT m (vertices o E0 T s hE m)
 
--- Modern dependency score: 99/281 (M=99, H=182; transitive project theorems/axioms).
+-- Modern dependency score: 101/283 (M=101, H=182; transitive project theorems/axioms).
 theorem shared_initial_endpoint (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0 < E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) (m : Nat) :
@@ -115,7 +115,7 @@ theorem shared_initial_endpoint (o : ForceClasses.CentralOracle)
 
 /-- The given-curve modulus needed by the chord-boundary argument is derived
 for the actual constructed general curve, rather than supplied as a limit. -/
--- Modern dependency score: 89/256 (M=89, H=167; transitive project theorems/axioms).
+-- Modern dependency score: 91/258 (M=91, H=167; transitive project theorems/axioms).
 theorem constructed_uniform_curve (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0<E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) :
@@ -133,7 +133,7 @@ theorem constructed_uniform_curve (o : ForceClasses.CentralOracle)
 /-- The closed chords of the actual constructed curve have its entire trace
 as their two-sided boundary limit. This is the given-curve chord case of
 Lemma III Corollary 4, instantiated without a supplied curve modulus. -/
--- Modern dependency score: 138/324 (M=138, H=186; transitive project theorems/axioms).
+-- Modern dependency score: 140/326 (M=140, H=186; transitive project theorems/axioms).
 theorem constructed_chord_boundary_limit (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0<E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) :
@@ -148,7 +148,7 @@ theorem constructed_chord_boundary_limit (o : ForceClasses.CentralOracle)
 of the constructed curve's inscribed chord family. The whole-edge comparison
 provides both directions; scalar area convergence is not used as a premise.
 No tangent-polygon or arclength assertion is made. -/
--- Modern dependency score: 128/312 (M=128, H=184; transitive project theorems/axioms).
+-- Modern dependency score: 130/314 (M=130, H=184; transitive project theorems/axioms).
 theorem constructed_polygon_boundary_limit (o : ForceClasses.CentralOracle)
     (E0 T tau L B : Fraction) (s : Point × Point) (hE : 0<E0.num)
     (d : GeneralForcePrefix.Conditions o E0 T tau L B s hE) :

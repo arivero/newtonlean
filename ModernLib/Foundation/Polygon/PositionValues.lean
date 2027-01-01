@@ -38,9 +38,9 @@ private theorem projected_distance (a b : Point × Point) :
     pointSub, pointAdd, pointNeg, zeroPoint, zero,
     Fraction.equiv, Fraction.add, Fraction.abs, Fraction.ofInt,
     xGap, yGap]
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
+  simp only [Int.zero_mul, Int.add_zero,
     Int.natAbs_zero, Int.ofNat_zero, Int.neg_zero,
-    Int.mul_one, Int.one_mul]
+    Int.mul_one]
 
 -- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
 private theorem first_distance (a b : Point × Point) :
@@ -48,9 +48,9 @@ private theorem first_distance (a b : Point × Point) :
   simp only [distance, firstState, stateNorm, stateSub, pointNorm,
     pointSub, pointAdd, pointNeg, zeroPoint, zero,
     Fraction.equiv, Fraction.add, Fraction.abs, Fraction.ofInt, xGap]
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
+  simp only [Int.zero_mul, Int.add_zero,
     Int.natAbs_zero, Int.ofNat_zero, Int.neg_zero,
-    Int.mul_one, Int.one_mul]
+    Int.mul_one]
 
 -- Modern dependency score: 0 (M=0, H=0; transitive project theorems/axioms).
 private theorem second_distance (a b : Point × Point) :
@@ -58,7 +58,7 @@ private theorem second_distance (a b : Point × Point) :
   simp only [distance, secondState, stateNorm, stateSub, pointNorm,
     pointSub, pointAdd, pointNeg, zeroPoint, zero,
     Fraction.equiv, Fraction.add, Fraction.abs, Fraction.ofInt, yGap]
-  simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
+  simp only [Int.zero_mul, Int.add_zero,
     Int.natAbs_zero, Int.ofNat_zero, Int.neg_zero,
     Int.mul_one, Int.one_mul]
   ac_nf

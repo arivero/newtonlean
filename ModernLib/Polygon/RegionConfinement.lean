@@ -76,7 +76,8 @@ structure Invariant (T B : Fraction) (s0 : Point × Point) (t : Fraction) (q : P
   areal_product : Fraction.equiv (CentralSchedule.momentum q) (CentralSchedule.momentum s0)
 
 /-- The regular ball case permits zero areal product and zero speed. -/
-def ball_frame (region : Point → Prop) (T B R : Fraction) (s0 : Point × Point)
+-- Modern dependency score: 0/1 (M=0, H=1; transitive project theorems/axioms).
+theorem ball_frame (region : Point → Prop) (T B R : Fraction) (s0 : Point × Point)
     (hT : 0 ≤ T.num) (hB : 0 ≤ B.num)
     (ho : Fraction.le (Fraction.add (pointNorm s0.1) (Fraction.mul T (velocityCap T B s0))) R)
     (hR : ∀ p, Fraction.le (pointNorm p) R → region p) :
@@ -96,7 +97,7 @@ theorem initial_invariant (T B : Fraction) (s0 : Point × Point) :
     Invariant T B s0 (Fraction.ofInt 0) s0 := by
   refine ⟨?_,?_,Fraction.equiv_refl _⟩ <;> apply Fraction.le_of_equiv <;>
     simp only [Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.zero_mul,Int.mul_zero,Int.one_mul,Int.mul_one,Int.add_zero] <;> ac_nf
+      Int.zero_mul,Int.one_mul,Int.add_zero] <;> ac_nf
 
 /-- Determinant conservation supplies the lower radius; no division by a
 possibly zero speed is made in the ball case. -/
@@ -147,7 +148,7 @@ theorem arrival_band (region : Point → Prop) (T B r R : Fraction)
       (Fraction.add (Fraction.add (pointNorm s0.1) (Fraction.mul t (velocityCap T B s0)))
         (Fraction.mul h (velocityCap T B s0)))
       (Fraction.add (pointNorm s0.1) (Fraction.mul (Fraction.add t h) (velocityCap T B s0))) := by
-    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul]
     ac_nf
   have hp' := Fraction.magnitudes.le_trans (Fraction.le_equiv_right hp he)
     (Fraction.add_le_add_left
@@ -184,10 +185,10 @@ theorem advance (region : Point → Prop) (T B r R : Fraction)
     (Fraction.add_le_add hq.position_bound (Fraction.mul_le_mul_nonnegative_left hvq h hh))
   refine ⟨?_,?_,Fraction.equiv_trans (CentralSchedule.cell_momentum a hc h q) hq.areal_product⟩
   · apply Fraction.le_equiv_right hv'
-    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul]
     ac_nf
   · apply Fraction.le_equiv_right hp'
-    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul,Int.mul_add]
+    simp only [Fraction.equiv,Fraction.add,Fraction.mul,Int.add_mul]
     ac_nf
 
 /-- All finite mesh levels inherit the regional bound without BoundedSamples
@@ -204,7 +205,7 @@ theorem run_invariant (region : Point → Prop) (T B r R : Fraction)
       have hi := initial_invariant T B s0
       have he : Fraction.equiv (Fraction.ofInt 0) (BoundedIteration.time h 0) := by
         simp only [BoundedIteration.time,Fraction.equiv,Fraction.ofInt,Fraction.mul,
-          Int.natCast_zero,Int.zero_mul,Int.mul_zero]
+          Int.natCast_zero,Int.zero_mul]
       exact ⟨Fraction.le_equiv_right hi.velocity_bound
           (Fraction.add_equiv (Fraction.equiv_refl _) (Fraction.mul_equiv he (Fraction.equiv_refl _))),
         Fraction.le_equiv_right hi.position_bound
@@ -214,7 +215,7 @@ theorem run_invariant (region : Point → Prop) (T B r R : Fraction)
       have he : Fraction.equiv (Fraction.add (BoundedIteration.time h n) h)
           (BoundedIteration.time h (n+1)) := by
         simp only [BoundedIteration.time,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-          Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+          Int.natCast_add,Int.natCast_one,Int.add_mul,Int.one_mul]
         ac_nf
       have hi := run_invariant region T B r R s0 d a hc hb h hh n
         (Fraction.magnitudes.le_trans (BoundedIteration.time_monotone h hh n (n+1) (by omega)) ht)
@@ -274,7 +275,7 @@ theorem shadow_bands (region : Point → Prop) (T B r R : Fraction)
   have he : Fraction.equiv (Fraction.add (Fraction.add t h) h)
       (BoundedIteration.time (Fraction.add h h) (k+1)) := by
     simp only [t,BoundedIteration.time,Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul,Int.mul_one]
+      Int.natCast_add,Int.natCast_one,Int.add_mul,Int.mul_add,Int.one_mul]
     ac_nf
   have hsecond := Fraction.le_equiv_left he hend
   have hfirst := Fraction.magnitudes.le_trans (Fraction.le_add_nonnegative (Fraction.add t h) h hh) hsecond

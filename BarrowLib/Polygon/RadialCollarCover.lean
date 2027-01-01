@@ -53,7 +53,7 @@ private theorem radial_offset_identity (rho R t a : Fraction) :
   constructor <;>
     simp only [pointSub,pointNeg,pointAdd,pointScale,ray,durationDifference,negF,
       Fraction.equiv,Fraction.add,Fraction.mul,Fraction.ofInt,
-      Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;>
+      Int.add_mul,Int.neg_mul] <;>
     ac_nf <;> omega
 
 private theorem unit_ray_norm (a : Fraction) :

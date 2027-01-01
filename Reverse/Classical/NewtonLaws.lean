@@ -46,7 +46,7 @@ theorem scale_inverse_cancel (M : HasStableNeutralMatter I) (b : M.Body) (x : Po
     pointEquiv (pointScale (M.body b).mass (pointScale (inverseMass M b) x)) x := by
   constructor <;>
     simp only [pointScale, inverseMass, Fraction.equiv, Fraction.mul, Fraction.quotient,
-      Fraction.ofInt, Int.one_mul, Int.mul_one] <;> ac_nf
+      Fraction.ofInt, Int.one_mul] <;> ac_nf
 
 /-- Zero time is a left identity for rational time values. -/
 theorem zero_add_time (t : Fraction) :
@@ -127,8 +127,7 @@ theorem half_dot_inverse (M : HasStableNeutralMatter I) (b : M.Body) (p : Point)
         (twice_positive (M.body b).mass_positive))
       (Fraction.half (dot p (pointScale (inverseMass M b) p))) := by
   simp only [Fraction.equiv, Fraction.quotient, Fraction.half, Fraction.mul, Fraction.add,
-    Fraction.ofInt, normSq, dot, pointScale, twice, inverseMass, Int.one_mul, Int.mul_one,
-    Int.add_mul, Int.mul_add]
+    Fraction.ofInt, normSq, dot, pointScale, twice, inverseMass, Int.one_mul, Int.add_mul]
   ac_nf
 
 /-- On the fibre the kinetic energy is ½ p · v with the velocity of (3): the

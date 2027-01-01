@@ -39,7 +39,7 @@ theorem mesh_position_product_vanishes (a : EndpointCauchyName)
   have hc := Fraction.mul_le_mul_nonnegative_left (hN j (by omega)) (duration (Fraction.ofInt 1) j)
     (by change (0 : Int)≤1; omega)
   have he : Fraction.equiv (Fraction.mul (duration (Fraction.ofInt 1) j) R) (duration R j) := by
-    simp only [duration,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul,Int.mul_one]
+    simp only [duration,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.one_mul]
     ac_nf
   exact Fraction.magnitudes.lt_of_le_lt (Fraction.le_equiv_right hc he) (hM j (by omega))
 
@@ -62,7 +62,7 @@ theorem distance_self_lt (a : Point × Point) (eps : Fraction)
     (heps : 0 < eps.num) : Fraction.lt (distance a a) eps := by
   have hz := equiv_zero_num _ (stateSub_self_norm_zero a)
   unfold Fraction.lt distance
-  simp only [hz, Int.zero_mul, Int.mul_one]
+  simp only [hz, Int.zero_mul]
   exact Int.mul_pos heps (distance a a).den_pos
 
 def NameEquiv (a b : EndpointCauchyName) : Prop :=
@@ -241,7 +241,7 @@ theorem constantName_equiv_iff (a b : Point × Point) :
     intro n _
     change Fraction.lt (distance a b) eps
     unfold Fraction.lt
-    simp only [hnum, Int.zero_mul, Int.mul_one]
+    simp only [hnum, Int.zero_mul]
     exact Int.mul_pos heps (distance a b).den_pos
 
 -- Modern dependency score: 12/56 (M=12, H=44; transitive project theorems/axioms).
@@ -338,7 +338,7 @@ private theorem three_quarters_reordered (R eps : Fraction)
       (Fraction.add q (Fraction.add (Fraction.add R q) q))
       (Fraction.add (Fraction.add (Fraction.add R q) q) q) := by
     simp only [Fraction.equiv, Fraction.add]
-    simp only [Int.add_mul, Int.mul_add]
+    simp only [Int.add_mul]
     ac_nf
   exact lt_equiv_left he (three_quarters_lt R eps heps)
 
@@ -404,7 +404,7 @@ private theorem two_quarters_lt (R S eps : Fraction)
       (Fraction.add (Fraction.add R q) (Fraction.add S q))
       (Fraction.add (Fraction.add R S) (Fraction.add q q)) := by
     simp only [Fraction.equiv, Fraction.add]
-    simp only [Int.add_mul, Int.mul_add]
+    simp only [Int.add_mul]
     ac_nf
   have he₂ := Fraction.add_equiv (Fraction.equiv_refl (Fraction.add R S))
     (half_add_equiv eps.half)
@@ -449,8 +449,8 @@ private theorem lt_self_add_positive (R eps : Fraction)
   have h := add_lt_add_left (zero_lt_positive eps heps) R
   have he : Fraction.equiv (Fraction.add R (Fraction.ofInt 0)) R := by
     simp only [Fraction.equiv, Fraction.add, Fraction.ofInt]
-    simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-      Int.mul_one, Int.one_mul]
+    simp only [Int.zero_mul, Int.add_zero,
+      Int.mul_one]
   exact lt_equiv_left (Fraction.equiv_symm he) h
 
 -- Modern dependency score: 4/11 (M=4, H=7; transitive project theorems/axioms).
@@ -492,8 +492,7 @@ theorem nameBound_zero_iff (a b : EndpointCauchyName) :
     intro n hn
     have he : Fraction.equiv (Fraction.add (Fraction.ofInt 0) eps) eps := by
       simp only [Fraction.equiv, Fraction.add, Fraction.ofInt]
-      simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-        Int.mul_one, Int.one_mul, Int.zero_add]
+      simp only [Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add]
     exact lt_equiv_right (hN n hn) he
   · intro h eps heps
     obtain ⟨N, hN⟩ := h eps heps
@@ -501,8 +500,7 @@ theorem nameBound_zero_iff (a b : EndpointCauchyName) :
     intro n hn
     have he : Fraction.equiv eps (Fraction.add (Fraction.ofInt 0) eps) := by
       simp only [Fraction.equiv, Fraction.add, Fraction.ofInt]
-      simp only [Int.zero_mul, Int.mul_zero, Int.add_zero,
-        Int.mul_one, Int.one_mul, Int.zero_add]
+      simp only [Int.zero_mul, Int.mul_one, Int.one_mul, Int.zero_add]
     exact lt_equiv_right (hN n hn) he
 
 -- Modern dependency score: 16/53 (M=16, H=37; transitive project theorems/axioms).

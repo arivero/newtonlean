@@ -40,7 +40,7 @@ theorem finiteAddress_time (T : Fraction) (m k j : Nat) (hk : k<blocks m) :
   rw [timeApprox,finiteAddress_later_ticks m k j hk]
   have he := Fraction.mul_equiv_left (Fraction.ofInt (k : Int)) (grid_time T m j)
   apply Fraction.equiv_trans _ he
-  simp only [countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_mul]
+  simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_mul]
   ac_nf
 
 def nodeTime (T : Fraction) (hT : 0 ≤ T.num) (m k : Nat) : BinaryTime T hT :=
@@ -88,7 +88,7 @@ theorem adjacent_node_time_within (T : Fraction) (hT : 0 ≤ T.num)
   apply Fraction.equiv_trans (scalarState_distance _ _)
   apply Fraction.equiv_trans (durationDifference_abs_symm _ _)
   apply Fraction.equiv_trans (countTime_abs_difference T m k 1 hT)
-  simp only [countTime,Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_one,Int.one_mul,Int.mul_one]
+  simp only [Fraction.equiv,Fraction.mul,Fraction.ofInt,Int.natCast_one,Int.one_mul]
 
 def intervalStart (b c : Nat → Bool) (m : Nat) : Nat := min (ticks b m) (ticks c m)
 def intervalCount (b c : Nat → Bool) (m : Nat) : Nat :=

@@ -19,8 +19,8 @@ def stateDistance (s t : Point × Point) : Fraction :=
 theorem pointNorm_le_distance_add (p q : Point) :
     Fraction.le (pointNorm p) (Fraction.add (pointDistance p q) (pointNorm q)) := by
   have he : pointEquiv p (pointAdd (pointSub p q) q) := by
-    constructor <;> simp only [pointEquiv,pointSub,pointNeg,pointAdd,Fraction.equiv,
-      Fraction.add,Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg] <;> ac_nf <;> omega
+    constructor <;> simp only [pointSub,pointNeg,pointAdd,Fraction.equiv,
+      Fraction.add,Int.add_mul,Int.neg_mul] <;> ac_nf <;> omega
   exact Fraction.le_equiv_left (pointNorm_equiv he) (pointNorm_add_le _ _)
 
 /-- Reuse the generic point-subtraction triangle estimate. -/
@@ -33,8 +33,8 @@ theorem pointDistance_symm (p q : Point) :
     Fraction.equiv (pointDistance p q) (pointDistance q p) := by
   have he : pointEquiv (pointSub p q) (pointNeg (pointSub q p)) := by
     constructor <;>
-      simp only [pointEquiv, pointSub, pointNeg, pointAdd, Fraction.equiv,
-        Fraction.add, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      simp only [pointSub, pointNeg, pointAdd, Fraction.equiv,
+        Fraction.add, Int.add_mul, Int.neg_mul] <;>
       ac_nf <;> omega
   exact Fraction.equiv_trans (pointNorm_equiv he) (pointNorm_neg (pointSub q p))
 
@@ -57,7 +57,7 @@ theorem stateDistance_triangle (s t u : Point × Point) :
   have hv := pointDistance_triangle s.2 t.2 u.2
   exact Fraction.le_equiv_right (Fraction.add_le_add hp hv) (by
     simp only [stateDistance, pointDistance, Fraction.equiv, Fraction.add,
-      Int.add_mul, Int.mul_add]
+      Int.add_mul]
     ac_nf)
 
 theorem stateDistance_symm (s t : Point × Point) :
@@ -94,15 +94,15 @@ private theorem point_difference_add (p q r t : Point) :
     pointEquiv (pointSub (pointAdd p r) (pointAdd q t))
       (pointAdd (pointSub p q) (pointSub r t)) := by
   constructor <;>
-    simp only [pointEquiv, pointSub, pointNeg, pointAdd, Fraction.equiv,
-      Fraction.add, Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+    simp only [pointSub, pointNeg, pointAdd, Fraction.equiv,
+      Fraction.add, Int.add_mul, Int.neg_mul] <;>
     ac_nf <;> omega
 
 private theorem point_difference_scale (h : Fraction) (p q : Point) :
     pointEquiv (pointSub (pointScale h p) (pointScale h q))
       (pointScale h (pointSub p q)) := by
   constructor <;>
-    simp only [pointEquiv, pointSub, pointNeg, pointScale, pointAdd,
+    simp only [pointSub, pointNeg, pointScale, pointAdd,
       Fraction.equiv, Fraction.add, Fraction.mul, Int.add_mul, Int.mul_add,
       Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -118,8 +118,8 @@ theorem pointDistance_neg (p q : Point) :
     Fraction.equiv (pointDistance (pointNeg p) (pointNeg q)) (pointDistance p q) := by
   have he : pointEquiv (pointSub (pointNeg p) (pointNeg q)) (pointNeg (pointSub p q)) := by
     constructor <;>
-      simp only [pointEquiv,pointSub,pointNeg,pointAdd,Fraction.equiv,Fraction.add,
-        Int.add_mul,Int.mul_add,Int.neg_mul,Int.mul_neg,Int.neg_neg] <;> ac_nf <;> omega
+      simp only [pointSub,pointNeg,pointAdd,Fraction.equiv,Fraction.add,
+        Int.add_mul,Int.neg_mul,Int.neg_neg] <;> ac_nf <;> omega
   exact Fraction.equiv_trans (pointNorm_equiv he) (pointNorm_neg (pointSub p q))
 
 theorem difference_sub_bound (p q r t : Point) :
@@ -354,7 +354,7 @@ theorem twoHalf_position_identity (a : Point → Point) (h : Fraction)
       (pointAdd (oneFull a h s).1
         (pointScale (Fraction.mul h h) (a (cell a h s).1))) := by
   constructor <;>
-    simp only [twoHalf, oneFull, cell, pointEquiv, pointAdd, pointScale,
+    simp only [twoHalf, oneFull, cell, pointAdd, pointScale,
       Fraction.equiv, Fraction.add, Fraction.mul, Int.add_mul, Int.mul_add] <;>
     ac_nf <;> omega
 
@@ -363,9 +363,9 @@ private theorem twoHalf_position_difference (a : Point → Point) (h : Fraction)
     pointEquiv (pointSub (twoHalf a h s).1 (oneFull a h s).1)
       (pointScale (Fraction.mul h h) (a (cell a h s).1)) := by
   constructor <;>
-    simp only [twoHalf, oneFull, cell, pointEquiv, pointSub, pointNeg,
+    simp only [twoHalf, oneFull, cell, pointSub, pointNeg,
       pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.mul_add, Int.neg_mul] <;>
     ac_nf <;> omega
 
 /-- Local position error from a bound on the first sampled value. -/
@@ -386,9 +386,9 @@ private theorem first_to_full_difference (a : Point → Point) (h : Fraction)
     pointEquiv (pointSub (cell a h s).1 (oneFull a h s).1)
       (pointScale h (pointNeg s.2)) := by
   constructor <;>
-    simp only [oneFull, cell, pointEquiv, pointSub, pointNeg, pointAdd,
+    simp only [oneFull, cell, pointSub, pointNeg, pointAdd,
       pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
-      Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
+      Int.add_mul, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
 
 /-- The first half arrival and full arrival are separated by exactly one
@@ -412,7 +412,7 @@ private theorem twoHalf_velocity_difference (a : Point → Point) (h : Fraction)
           (pointSub (a (cell a h s).1) (a (oneFull a h s).1))
           (pointSub (a (twoHalf a h s).1) (a (oneFull a h s).1)))) := by
   constructor <;>
-    simp only [twoHalf, oneFull, cell, pointEquiv, pointSub, pointNeg,
+    simp only [twoHalf, oneFull, cell, pointSub, pointNeg,
       pointAdd, pointScale, Fraction.equiv, Fraction.add, Fraction.mul,
       Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg] <;>
     ac_nf <;> omega
@@ -544,8 +544,8 @@ theorem twoHalf_state_error_closed (a : Point → Point)
 theorem zero_duration_cell (a : Point → Point) (h : Fraction)
     (hh : h.num = 0) (s : Point × Point) : stateEquiv (cell a h s) s := by
   constructor <;> constructor <;>
-    simp only [cell,stateEquiv,pointEquiv,pointAdd,pointScale,Fraction.equiv,
-      Fraction.add,Fraction.mul,hh,Int.zero_mul,Int.mul_zero,Int.add_zero] <;> ac_nf
+    simp only [cell,pointAdd,pointScale,Fraction.equiv,
+      Fraction.add,Fraction.mul,hh,Int.zero_mul,Int.add_zero] <;> ac_nf
 
 private def controlZero : Fraction := Fraction.ofInt 0
 private def controlHalf : Fraction := ⟨1, 2, by decide⟩

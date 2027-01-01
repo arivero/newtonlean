@@ -52,7 +52,7 @@ private def thinRadius (j : Nat) : Fraction :=
 private theorem thin_radius_four (j : Nat) :
     Fraction.equiv (thinRadius j) (duration (Fraction.ofInt 4) j) := by
   simp only [thinRadius,delta,one,duration,Fraction.equiv,Fraction.add,Fraction.ofInt,
-    Int.add_mul,Int.mul_add]
+    Int.add_mul]
   ac_nf
   omega
 
@@ -77,7 +77,7 @@ theorem upper_vertex_cover (j : Nat) :
 private theorem origin_in_triangle (j : Nat) :
     SectorFan.Triangle p (q j) (zero,zero) := by
   refine ⟨zero,zero,by decide,by decide,by decide,?_⟩
-  constructor <;> simp [pointScale,pointAdd,pointEquiv,Fraction.equiv,
+  constructor <;> simp [pointScale,pointAdd,Fraction.equiv,
     Fraction.mul,Fraction.add,zero,Fraction.ofInt]
 
 theorem origin_cover (j : Nat) :

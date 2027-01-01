@@ -85,14 +85,14 @@ theorem durationDifference_chain (a b c : Fraction) :
     Fraction.equiv (durationDifference a c)
       (Fraction.add (durationDifference a b) (durationDifference b c)) := by
   simp only [durationDifference, negF, Fraction.equiv, Fraction.add,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+    Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
 theorem add_difference_cancel (a b : Fraction) :
     Fraction.equiv (Fraction.add a (durationDifference a b)) b := by
   simp only [durationDifference, negF, Fraction.equiv, Fraction.add,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+    Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
@@ -116,7 +116,7 @@ theorem phase_end_difference (a H t : Fraction) :
     Fraction.equiv (durationDifference (durationDifference a t) H)
       (durationDifference t (Fraction.add a H)) := by
   simp only [durationDifference, negF, Fraction.equiv, Fraction.add,
-    Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg]
+    Int.add_mul, Int.neg_mul]
   ac_nf
   omega
 
@@ -159,8 +159,7 @@ theorem countTime_difference (T : Fraction) (j n k : Nat) :
       (Fraction.mul (Fraction.ofInt (k : Int)) (duration T j)) := by
   simp only [countTime, durationDifference, negF, Fraction.equiv,
     Fraction.add, Fraction.mul, Fraction.ofInt, Int.natCast_add]
-  simp only [Int.add_mul, Int.mul_add, Int.neg_mul, Int.mul_neg,
-    Int.one_mul, Int.mul_one]
+  simp only [Int.add_mul, Int.neg_mul, Int.one_mul]
   ac_nf <;> omega
 
 theorem countTime_abs_difference (T : Fraction) (j n k : Nat)
@@ -181,7 +180,7 @@ theorem durationDifference_abs_symm (a b : Fraction) :
       (negF (durationDifference b a)) := by
     simp only [durationDifference, negF, Fraction.equiv,
       Fraction.add]
-    simp only [Int.mul_add, Int.mul_neg, Int.neg_mul, Int.neg_add,
+    simp only [Int.neg_mul, Int.neg_add,
       Int.neg_neg]
     ac_nf <;> omega
   exact Fraction.equiv_trans (Fraction.abs_equiv he)
