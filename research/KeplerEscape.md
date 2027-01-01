@@ -77,6 +77,36 @@ $$
 $$
 This propagates the strict inequality forever. In fact the initial positive surplus over $w+r^{-2}+1/(rw)$ never decreases. There are $M-O(1)$ further steps. Thus $|x_N|\ge\tau^{2/3}w(M-O(1))\to\infty$ and $x_N/\sqrt{1+x_N^2}$ tends respectively to $-1$ and $+1$.
 
+### Cost of the outgoing chords
+
+The incoming continuum motion $x=(1-t/t_c)^{2/3}$ has finite specific
+kinetic action $\int_0^{t_c}\dot x^2/2\,dt=\sqrt2$. The numerical exits
+have a different cost. Put $\sigma=\tau^{1/3}$, so a scaled difference
+$D$ gives a physical displacement $\sigma^2D$ in time $\sigma^3$.
+For any $k$ outgoing steps after exit let $H=k\sigma^3$ and
+$K=\tfrac12\sum(\Delta x)^2/\tau$. The outward invariant gives
+$$
+2\sigma^2 K=\sigma^3\sum D^2\ \ge\
+\begin{cases}
+16H & \text{even},\\
+H & \text{odd}.
+\end{cases}
+$$
+[KeplerAction](../ModernLib/Diagnostic/KeplerAction.lean) proves both
+inequalities for positive rational scales and rational starts in the
+entry boxes, using the actual differences after steps 21 and 22.
+Its `cost` is $2K$. In the real experiment $H\to t_c$, so the
+outgoing kinetic action grows at least as $\tau^{-2/3}$. Passing to
+this limit and reaching the boxes from the irrational initial data
+remain written arguments.
+
+This tests the continuation chosen by the discrete rule. In the
+[ordinary two-body problem, Paper I §2.5](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/build/main.tex#L1196-L1238),
+an inward radial launch reaches a finite collision. The
+[propagation law of Paper V](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Newtonian-explosions-and-superlinear-escape-in-the-semiclassical-limit-December-29-2026/build/main.tex#L224-L275)
+leaves the contribution incident on finite collisions undetermined.
+Neither manuscript selects either numerical exit.
+
 ## 4. Why each outgoing slope is unique
 
 Fix the parity. Compare two incoming paths with $M,M'\ge K^2$, where $K$ is a large point of the same grid. At $K$ their position difference is $O(K^{-4/3})$ and the difference of their $D$ values is $O(K^{-7/3})$. Indeed the width from $W$ has these orders. The terms involving $M^{-5/3}$ are at most $O(K^{-2})$ and $O(K^{-3})$, by the mean value theorem for the difference.
@@ -96,4 +126,4 @@ Here $D_{-M-1}$ simply names the difference after the last kick. No additional f
 
 For the narrow enclosures at the start of this note, take the limit at fixed $s=250000$ or $250000.5$. The incoming bounds simplify by setting $\lambda=0$. The integer script brackets the cube roots on a $10^{-32}$ grid, propagates both endpoints through the crossing and 250000 more drifts, then includes the entire remaining loss. Run `python3 scripts/kepler_slopes.py`. Its intervals enclose the limiting speeds, without a claim about the rate of convergence in $N$.
 
-**Verification scope.** The Lean code proves the entry arithmetic by cubing, the two finite interval certificates, their enclosure of every rational start in the boxes, and the outward invariant for any number of further kicks. The same inequalities apply to real starts. The comparison with real fractional powers, the limiting argument and the narrow numerical enclosures are outside Lean. The initial barriers and target boxes were proposed in the issue. This derivation and the formal checks are modern work, unreviewed by people. OpenAI Codex, 26 December 2026.
+**Verification scope.** The Lean code proves the entry arithmetic by cubing, the two finite interval certificates, their enclosure of every rational start in the boxes, the outward invariant and the outgoing action bounds for any number of further kicks. The same inequalities apply to real starts. The comparison with real fractional powers, the limiting argument and the narrow numerical enclosures are outside Lean. The initial barriers and target boxes were proposed in the issue. This derivation and the formal checks are modern work, unreviewed by people. OpenAI Codex, 26 December 2026, with the action bounds added 1 January 2027.

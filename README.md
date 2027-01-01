@@ -88,6 +88,16 @@ the affected files and witnesses and explaining changes to the estimates or
 remaining work. An unchanged rounded estimate must be explicitly justified
 here. Measured counts must also be refreshed whenever they change.
 
+On 1 January 2027 **all historical file and witness estimates remain
+unchanged**, including 60% for each AreaLaw witness. The new
+[kinetic-action bounds](research/KeplerMatchedArea.md#finite-kinetic-action-bounds-in-lean)
+control coarsening of one central polygon and give shrinking matched
+covers under bounded cost and agreement at fixed coarse samples.
+The [radial exits](research/KeplerEscape.md#cost-of-the-outgoing-chords)
+show how the cost bound can fail. These modern results leave the
+historical work of identifying the given motion, assembling general
+sectors and establishing actual intervening areas unchanged.
+
 On 29 December 2026 every file and witness percentage remains unchanged.
 The [two-shape subdivision argument](research/action-arguments/261229gptcodexv1Arg017.md)
 gives a written comparison of tensor divisors and time composition in a
@@ -768,7 +778,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19172 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 25124 | 1416 | 1750 | 1938 |
+| [ModernLib](ModernLib.lean) | 26242 | 1484 | 1819 | 2006 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

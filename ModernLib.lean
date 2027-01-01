@@ -26,6 +26,7 @@ import ModernLib.Diagnostic.WaveSlice
 import ModernLib.Diagnostic.PolygonHalf
 import ModernLib.Diagnostic.PolygonEnergy
 import ModernLib.Diagnostic.KeplerEscape
+import ModernLib.Diagnostic.KeplerAction
 import ModernLib.Diagnostic.UnitOfAction
 import ModernLib.Diagnostic.ConstructedHarmonicPotential
 import ModernLib.Diagnostic.CoupledPolygons
@@ -79,6 +80,9 @@ import ModernLib.Foundation.Polygon.TangentTriangleValues
 import BarrowLib.Common.Quadratic
 import BarrowLib.Common.RationalMagnitudes
 import ModernLib.Polygon.CalibratedForces
+import ModernLib.Polygon.ChordAction
+import ModernLib.Polygon.ChordCover
+import ModernLib.Polygon.ChordFan
 import ModernLib.Polygon.CauchyValues
 import BarrowLib.Polygon.CentralSchedule
 import ModernLib.Polygon.CompletedForce

@@ -11,7 +11,9 @@ or against the exact parabola, the comparison below gives
 $5\pi R^2\lambda^2/16+O(R^2\lambda^4)$ at small fixed positive limiting
 step ratio $\lambda$. Both swept fans tend to zero. This is a written
 real-variable argument about the [two areas](PROP_I_PATH_DEFECT.md).
-The geometric argument below has no Lean verification.
+The triangle limit remains a real-variable argument. The
+[kinetic-action bounds](#finite-kinetic-action-bounds-in-lean) below
+have separate core-only Lean proofs.
 
 ## Paths and clocks
 
@@ -132,6 +134,90 @@ is mechanical agreement at matched times. Equal endpoint energies,
 common force, conserved areal velocity and even a vanishing action
 difference permit the positive triangle above.
 
+## Finite kinetic-action bounds in Lean
+
+The three modules below use positive rational durations $h_j$ and
+planar displacement vectors $d_j$. On a block set
+$$
+H=\sum h_j,\qquad C=\sum |d_j|^2/h_j,\qquad
+V_x=\sum |d_{j,x}|,\quad V_y=\sum |d_{j,y}|.
+$$
+`ChordAction.cost` is $C$, twice the kinetic action per unit mass.
+Splitting a constant-velocity chord preserves it. Applying
+[finite Cauchy–Schwarz](../ModernLib/Diagnostic/UnitOfAction.lean#L319)
+to the absolute increments separately gives
+$$
+\left|\sum d_j\right|^2\le V_x^2+V_y^2\le HC .
+$$
+The two variations bound all intermediate points even on a block
+that returns to its start.
+
+**Separation.** [ChordAction](../ModernLib/Polygon/ChordAction.lean)
+allows two bodies to use different subdivisions over the same elapsed
+time. Let $\mathcal K=\tfrac12\sum_i m_i C_i$ sum over all bodies,
+$r=q_i-q_j$, and $\mu=m_im_j/(m_i+m_j)$. Then
+$$
+\mu|r_{\rm end}-r_{\rm start}|^2\le 2H\mathcal K .
+$$
+Apply the displacement bound to both bodies, then use
+$(a+b)(a|x|^2+b|y|^2)-ab|x-y|^2=|ax+by|^2$.
+`pair_growth` gives the rational threshold test
+$\mu g^2\le 2H\mathcal K$ if the separation grows from at most $R$
+to at least $R+g$, with $R,g\ge0$. This tests escape on finite
+intervals. A common upper bound on kinetic action excludes divergent
+separation from bounded starts at bounded times. For comparison,
+[Paper I, Theorem 1.1](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Sharp-phase-volume-thresholds-for-Newtonian-explosion-and-superhyperbolic-escape-December-29-2026/build/main.tex#L129-L148)
+concerns ordinary many-body trajectories. Applying the real inequality
+on their regular prefixes forces divergent kinetic action at explosion.
+Conservation of total energy allows this because the gravitational
+potential energy can become arbitrarily negative.
+
+**Swept fan.** In [ChordFan](../ModernLib/Polygon/ChordFan.lean) let
+$F$ be the doubled signed fan on a block from $p$ to $q$. Removing
+internal vertices gives
+$$
+|F-\det(p,q)|=\left|\sum_{j<k}\det(d_j,d_k)\right|
+\le V_xV_y\le HC/2 .
+$$
+For a central schedule each fine triangle has the same areal rate.
+Thus the absolute value of each block's fine sum is also its unsigned
+fan. The coarse chord can reverse orientation. For either reading,
+`schedule_coarse_bound` bounds the total doubled discrepancy by
+$\Delta C_{\rm total}/2$ when each block lasts at most $\Delta$.
+It groups vertices of one fine run. A second run with coarser kicks
+can have different vertices.
+
+**Matched region.** [ChordCover](../ModernLib/Polygon/ChordCover.lean)
+constructs one rational square per coarse cell. For each coordinate
+use the larger of the first path's variation and the second path's
+variation plus the absolute start offset. The larger coordinate bound
+is the radius. The square encloses the closed traces, all simultaneous
+connectors and their cell closures, including every finer patch.
+`matched_budget` proves $8\sum e_i^2+8\Delta C_{\rm total}$ as an
+upper bound. `inscribed_budget` gives $4\Delta C$ for a polygon
+against its own block chords.
+
+`matched_content_tends_zero` takes two binary-time maps for each
+refinement. At each fixed coarse level, sufficiently late maps must
+lie on the corresponding closed cell traces, with the time and total
+cost bounds above. Each fixed cell's squared start gap must tend to
+zero. The theorem supplies arbitrarily small covers and convergence
+of the canonical unsigned outer content. `matched_content_bound`
+also applies to curves approximable within every positive tolerance
+by their own traces with common bounds on the gap sum and cost.
+Enlarging the squares and exhausting the tolerance preserves the
+constants in the lower-cut bound. `matched_content_of_approximations`
+gives decay when the gap-sum bound can be made arbitrarily small at
+each fixed level.
+
+These are geometric implications. Locating the paths on the traces,
+obtaining the budgets from mechanics, and proving start agreement
+remain separate tasks. For the two reflected paths the distinct
+limiting return rays already prevent agreement at fixed outgoing
+fractions. The results here concern the binary-time outer content.
+Ordinary planar area, the scattering analysis and the triangle limit
+above have no formal identification with it here.
+
 ## Scope of the existing convergence results
 
 [GeneralForceEndpoint.Conditions](../ModernLib/Polygon/GeneralForceEndpoint.lean)
@@ -171,4 +257,5 @@ drift-kick state and escaping endpoints. The present paths stay bounded
 and have positive angular momentum at every finite stage. Neither
 experiment resolves a historical witness of Proposition I.
 
-OpenAI Codex, 27 December 2026. Modern diagnostic, unverified in Lean.
+OpenAI Codex, 27 December 2026, with the finite bounds added 1 January 2027.
+Modern diagnostic. The scope of the Lean proofs is specified above.

@@ -417,6 +417,12 @@ witness-specific wording.
 
 ## Proof scope controls
 
+`lake env lean research/verification/chord-action-2027-01-01.lean`
+checks equality in the pair-growth bound with unequal masses and grids,
+a reversal with zero net displacement, the signed and unsigned readings
+of a coarsened turn, the inscribed budget and a coarse cover of a finer
+binary-time region with zero action and nonzero start gap.
+
 `uniform-rectangles-2026-10-10.lean` checks the nonmonotone area-exhaustion
 extension of both editions' Lemmas II/III and Corollary I. The graph
 `|t-1/2|` is proved uniformly continuous and nonnegative, and is proved not

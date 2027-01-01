@@ -376,14 +376,30 @@ barriers, both mesh limits and uniqueness of the two outgoing slopes.
 box comparisons, exclusion of sampled zero through both crossings and
 outward induction from the boxes. The initial comparison with real powers,
 the real trajectory and the limiting argument remain outside Lean.
+[KeplerAction](../ModernLib/Diagnostic/KeplerAction.lean) bounds the
+physical chord cost on every finite outgoing segment from each exit,
+for positive rational scales. The even and odd kinetic costs per unit
+time grow at least as the inverse square of the scale.
 
 For issues 5, 10 and 12, the [Kepler matched-area comparison](KeplerMatchedArea.md)
 gives a written limit for the area covered by simultaneous connectors at
 equal fractions of flight time. Two bounded near-collision paths with
 distinct noncollinear return rays retain a positive triangle even though
 both fans vanish. Uniform integrated squared speed suffices for the cover
-with agreement at fixed dyadic times. Deriving that agreement requires
-separate mechanical control. No part of this comparison is formalized.
+with agreement at fixed dyadic times. The real scattering analysis and
+triangle limit remain outside Lean.
+
+[ChordAction](../ModernLib/Polygon/ChordAction.lean) derives rational
+variation and pair separation bounds. [ChordFan](../ModernLib/Polygon/ChordFan.lean)
+bounds the signed and unsigned fan errors of grouping chords from one
+central schedule. [ChordCover](../ModernLib/Polygon/ChordCover.lean)
+constructs variable-radius covers for the binary-time matched region
+and proves content decay under trace, action and fixed-sample hypotheses.
+It also allows arbitrarily accurate approximations to each supplied path
+with uniform budgets. These are modern sufficient conditions. Deriving
+the start agreement from mechanics and passing from coarsening a single
+run to comparing different runs remain separate tasks. The historical
+sector symmetric difference has its own area convention.
 
 For issue 11, [the bounded-energy argument](PolygonEnergy.md) and
 [PolygonEnergy](../ModernLib/Diagnostic/PolygonEnergy.lean) show that the
