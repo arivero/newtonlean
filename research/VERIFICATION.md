@@ -417,6 +417,12 @@ witness-specific wording.
 
 ## Proof scope controls
 
+`lake env lean research/verification/kepler-reflection-2027-01-01.lean`
+checks the two area readings on a common partition, rational time
+brackets, the lifted collision value, reflection versus passage
+through the centre, both signs of nonzero energy in the regularized
+transfer and the outward-sign requirement in the return comparison.
+
 `lake env lean research/verification/chord-action-2027-01-01.lean`
 checks equality in the pair-growth bound with unequal masses and grids,
 a reversal with zero net displacement, the signed and unsigned readings

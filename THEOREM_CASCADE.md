@@ -170,7 +170,7 @@ attestation and temporary Rat bridge.
 | `ClassicsLib/NineChapters/FractionRules.lean` | 10 | 10 | 10 |
 | `ClassicsLib` | 26 | 26 | 36 |
 | `BarrowLib` | 1103 | 1103 | 1103 |
-| `ModernLib` | 1488 | 1823 | 2010 |
+| `ModernLib` | 1547 | 1882 | 2069 |
 
 The README additionally lists line counts and the individual classical files.
 Reproduce the compiled measurements and check the README with:
@@ -221,6 +221,15 @@ proofs as theorems. Both AreaLaw and Lemma III Corollary IV use
 transitively. Their import trees also include `ball_frame`.
 `region_frame` enters only the ModernLib row. This affects counts
 without changing any mathematical premise or the earlier provenance census.
+
+The [collision comparison](research/KeplerReflection.md) adds 59
+ModernLib theorems including private helpers. There are 22 in
+[KeplerEccentricity](ModernLib/Diagnostic/KeplerEccentricity.lean),
+22 in [KeplerParabola](ModernLib/Diagnostic/KeplerParabola.lean)
+and 15 in [KeplerReturn](ModernLib/Diagnostic/KeplerReturn.lean).
+The finite identities, rational bounds and box comparisons are derived
+in those files. The cited conic formulas and Levi-Civita coordinates
+are established mathematics. No historical proof imports these modules.
 The older census totals are retained for their reviewed set.
 
 These columns partition **theorem declarations**, using the same distinct

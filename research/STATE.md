@@ -401,6 +401,17 @@ the start agreement from mechanics and passing from coarsening a single
 run to comparing different runs remain separate tasks. The historical
 sector symmetric difference has its own area convention.
 
+[Kepler reflection](KeplerReflection.md) distinguishes the descent of
+XXXII from a two-sided limit using both arcs of XXX. Core Lean checks
+the area calculations, uniform parabolic position comparison on rational
+clock brackets, finite Levi-Civita transfers and the eccentricity test
+at a common return radius. The odd radial grid restores its initial
+eccentricity vector despite an intermediate reversal and the outgoing
+action cost. The real inverse clocks, full differential equations and
+analytic regularization remain written arguments. Deriving a unique
+continuation from the ordinary singular equation alone is unwarranted.
+These comparisons add no historical dependency.
+
 For issue 11, [the bounded-energy argument](PolygonEnergy.md) and
 [PolygonEnergy](../ModernLib/Diagnostic/PolygonEnergy.lean) show that the
 jump in outgoing sampled energy stays uniformly positive on a family of

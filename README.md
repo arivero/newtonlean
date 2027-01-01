@@ -88,6 +88,15 @@ the affected files and witnesses and explaining changes to the estimates or
 remaining work. An unchanged rounded estimate must be explicitly justified
 here. Measured counts must also be refreshed whenever they change.
 
+On 1 January 2027 **all historical file and witness estimates remain
+unchanged**, including 60% for each AreaLaw witness. The
+[collision comparison](research/KeplerReflection.md) proves a modern
+two-sided limit for the shrinking parabola using rational time brackets.
+It also identifies which regularized arcs preserve the eccentricity
+vector. These results concern a specific Kepler family. The historical
+argument still needs the general mechanical identification, sector
+assembly and intervening-area construction.
+
 Warning cleanup, 1 January 2027. **Every file and witness retains its
 percentage.** Removing unused simplifier arguments and declaring existing
 proofs as theorems leaves the mathematical statements and remaining
@@ -786,7 +795,7 @@ of the older library helpers remains unverified.
 | [ClassicsLib/NineChapters/FractionRules.lean](ClassicsLib/NineChapters/FractionRules.lean) | 222 | 10 | 10 | 10 |
 | [ClassicsLib](ClassicsLib.lean) | 568 | 26 | 26 | 36 |
 | [BarrowLib](BarrowLib.lean) | 19158 | 1103 | 1103 | 1103 |
-| [ModernLib](ModernLib.lean) | 26236 | 1488 | 1823 | 2010 |
+| [ModernLib](ModernLib.lean) | 27092 | 1547 | 1882 | 2069 |
 
 After a build, reproduce or check these rows with the existing compiled checker:
 

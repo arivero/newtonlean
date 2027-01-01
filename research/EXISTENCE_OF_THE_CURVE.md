@@ -93,9 +93,15 @@
 
 ## Newton's own answer: uniqueness asserted
 
-Newton met the question in its uniqueness form at Book I, Proposition XIII,
-Corollary 1: a body launched from any point, at any velocity, under an
-inverse-square force moves on a conic. The three printed editions differ.
+Newton addresses uniqueness at Book I, Proposition XIII, Corollary 1,
+for the inverse-square conics. The end of Corollary 2 expressly excepts
+straight descent to the centre from these corollaries in
+[1687](https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00077#par110),
+[1713](https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00082#par141)
+and [1726](https://www.newtonproject.ox.ac.uk/view/texts/diplomatic/NATP00087#par131).
+The [comparison of XXX and XXXII](KeplerReflection.md) treats the
+separate descent construction and its two-sided extension. The three
+printed versions of the conic argument differ.
 
 - **1687** (NATP00077.par109) states the claim alone, ending "& contra".
 - **1713** (NATP00082.par140) adds a reason: "Nam datis umbilico & puncto

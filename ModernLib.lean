@@ -27,6 +27,9 @@ import ModernLib.Diagnostic.PolygonHalf
 import ModernLib.Diagnostic.PolygonEnergy
 import ModernLib.Diagnostic.KeplerEscape
 import ModernLib.Diagnostic.KeplerAction
+import ModernLib.Diagnostic.KeplerEccentricity
+import ModernLib.Diagnostic.KeplerParabola
+import ModernLib.Diagnostic.KeplerReturn
 import ModernLib.Diagnostic.UnitOfAction
 import ModernLib.Diagnostic.ConstructedHarmonicPotential
 import ModernLib.Diagnostic.CoupledPolygons
